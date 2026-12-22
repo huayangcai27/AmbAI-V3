@@ -1,10 +1,12 @@
 # AmbAI V3
 
-**面向嵌入式开发的 AI 工作台** · Windows x64 · qa-50
+**面向嵌入式开发的 AI 工作台** · Windows x64 · qa-50 · [MIT](LICENSE)
 
 打开 Keil 工程，选中目标，就可以和 A宝 一起读源码、查构建日志、审阅修改。任务中心把每一步操作和对应的回执放在一起，方便你确认哪些步骤已完成、哪些仍需现场核对。
 
-[下载安装包（公司内网）](http://192.168.46.26:3001/caihuayang/AmbAI/releases/tag/qa-50)　·　[更新历史](CHANGELOG.md)　·　[模型登录](Docs/ModelLogin.md)　·　[安装与回退](Docs/Distribution.md)
+[从源码构建](#开发与构建)　·　[更新历史](CHANGELOG.md)　·　[模型登录](Docs/ModelLogin.md)　·　[安装与回退](Docs/Distribution.md)
+
+GitHub 提供源码和构建资源。外部用户请从源码构建，使用自定义 API 或跳过登录。公司内网用户可从[内网发布页](http://192.168.46.26:3001/caihuayang/AmbAI/releases/tag/qa-50)下载安装包。
 
 ![AmbAI 工作台，左侧选择工程和任务，上方查看 Keil 目标，中间查看对话和命令说明](Docs/screenshots/qa50-workbench.png)
 
@@ -79,3 +81,9 @@ node tests/account-restart.mjs
 | [DefuSnap](native/DefuSnap/README.md) | 截屏、标注并将图片送回发起操作的草稿 |
 
 [更新历史](CHANGELOG.md)　·　[历史开发与验收资料](Docs/README-history.md)
+
+## 许可证
+
+AmbAI 自有代码采用 [MIT 许可证](LICENSE)。使用、修改和分发时请保留版权声明和许可文本。
+
+随仓库提供的第三方代码、二进制文件和资源各自遵循原许可，包括 [DefuSnap](native/DefuSnap/LICENSE)、[Electron](runtime/LICENSE)、[Chromium 相关组件](runtime/LICENSES.chromium.html) 和 [Codex CLI](runtime/tools/codex/LICENSE)（[NOTICE](runtime/tools/codex/NOTICE)）。Keil 和模型服务需另行取得使用权限。
