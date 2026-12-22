@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.21)
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+find_program(ARM_GCC arm-none-eabi-gcc REQUIRED)
+find_program(ARM_OBJCOPY arm-none-eabi-objcopy REQUIRED)
+set(CMAKE_C_COMPILER "${ARM_GCC}")
+set(CMAKE_ASM_COMPILER "${ARM_GCC}")
+project(AmbAI_Firmware LANGUAGES C ASM)
+if(AMBAI_CPP)
+  find_program(ARM_GXX arm-none-eabi-g++ REQUIRED)
+  set(CMAKE_CXX_COMPILER "${ARM_GXX}")
+  enable_language(CXX)
+endif()
+if(NOT AMBAI_TARGET OR NOT AMBAI_COUNT)
+  message(FATAL_ERROR "Configure with a firmware preset containing at least one source.")
+endif()
+
+add_executable(${AMBAI_TARGET})
+set_target_properties(${AMBAI_TARGET} PROPERTIES SUFFIX ".elf" LINK_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/demo.ld")
+math(EXPR last "${AMBAI_COUNT}-1")
+foreach(i RANGE 0 ${last})
+  set(src "${AMBAI_FILE_${i}}")
+  target_sources(${AMBAI_TARGET} PRIVATE "${src}")
+  set_property(SOURCE "${src}" PROPERTY COMPILE_OPTIONS ${AMBAI_FLAGS_${i}})
+  foreach(inc IN LISTS AMBAI_PATHS_${i})
+    set_property(SOURCE "${src}" APPEND PROPERTY INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/${inc}")
+  endforeach()
+endforeach()
+
+target_link_options(${AMBAI_TARGET} PRIVATE -mcpu=cortex-m4 -mthumb -nostdlib
+  "-T${CMAKE_CURRENT_SOURCE_DIR}/demo.ld" "-Wl,-Map=${AMBAI_TARGET}.map")
+add_custom_command(TARGET ${AMBAI_TARGET} POST_BUILD
+  COMMAND "${ARM_OBJCOPY}" -O ihex "${AMBAI_TARGET}.elf" "${AMBAI_TARGET}.hex"
+  COMMAND "${ARM_OBJCOPY}" -O binary "${AMBAI_TARGET}.elf" "${AMBAI_TARGET}.bin"
+  VERBATIM)

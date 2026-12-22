@@ -1,0 +1,44 @@
+.pm-controls {position:relative;display:flex;align-items:center;justify-content:flex-end;flex:0 0 54px}
+.agent-workbench .aw-aside .pm-project .pm-controls :is(.pm-more,.pm-add) {
+  display:flex;flex:0 0 27px;align-items:center;justify-content:center;padding:0;height:29px;border-radius:7px;
+  opacity:0;pointer-events:none;
+}
+.agent-workbench .pm-project .pm-controls button.aw-manage {
+  position:absolute;right:6px;z-index:1;padding:0;height:29px;opacity:1;
+}
+.agent-workbench .pm-project .aw-manage small {line-height:21px;min-width:21px;padding:0 6px;border-radius:7px;font-weight:600}
+/* 从数字直接进入可查看待办。悬停项目名后原位切换为操作，名称不跳动。 */
+.agent-workbench .pm-project:is(:hover,:focus-within):not(:has(.aw-manage:is(:hover,:focus-visible))) .pm-controls :is(.pm-more,.pm-add) {
+  opacity:1;pointer-events:auto;
+}
+.agent-workbench .pm-project:is(:hover,:focus-within) .pm-controls .aw-manage:not(:hover,:focus-visible) {
+  opacity:0;pointer-events:none;
+}
+.agent-workbench .pm-project .pm-controls :is(.pm-more,.pm-add):hover {background:var(--surface)}
+.pm-dialog {color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 6px 26px #142c2521,0 1px 4px #142c2509;padding:6px;font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.pm-dialog::backdrop {background:#15292325}
+.pm-dialog.pm-menu {position:fixed;margin:0;width:202px;max-height:calc(100vh - 16px)}
+.pm-dialog.pm-menu::backdrop {background:transparent}
+.pm-dialog button {color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:0 10px;height:34px;border:0;background:transparent;border-radius:7px}
+.pm-menu button {width:100%;justify-content:flex-start}
+.pm-dialog button:hover,.pm-dialog button:focus-visible {background:var(--paper)}
+.pm-menu hr {margin:5px 7px;border:0;border-top:1px solid var(--line)}
+.pm-dialog .pm-danger {color:var(--danger)}
+.pm-dialog form {padding:16px;width:330px;overflow-wrap:anywhere}
+.pm-dialog strong {font-size:16px}
+.pm-dialog label {display:block;margin:16px 0;color:var(--ink)}
+.pm-dialog input {box-sizing:border-box;border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin:6px 0;width:100%;font:inherit}
+.pm-dialog footer {display:flex;justify-content:flex-end;gap:6px;margin-top:16px;height:auto;font:inherit;border:0}
+.pm-dialog button[type=submit] {background:var(--brand);color:var(--on-brand);padding:0 16px}
+.pm-remove button[type=submit] {background:var(--danger)}
+.pm-archive summary {cursor:pointer;color:var(--subtle);padding:10px;font-size:13px}
+.pm-restore {display:flex;align-items:center;padding-left:12px;color:var(--subtle)}
+.pm-restore span {flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pm-restore button {color:var(--brand)}
+.pm-archived {width:min(480px,90vw);max-height:75vh;padding:20px}
+.pm-archived header {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pm-archived p {color:var(--subtle)}
+.pm-archived .pm-restore {min-height:43px;padding-left:0;border-top:1px solid var(--line)}
+.pm-archived .pm-restore button {color:var(--brand)}

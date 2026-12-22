@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Project>
+<SchemaVersion>2.1</SchemaVersion>
+<Header>### uVision Project, (C) Keil Software</Header>
+<Targets><Target>
+<TargetName>{role}</TargetName><ToolsetNumber>0x4</ToolsetNumber><ToolsetName>ARM-ADS</ToolsetName>
+<pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARMCC</pCCUsed><uAC6>0</uAC6>
+<TargetOption>
+<TargetCommonOption>
+<Device>-{chip}</Device><Vendor>ArteryTek</Vendor><PackID>ArteryTek.AT32F423_DFP.2.0.9</PackID>
+<Cpu>IRAM(0x20000000,0xC000) IROM({start},{length}) CPUTYPE("Cortex-M4") FPU2 ELITTLE</Cpu>
+<OutputDirectory>..\..\.ambai\build\{role}\keil\output\</OutputDirectory>
+<OutputName>firmware</OutputName><CreateExecutable>1</CreateExecutable><CreateHexFile>1</CreateHexFile>
+<DebugInformation>1</DebugInformation><ListingPath>..\..\.ambai\build\{role}\keil\listings\</ListingPath>
+</TargetCommonOption>
+<Utilities><Flash1><UpdateFlashBeforeDebugging>1</UpdateFlashBeforeDebugging></Flash1></Utilities>
+<TargetArmAds>
+<ArmAdsMisc><GenerateListings>1</GenerateListings><AdsCpuType>"Cortex-M4"</AdsCpuType><useUlib>1</useUlib><RvdsVP>2</RvdsVP>
+<OnChipMemories>
+<OCR_RVCT4><Type>1</Type><StartAddress>{start}</StartAddress><Size>{length}</Size></OCR_RVCT4>
+<OCR_RVCT9><Type>0</Type><StartAddress>0x20000000</StartAddress><Size>0xC000</Size></OCR_RVCT9>
+</OnChipMemories></ArmAdsMisc>
+<Cads><Optim>1</Optim><uC99>1</uC99><VariousControls><MiscControls></MiscControls><Define>{chip}</Define><Undefine></Undefine><IncludePath>..\user</IncludePath></VariousControls></Cads>
+<LDads><umfTarg>0</umfTarg><ScatterFile>.\layout.sct</ScatterFile><Misc>--map --list=..\..\.ambai\build\{role}\keil\listings\firmware.map</Misc></LDads>
+</TargetArmAds>
+</TargetOption>
+<Groups>{groups}</Groups></Target></Targets>
+</Project>

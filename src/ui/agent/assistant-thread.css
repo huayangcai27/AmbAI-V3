@@ -1,0 +1,106 @@
+/* 只调整 A宝 主对话。操作记录、角色日志、审批和工作台预览保留各自的布局。 */
+.agent-workbench[data-skin] .ab-chat .ac-thread {
+  --reply: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  --question: color-mix(in srgb, #42d69d 30%, var(--paper));
+  font-size: 14px;
+  line-height: 1.65;
+}
+.agent-workbench[data-skin=black] .ab-chat .ac-thread {
+  --question: color-mix(in srgb, #42d69d 23%, var(--paper));
+}
+.agent-workbench[data-skin] .ab-chat .ac-thread .ac-content {
+  width: min(800px, 100% - 56px);
+  padding: 16px 0 24px;
+}
+.ab-chat .ac-thread .ac-content > * + * {
+  margin-top: 12px;
+}
+.ab-chat .ac-content > .ac-message + .ac-message[data-role="主助手"] {
+  margin-top: 6px;
+}
+.ab-chat .ac-content > .ac-message[data-role="主助手"] {
+  position: relative;
+}
+.ab-chat .ac-content > .ac-message:is(.ac-user, [data-role="主助手"]) > .ac-body {
+  padding: 11px 16px;
+  border-radius: 17px;
+}
+.ab-chat .ac-content > .ac-message[data-role="主助手"] > .ac-body {
+  width: fit-content;
+  max-width: 88%;
+  background: var(--reply);
+}
+.ab-chat .ac-content > .ac-user {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.ab-chat .ac-content > .ac-message.ac-user > .ac-body {
+  background: var(--question);
+}
+.ab-chat .ac-content > .ac-user > .ac-author {
+  margin: 2px 0 0;
+}
+.ab-chat .ac-content > .ac-message:is(.ac-user, [data-role="主助手"]) > .ac-author strong {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ab-chat .ac-content > .ac-message[data-role="主助手"] > .ac-author {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  margin: 0;
+  opacity: 0;
+}
+.ab-chat .ac-content > .ac-message[data-role="主助手"]:is(:hover, :focus-within) > .ac-author {
+  opacity: 1;
+}
+.ab-chat .ac-message .td-assignment {
+  margin: 7px 0 0;
+}
+.ab-chat .td-assignment .td-links {
+  margin: 0;
+}
+.ab-chat .td-assignment .td-links button {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 20px;
+  padding: 6px 13px;
+  max-width: min(100%, 460px);
+}
+.ab-chat .td-assignment .td-links i[data-state="running"] {
+  background: #4581ff;
+  box-shadow: none;
+}
+.ab-chat .td-assignment .td-check {
+  margin: 2px 0 0;
+}
+.ab-chat .ac-message button.td-citation {
+  border: 0;
+  border-left: 3px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 0;
+  background: transparent;
+  padding: 1px 0 1px 14px;
+  margin-bottom: 9px;
+  color: inherit;
+  font-style: italic;
+}
+.ab-chat .ac-message :is(.td-links button, button.td-citation):hover {
+  background: var(--wash);
+  color: var(--brand);
+}
+@container (max-width: 550px) {
+  .agent-workbench[data-skin] .ab-chat .ac-thread .ac-content {
+    width: calc(100% - 28px);
+  }
+  .ab-chat .ac-content > .ac-message[data-role="主助手"] > .ac-body {
+    max-width: 100%;
+  }
+  .ab-chat .ac-content > .ac-message[data-role="主助手"] > .ac-author {
+    position: static;
+    opacity: 1;
+    margin-bottom: 2px;
+  }
+}

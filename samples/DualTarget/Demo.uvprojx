@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="project_projx.xsd">
+  <SchemaVersion>2.1</SchemaVersion>
+  <Header>AmbAI Next demo</Header>
+  <Targets>
+    <Target>
+      <TargetName>Demo</TargetName>
+      <ToolsetNumber>0x4</ToolsetNumber>
+      <ToolsetName>ARM-ADS</ToolsetName>
+      <uAC6>1</uAC6>
+      <TargetOption>
+        <TargetCommonOption>
+          <Device>-AT32F423CCT7</Device>
+          <Vendor>ArteryTek</Vendor>
+          <PackID>ArteryTek.AT32F423_DFP.2.0.9</PackID>
+          <Cpu>IRAM(0x20000000,0xC000) IROM(0x08000000,0x40000) CPUTYPE("Cortex-M4") FPU2 CLOCK(24000000) ELITTLE</Cpu>
+          <OutputDirectory>.\build\ac6\</OutputDirectory>
+          <OutputName>demo</OutputName>
+          <CreateExecutable>1</CreateExecutable>
+          <CreateHexFile>1</CreateHexFile>
+          <DebugInformation>1</DebugInformation>
+          <ListingPath>.\build\ac6\</ListingPath>
+        </TargetCommonOption>
+        <TargetArmAds>
+          <ArmAdsMisc>
+            <AdsLmap>1</AdsLmap><AdsLcgr>1</AdsLcgr><AdsLsym>1</AdsLsym>
+            <AdsCpuType>"Cortex-M4"</AdsCpuType>
+            <useUlib>1</useUlib>
+            <RvdsVP>2</RvdsVP>
+          </ArmAdsMisc>
+          <Cads><Optim>1</Optim><v6Lang>1</v6Lang></Cads>
+          <LDads>
+            <umfTarg>0</umfTarg>
+            <ScatterFile>.\demo.sct</ScatterFile>
+            <Misc>--entry=Reset_Handler</Misc>
+          </LDads>
+        </TargetArmAds>
+      </TargetOption>
+      <Groups>
+        <Group>
+          <GroupName>APP</GroupName>
+          <Files><File><FileName>main.c</FileName><FileType>1</FileType><FilePath>.\main.c</FilePath></File></Files>
+        </Group>
+      </Groups>
+    </Target>
+  </Targets>
+</Project>

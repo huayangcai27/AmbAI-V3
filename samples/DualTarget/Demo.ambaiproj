@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "DualTarget",
+  "firmware_targets": [
+    {
+      "role": "app",
+      "project": "Demo.uvprojx",
+      "target": "Demo"
+    }
+  ],
+  "instrument_plan": null
+}

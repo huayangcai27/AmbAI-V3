@@ -1,0 +1,31 @@
+/* 单生产者、单消费者。缓冲区由调用方持有，留一个空位区分满和空。 */
+typedef struct {
+    volatile unsigned char *data;
+    unsigned short size;
+    volatile unsigned short head, tail;
+} AmbFifo;
+int AmbPush(AmbFifo *q, unsigned char byte);
+int AmbPop(AmbFifo *q, unsigned char *byte);
+---
+int AmbPush(AmbFifo *q, unsigned char byte)
+{
+    unsigned short next;
+    if (!q || !q->data || q->size < 2 || q->head >= q->size) return 0;
+    next = q->head + 1;
+    if (next == q->size) next = 0;
+    if (next == q->tail) return 0;
+    q->data[q->head] = byte;
+    q->head = next;
+    return 1;
+}
+
+int AmbPop(AmbFifo *q, unsigned char *byte)
+{
+    unsigned short next;
+    if (!q || !q->data || !byte || q->tail >= q->size || q->head == q->tail) return 0;
+    *byte = q->data[q->tail];
+    next = q->tail + 1;
+    if (next == q->size) next = 0;
+    q->tail = next;
+    return 1;
+}

@@ -1,0 +1,268 @@
+.agent-workbench .ax-dialog {
+  width: min(604px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100vh - 44px);
+  background: var(--surface);
+  color: var(--ink);
+  font:
+    14px/1.65 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: 0 16px 54px #17252f21;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.agent-workbench .ax-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.agent-workbench .ax-dialog::backdrop {
+  background: #141f2e38;
+}
+.ax-dialog .ax-head,
+.ax-dialog .ax-footer,
+.ax-dialog .ax-line,
+.ax-dialog .ax-filter,
+.ax-dialog .ax-file label,
+.ax-dialog .ax-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ax-dialog .ax-head {
+  padding: 17px 20px 10px 23px;
+  justify-content: space-between;
+}
+.ax-dialog .ax-head h2 {
+  font-size: 17px;
+  margin: 0;
+  font-weight: 600;
+}
+.ax-dialog .ax-body {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 4px 23px 18px;
+}
+.ax-dialog .ax-footer {
+  justify-content: flex-end;
+  padding: 14px 23px 17px;
+  border-top: 1px solid var(--line);
+}
+.ax-dialog p {
+  color: var(--subtle);
+  font-size: 13px;
+  margin: 0 0 15px;
+  user-select: text;
+}
+.ax-dialog button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 13px;
+  background: var(--surface);
+  padding: 5px 13px;
+  color: var(--ink);
+}
+.ax-dialog button:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.ax-dialog .ax-head button,
+.ax-dialog .ax-line button {
+  padding: 4px;
+  border-color: transparent;
+}
+.ax-dialog button:disabled {
+  cursor: default;
+}
+.ax-dialog button.ax-primary {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.ax-dialog button.ax-primary:not(:disabled):hover {
+  background: var(--brand);
+  border-color: var(--ink);
+}
+.ax-dialog :is(input, select, textarea, button, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.ax-dialog .ax-note {
+  display: block;
+  font-size: 12px;
+  color: var(--subtle);
+  margin: 4px 0 0;
+}
+.ax-dialog .ax-warning {
+  font-size: 12px;
+  color: var(--caution);
+}
+.ax-dialog .ax-consequence {
+  padding: 8px 23px;
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--caution);
+}
+.ax-dialog .ax-empty {
+  margin: 8px 20px 24px;
+  padding: 23px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  text-align: center;
+}
+.ax-dialog input:not([type="checkbox"]),
+.ax-dialog textarea,
+.ax-dialog select {
+  display: block;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ax-dialog input[type="checkbox"] {
+  accent-color: var(--brand);
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  margin: 2px 0;
+  flex: none;
+}
+.ax-dialog input[type="checkbox"]:disabled {
+  cursor: default;
+}
+.ax-dialog .ax-select {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ax-dialog select {
+  margin: 6px 0 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.ax-dialog .ax-line {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+.ax-dialog .ax-line button {
+  font-weight: 400;
+}
+.ax-dialog .ax-line span,
+.ax-dialog .ax-file label span {
+  margin-left: auto;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 400;
+}
+.ax-dialog textarea {
+  height: clamp(96px, 25vh, 250px);
+  min-height: 90px;
+  resize: vertical;
+  scrollbar-width: thin;
+}
+.ax-dialog .ax-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ax-dialog .ax-list > * + * {
+  border-top: 1px solid var(--line);
+}
+.ax-dialog .ax-file,
+.ax-dialog .ax-option {
+  padding: 11px 14px;
+  font-size: 13px;
+}
+.ax-dialog .ax-file label,
+.ax-dialog .ax-file summary,
+.ax-dialog .ax-option {
+  cursor: pointer;
+}
+.ax-dialog .ax-file label span {
+  white-space: nowrap;
+}
+.ax-dialog .ax-file summary {
+  padding: 2px 0 0 25px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.ax-dialog .ax-file img {
+  max-width: 100%;
+  max-height: 220px;
+  margin-top: 8px;
+}
+.ax-dialog .ax-file pre {
+  font:
+    13px/1.6 Consolas,
+    "Microsoft YaHei UI",
+    monospace;
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px;
+  background: var(--paper);
+  margin-top: 8px;
+}
+.ax-dialog .ax-filter {
+  gap: 6px;
+  padding: 4px 2px 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: -4px;
+  background: var(--surface);
+  z-index: 1;
+}
+.ax-dialog .ax-filter button {
+  padding-inline: 9px;
+}
+.ax-dialog .ax-filter button[aria-pressed="true"] {
+  background: var(--lifted);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.ax-dialog .ax-filter input[type="search"] {
+  flex: 1;
+  min-width: 145px;
+}
+.ax-dialog .ax-option {
+  align-items: flex-start;
+}
+.ax-dialog .ax-option > span:first-of-type {
+  flex: 1;
+}
+.ax-dialog .ax-option input {
+  margin-top: 4px;
+}
+.ax-dialog .ax-option code {
+  margin-left: 10px;
+  user-select: text;
+  font-size: 12px;
+  color: var(--subtle);
+}
+.ax-dialog .ax-option[data-disabled] {
+  cursor: default;
+  color: var(--subtle);
+}
+.ax-dialog .ax-option:not([data-disabled]):hover {
+  background: var(--lifted);
+}
+@media (max-width: 480px) {
+  .ax-dialog .ax-body,
+  .ax-dialog .ax-head,
+  .ax-dialog .ax-footer {
+    padding-inline: 15px;
+  }
+  .ax-dialog .ax-footer {
+    flex-wrap: wrap;
+  }
+}

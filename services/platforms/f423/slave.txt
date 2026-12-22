@@ -1,0 +1,46 @@
+/* 仅处理单播。调用方显式提供可读取和允许写入的寄存器集合。 */
+unsigned int AmbRespond(unsigned char id, const unsigned char *req, unsigned int size,
+    unsigned char *out, unsigned int capacity, const unsigned short *regs, unsigned int count,
+    int (*writeReg)(unsigned short, unsigned short));
+---
+unsigned int AmbRespond(unsigned char id, const unsigned char *req, unsigned int size,
+    unsigned char *out, unsigned int capacity, const unsigned short *regs, unsigned int count,
+    int (*writeReg)(unsigned short, unsigned short))
+{
+    unsigned int n = 3, i, addr, value;
+    unsigned char err = 0, fn;
+    unsigned short crc;
+    if (!id || id > 247 || !req || size != 8 || !out || capacity < 5 || req[0] != id || AmbCrc16(req, size)) return 0;
+    addr = req[2] * 256U + req[3];
+    value = req[4] * 256U + req[5];
+    fn = req[1];
+    if (fn == 3) {
+        if (!value || value > 125) err = 3;
+        else if (!regs || addr + value > count || addr + value > 65536UL) err = 2;
+        else {
+            if (capacity < 5 + value * 2) return 0;
+            out[2] = (unsigned char)(value * 2);
+            for (i = 0; i < value; i++) {
+                out[n++] = (unsigned char)(regs[addr+i] >> 8);
+                out[n++] = (unsigned char)regs[addr+i];
+            }
+        }
+    } else if (fn == 6) {
+        if (capacity < 8) return 0;
+        if (addr >= count || !writeReg || !writeReg((unsigned short)addr, (unsigned short)value)) err = 2;
+        else {
+            for (i = 2; i < 6; i++) out[i] = req[i];
+            n = 6;
+        }
+    } else err = 1;
+    out[0] = id;
+    out[1] = fn;
+    if (err) {
+        out[1] |= 128U;
+        out[2] = err;
+    }
+    crc = AmbCrc16(out, n);
+    out[n++] = (unsigned char)crc;
+    out[n++] = (unsigned char)(crc >> 8);
+    return n;
+}

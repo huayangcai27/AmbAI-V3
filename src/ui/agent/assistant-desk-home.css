@@ -1,0 +1,56 @@
+.td-desk .ab-body.adh-home {--adh-edge:clamp(14px,1.25vw,24px);padding:0 var(--adh-edge) 24px;font-size:13px}
+.adh-project,.adh-project small,.adh-avatar,.adh-name b,.adh-foot,.adh-empty i {display:flex;align-items:center}
+.adh-avatar,.adh-empty i {justify-content:center;flex:none}
+.adh-project {gap:16px;padding:30px 0}
+.adh-project .adh-avatar {width:48px;height:48px;position:relative;border-radius:14px;border:1px solid var(--line);box-shadow:0 3px 9px #0001;background:var(--surface)}
+.adh-project .adh-avatar i {position:absolute;right:6px;bottom:6px;display:flex;background:var(--surface);border-radius:3px;color:#7d591a}
+.adh-project .adh-avatar i svg {fill:#f6c454}
+.adh-project>div:last-child,.adh-name {min-width:0}
+.adh-project strong,.adh-name strong,.adh-name small,.adh-project small span,.adh-row span small {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.adh-project strong,.adh-name strong {display:block;font-size:16px;line-height:1.5;font-weight:650}
+.adh-home .adh-project small {display:flex;gap:5px;margin-top:3px;white-space:nowrap}
+
+/* 工牌和头像复用当前主题及个人资料，悬挂件不占滚动区以外的空间。 */
+.adh-hanger {display:flex;justify-content:center;padding:40px 0 24px}
+.adh-badge {
+  position:relative;width:min(280px,100%);box-sizing:border-box;padding:21px 4px 4px;border-radius:24px;
+  border:1px solid color-mix(in srgb,var(--ink) 14%,var(--surface));
+  background:linear-gradient(135deg,var(--wash),color-mix(in srgb,var(--ink) 7%,var(--surface)));
+  box-shadow:0 9px 26px #0000000f,0 2px 3px #0000000a,inset 0 1px 0 #ffffff32
+}
+.adh-badge:before {content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:39px;height:4px;background:var(--surface);border-radius:5px;box-shadow:inset 0 1px 2px #0002}
+.adh-clip {position:absolute;top:-41px;left:50%;transform:translateX(-50%);color:color-mix(in srgb,var(--ink) 26%,var(--surface));filter:drop-shadow(0 1px 1px #0002)}
+.adh-card {display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:102px 46px;border-radius:18px;background:var(--surface);overflow:hidden}
+.adh-card .adh-avatar {
+  background:radial-gradient(circle at 82% 25%,transparent 24%,var(--wash) 95%),
+    radial-gradient(color-mix(in srgb,var(--ink) 20%,transparent) .7px,transparent .9px) 0 0/3px 3px,
+    color-mix(in srgb,var(--ink) 9%,var(--surface))
+}
+.adh-name {display:flex;flex-direction:column;justify-content:end;padding:10px 11px 6px}
+.adh-name b {margin-bottom:auto;gap:4px;font:650 11px/1.2 "Segoe UI",sans-serif;color:var(--soft)}
+.adh-name small {font-size:11px}
+.adh-foot {grid-column:1/-1;justify-content:space-between;padding:0 13px 0 8px}
+.adh-home .adh-foot button {font-size:12px;color:var(--soft);gap:6px}
+.adh-foot i {width:47px;height:13px;opacity:.3;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 7px,var(--ink) 7px 8px,transparent 8px 9px)}
+
+.td-desk .ab-body.adh-home .ab-tabs {gap:3px;padding:0 11px;margin-inline:calc(-1 * var(--adh-edge))}
+.td-desk .adh-home .ab-tabs button {border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;height:43px;font-size:13px;padding:10px 13px;color:var(--soft)}
+.agent-workbench .td-desk .adh-home .ab-tabs button[aria-pressed=true] {border-color:var(--line);font-weight:500;color:var(--ink);background:var(--surface)}
+.agent-workbench .td-desk .adh-home .ab-tabs button:hover {background:var(--wash);color:var(--brand);border-color:transparent}
+.td-desk .ab-body.adh-home>section:is(.adh-tasks,.adh-outputs) {padding:17px 0}
+.td-desk .ab-body.adh-home>section:is(.adh-tasks,.adh-outputs)>header {margin:0 0 10px;font-size:14px;min-height:28px;font-weight:550}
+.td-desk .adh-home button.adh-row {width:100%;min-height:34px;text-align:left;gap:8px;padding:7px 6px}
+.adh-row>svg {color:var(--soft)}
+.adh-row>span {flex:1;min-width:0}
+.adh-row>small {flex:none}
+.adh-row>i {width:6px;height:6px;border-radius:50%;background:var(--info);flex:none}
+.adh-row[data-state=running]>small {color:var(--info)}
+.adh-row:is([data-state=copy],[data-state=waiting])>small {color:var(--caution)}
+.adh-row:is([data-state=failed],[data-state=interrupted])>small {color:var(--danger)}
+.adh-row span small {margin-top:3px}
+.adh-empty {display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;text-align:center;gap:4px}
+.adh-empty i {width:36px;height:36px;border-radius:10px;border:1px solid var(--line);color:var(--subtle);margin-bottom:12px}
+.adh-home .adh-empty small {font-size:13px}
+@media (max-width:960px){
+  .td-desk .adh-home .ab-tabs button {padding-inline:9px}
+}

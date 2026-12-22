@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>原图标索引 · AmbAI Next P4 界面版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172b43;background:white;font:14px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+header{border-bottom:1px solid #c4d0dd;background:#f4f8fb}header>div,main{width:min(1320px,94%);margin:auto}header>div{height:50px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+a{color:#1855a1;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit;color:inherit}button{background:white;cursor:pointer;border:0}
+h1{margin:25px 0 2px;font-size:25px;line-height:1.5}p{margin:0 0 18px;color:#516076}
+nav{display:flex;align-items:center;gap:6px;margin:0 0 18px;flex-wrap:wrap;border-bottom:1px solid #bdcddc;padding:0 0 10px}
+nav button{padding:5px 10px;border:1px solid transparent}nav button[aria-pressed=true],button:hover{background:#dfedfc;border-color:#97bde6}
+nav input{margin-left:auto;width:230px;padding:4px 9px;background:#fff;border:1px solid #93a9bd}
+section{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;align-items:start}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:5px}
+#grid button{border:1px solid #dbe2e9;text-align:left;display:grid;align-items:center;grid-template-columns:26px minmax(0,1fr);padding:9px 10px;line-height:1.55;min-height:62px}
+#grid button:hover{border-color:#93bce6}#grid button[aria-pressed=true]{background:#ebf5ff;box-shadow:inset 3px 0 #236dc3;border-color:#80a9da}
+#grid button img{grid-row:span 2;align-self:center}#grid small,code{font:12px/1.5 Consolas,monospace;color:#526982}
+#grid span{font-size:13px;overflow-wrap:anywhere}aside{position:sticky;top:20px;border:1px solid #bacbdb;background:#f7fafd;padding:16px}
+aside h2{margin:0 0 10px;font-size:17px}#large{background:repeating-conic-gradient(#eff2f4 0 25%,#fff 0 50%) 0/20px 20px;display:grid;place-items:center;height:152px;border:1px solid #d3dde7}
+#large img{width:112px;image-rendering:pixelated}#natural{display:flex;height:50px;align-items:center;justify-content:center;background:white;border-inline:1px solid #d3dde7;border-bottom:1px solid #d3dde7;gap:10px}
+small{color:#566b7f}aside p{margin:12px 0}aside code{font-size:13px}aside a{display:block;text-align:center;padding:7px;background:#235f9c;color:#fff}
+#count{font-weight:400;color:#506c88;font-size:14px;margin-left:12px}footer{margin:25px 0;border-top:1px solid #c2d1e2;color:#526376;font-size:13px;padding:16px 0}
+@media(max-width:800px){main,header>div{width:94%}nav input{margin:4px 0;width:100%}section{display:flex;flex-direction:column-reverse;gap:12px}aside{position:static;width:100%;padding:12px}#large{float:left;width:96px;height:90px;margin-right:16px}#large img{width:64px}#natural{display:none}#grid{width:100%;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}aside p{margin:5px 0 10px}header b{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><b>AmbAI Next P4　目标选项版</b><a href="Guide.html">返回目标选项对照</a></div></header>
+<main>
+<h1>Keil 5.35 原图标<span id="count" aria-live="polite"></span></h1>
+<p>点选图标可查看放大图、原始尺寸和位图中的位置。编号从 0 开始，图标名称按 AmbAI 的操作标注。</p>
+<nav aria-label="筛选">
+<button aria-pressed="true">全部</button><button>编辑工具栏</button><button>构建工具栏</button><button>调试工具栏</button><button>工程树与页签</button>
+<input type="search" id="query" aria-label="搜索图标" placeholder="搜名称、文件名或编号">
+</nav>
+<section><div id="grid"></div><aside id="detail">
+<h2 id="label"></h2>
+<div id="large"><img id="focusIcon" alt=""></div>
+<div id="natural"><img id="sampleIcon" alt=""><small id="size"></small></div>
+<p><code id="name"></code><br><small id="source"></small></p>
+<a id="file" target="_blank" rel="noopener">打开透明 PNG</a>
+</aside></section>
+<footer>文件来自本机 UV4.exe 的 RT_BITMAP 资源 558 和 571。转换仅将底色设为透明。原图用于本机界面对照，是否可执行取决于工程和调试状态。<a href="evidence/original-icons.json">查看逐项 SHA-256 记录</a></footer>
+</main>
+<script>
+const data = [["new","新建文件","编辑工具栏",558,0,15],["open","打开文件","编辑工具栏",558,1,15],["save","保存","编辑工具栏",558,2,15],["saveAll","全部保存","编辑工具栏",558,3,15],["cut","剪切","编辑工具栏",558,4,15],["copy","复制","编辑工具栏",558,5,15],["paste","粘贴","编辑工具栏",558,6,15],["undo","撤销","编辑工具栏",558,7,15],["redo","重做","编辑工具栏",558,8,15],["back","后退","编辑工具栏",558,9,15],["forward","前进","编辑工具栏",558,10,15],["bookmark","切换书签","编辑工具栏",558,11,15],["prevMark","上一个书签","编辑工具栏",558,12,15],["nextMark","下一个书签","编辑工具栏",558,13,15],["clearMarks","清除全部书签","编辑工具栏",558,14,15],["indent","增加缩进","编辑工具栏",558,70,15],["outdent","减少缩进","编辑工具栏",558,69,15],["comment","注释选中内容","编辑工具栏",558,19,15],["uncomment","取消注释","编辑工具栏",558,20,15],["findFiles","在文件中查找","编辑工具栏",558,15,15],["find","查找","编辑工具栏",558,17,15],["incremental","增量查找","编辑工具栏",558,18,15],["debug","启动或退出调试","编辑工具栏",558,21,15],["break","切换断点","编辑工具栏",558,22,15],["enable","启用或禁用断点","编辑工具栏",558,24,15],["disableAll","禁用全部断点","编辑工具栏",558,25,15],["clearBreaks","清除全部断点","编辑工具栏",558,23,15],["project","工程窗口","编辑工具栏",558,26,15],["tools","配置","编辑工具栏",558,27,15],["translate","编译当前文件","构建工具栏",558,28,15],["build","构建目标","构建工具栏",558,29,15],["rebuild","全部重新构建","构建工具栏",558,30,15],["batch","批量构建","构建工具栏",558,106,15],["stopBuild","停止构建或测试","构建工具栏",558,32,15],["flash","下载程序","构建工具栏",558,33,15],["options","目标选项","构建工具栏",558,34,15],["manage","管理工程项","构建工具栏",558,35,15],["multiProject","多工程工作区（禁用）","构建工具栏",558,36,15],["rte","运行时组件","构建工具栏",558,78,15],["packs","选择软件包","构建工具栏",558,83,15],["pack","本地软件包与 SDK","构建工具栏",558,80,15],["reset","复位 CPU（禁用）","调试工具栏",558,37,15],["run","运行","调试工具栏",558,38,15],["pause","暂停","调试工具栏",558,39,15],["into","单步进入","调试工具栏",558,40,15],["over","单步跳过","调试工具栏",558,41,15],["out","单步跳出","调试工具栏",558,42,15],["cursor","运行到光标处","调试工具栏",558,43,15],["source","显示下一条语句","调试工具栏",558,44,15],["output","输出窗口","调试工具栏",558,45,15],["assembly","反汇编","调试工具栏",558,46,15],["symbols","查找符号","调试工具栏",558,55,15],["registers","寄存器","调试工具栏",558,47,15],["stack","调用栈与局部变量","调试工具栏",558,48,15],["watch","监视窗口","调试工具栏",558,49,15],["memory","内存窗口","调试工具栏",558,50,15],["svd","外设寄存器","调试工具栏",558,53,15],["root","工程","工程树与页签",571,1,16],["component","组件","工程树与页签",571,16,16],["closedFolder","分组收起","工程树与页签",571,28,16],["folder","分组展开","工程树与页签",571,29,16],["closedTarget","目标收起","工程树与页签",571,30,16],["targetFolder","目标展开","工程树与页签",571,31,16],["sourcePage","源文件","工程树与页签",571,33,16],["sourceLocked","只读源文件","工程树与页签",571,37,16],["file","文档","工程树与页签",571,46,16],["fileLocked","只读文档","工程树与页签",571,51,16],["book","工程文档","工程树与页签",558,58,15],["functions","函数","工程树与页签",558,59,15],["templates","模板","工程树与页签",558,64,15]];
+const byId=id=>document.getElementById(id),url=id=>"../runtime/icons/uv5/"+id+".png";
+const nav=[...document.querySelectorAll("nav button")],grid=byId("grid");
+let section="全部",selected="flash";
+function choose(row){
+  const [id,title,group,res,n,h]=row;selected=id;
+  for(const button of grid.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.name===id));
+  byId("label").textContent=title;
+  byId("file").href=byId("sampleIcon").src=byId("focusIcon").src=url(id);
+  byId("size").textContent="原图 16 × "+h+" px";
+  byId("name").textContent=id+".png";
+  byId("source").textContent=group+"　·　资源 "+res+"　·　编号 "+n;
+}
+function draw(){
+  const q=byId("query").value.trim().toLowerCase();
+  grid.replaceChildren();
+  const list=data.filter(([id,title,group,res,n])=>(section==="全部"||section===group)&&[id+".png",title,String(res),String(n),res+"/"+n].some(v=>v.toLowerCase().includes(q)));
+  byId("count").textContent=list.length+" / "+data.length;
+  byId("detail").hidden=list.length===0;
+  for(const row of list){
+    const [id,title,,res,n]=row;
+    const btn=document.createElement("button"),img=new Image(),name=document.createElement("span"),code=document.createElement("small");
+    img.alt="";img.src=url(id);btn.dataset.name=id;name.textContent=title;code.textContent=res+" / "+String(n).padStart(3,"0");
+    btn.append(img,name,code);btn.onclick=()=>choose(row);grid.append(btn);
+  }
+  if(list.length)choose(list.find(r=>r[0]===selected)||list[0]);else grid.textContent="没有匹配的图标。";
+}
+nav.forEach(b=>b.onclick=()=>{section=b.textContent;nav.forEach(n=>n.setAttribute("aria-pressed",String(n===b)));draw()});
+byId("query").addEventListener("input",draw);draw();
+</script>
+</body></html>

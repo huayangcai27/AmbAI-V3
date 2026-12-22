@@ -1,0 +1,162 @@
+.aw-actions,
+.aw-task-rail {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.aw-actions {
+  gap: 1px;
+}
+.aw-actions > i {
+  height: 15px;
+  width: 1px;
+  margin: 0 5px;
+  background: var(--line);
+}
+.aw-rail-space {
+  flex: 0 0 61px;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 0;
+}
+.aw-task-rail {
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 2px 14px #2639320e;
+  color: var(--ink);
+}
+.aw-popup {
+  position: relative;
+  display: flex;
+}
+.agent-workbench .aw-actions [data-agent-action="ide-menu"] {
+  min-width: 22px;
+  padding: 3px;
+  margin-left: -5px;
+}
+.agent-workbench .aw-actions [data-agent-action="toggle-panel"][aria-expanded="true"] {
+  color: var(--brand);
+  background: var(--lifted);
+}
+.agent-workbench .aw-task-rail [data-rail] {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: none;
+}
+.agent-workbench .aw-task-rail [data-rail]:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  background: var(--lifted);
+}
+.agent-workbench .aw-task-rail [data-rail][aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--lifted);
+}
+.aw-task-rail [data-rail] i {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  background: var(--caution);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.aw-task-rail [data-rail="changes"],
+.aw-task-rail .aw-popup {
+  margin-top: 12px;
+}
+.aw-task-rail [data-rail="changes"]::before,
+.aw-task-rail .aw-popup::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 1px;
+  left: 8px;
+  background: var(--line);
+}
+.aw-short-menu {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  top: calc(100% + 5px);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  min-width: 184px;
+  box-shadow: 0 8px 28px #16271e13, 0 2px 6px #0000000a;
+  max-height: min(56vh, 410px);
+  overflow: auto;
+}
+.aw-task-rail .aw-short-menu {
+  right: calc(100% + 12px);
+  top: -100px;
+}
+.agent-workbench .aw-short-menu button {
+  justify-content: flex-start;
+  font-size: 13px;
+  width: 100%;
+  height: 33px;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 10px;
+  cursor: pointer;
+  gap: 8px;
+  color: var(--ink);
+}
+.agent-workbench .aw-short-menu button:is(:hover,:focus-visible) {
+  background: var(--paper);
+}
+.aw-actions [data-hint] {
+  position: relative;
+}
+:is(.aw-task-rail, .aw-actions) [data-hint]::after {
+  content: attr(data-hint);
+  position: absolute;
+  z-index: 9;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  white-space: nowrap;
+  color: var(--on-brand);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  border-radius: 6px;
+  background: var(--brand);
+  box-shadow: 0 1px 4px #0001;
+  pointer-events: none;
+  visibility: hidden;
+}
+.aw-actions [data-hint]::after {
+  right: 0;
+  top: calc(100% + 5px);
+  transform: none;
+}
+:is(.aw-task-rail,.aw-actions):not(:has(.aw-short-menu)) [data-hint]:is(:hover,:focus-visible)::after {
+  transition: visibility 0s .28s;
+  visibility: visible;
+}
+@media (max-height: 580px) {
+  .aw-task-rail .aw-short-menu {
+    top: auto;
+    bottom: 0;
+    max-height: 230px;
+  }
+}
+@media (max-height: 404px) {
+  .aw-rail-space {
+    display: none;
+  }
+}

@@ -1,0 +1,447 @@
+.agent-workbench .agent-tool-content {
+  --bg: var(--surface);
+  --fg: var(--ink);
+  --chrome: var(--paper);
+  --bright: var(--surface);
+  --edge: var(--line);
+  --accent: var(--brand);
+  --border: 1px solid var(--edge);
+  --contentSize: 13px;
+  --content: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color-scheme: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  font: var(--contentSize)/1.55 var(--content);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  container: tool / inline-size;
+}
+.agent-tool-content > .column {
+  flex: 1;
+}
+.agent-tool-content .scroll {
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+}
+.agent-tool-content :is(.tool-context, .tool-search, .tool-error) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: var(--border);
+}
+.agent-tool-content .tool-context .fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.agent-tool-content .tool-context :is(b, span) {
+  font-size: 13px;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.agent-tool-content .tool-context span,
+.agent-tool-content .tool-search span {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.agent-tool-content .tool-error {
+  color: var(--danger);
+  background: var(--paper);
+  user-select: text;
+  justify-content: space-between;
+}
+.agent-tool-content .tool-error span {
+  max-height: 9em;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.agent-tool-content .tool-doc {
+  padding: 12px 16px 20px;
+  user-select: text;
+}
+.agent-tool-content .tool-doc:has(.bench-form) {
+  padding-bottom: 0;
+}
+.agent-tool-content .tool-doc h3 {
+  margin: 20px 0 5px;
+  font-size: 14px;
+}
+.agent-tool-content .tool-doc h3:first-child {
+  margin-top: 2px;
+}
+.agent-tool-content .tool-doc p {
+  margin: 5px 0 12px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+.agent-tool-content .tool-search input {
+  flex: 1;
+}
+.agent-tool-content .tool-files {
+  padding: 5px 8px;
+}
+.agent-tool-content .tool-files button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  gap: 8px;
+  border-color: transparent;
+}
+.agent-tool-content .tool-files svg {
+  flex-shrink: 0;
+  color: var(--subtle);
+}
+.agent-tool-content :is(.tool-tip, .notice) {
+  background: var(--paper);
+  color: var(--subtle);
+  padding: 10px 14px;
+  line-height: 1.7;
+  user-select: text;
+}
+.agent-tool-content :is(.tool-tip, .tool-context, .tool-search, .tool-error, .actionrow) {
+  flex-shrink: 0;
+}
+.agent-tool-content pre {
+  padding: 12px;
+  font:
+    13px/1.65 Consolas,
+    "Microsoft YaHei UI",
+    monospace;
+}
+.agent-tool-content :is(.actionrow, .buttons) {
+  padding: 10px 12px;
+  gap: 7px;
+}
+.agent-tool-content :is(.tool-doc, .tool-blueprint) .buttons {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+.agent-tool-content .tool-blueprint .buttons span {
+  margin-right: auto;
+  color: var(--subtle);
+}
+.agent-tool-content :is(button, select, input:where(:not([type="checkbox"], [type="radio"]))) {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 9px;
+  min-height: 29px;
+  background: var(--bg);
+}
+.agent-tool-content :is(button, select, summary):not(:disabled) {
+  cursor: pointer;
+}
+.agent-tool-content button:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.agent-tool-content button.primary {
+  color: var(--on-brand);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.agent-tool-content button.primary:not(:disabled):hover {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--ink);
+}
+.agent-tool-content :is(button, select, input, summary):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.agent-tool-content :is(th, td) {
+  padding: 7px 9px;
+  border-width: 0 0 1px;
+  border-color: var(--edge);
+  vertical-align: middle;
+}
+.agent-tool-content th {
+  color: var(--subtle);
+  white-space: nowrap;
+}
+.agent-tool-content .tool-paths td:first-child {
+  font-weight: 600;
+}
+.agent-tool-content .tool-paths td:nth-child(2) {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.agent-tool-content .tool-paths td:last-child {
+  width: 1%;
+}
+.agent-tool-content .good {
+  color: var(--brand);
+}
+.agent-tool-content .bad {
+  color: var(--danger);
+}
+.agent-tool-content .warn {
+  color: var(--caution);
+}
+.agent-tool-content .tests-pane .actionrow {
+  max-height: 45%;
+  overflow: auto;
+}
+.agent-tool-content .tests-pane .notice {
+  overflow-wrap: anywhere;
+}
+.agent-tool-content .tests-pane :is(td, th) {
+  min-width: 5em;
+}
+.agent-tool-content .tests-pane .case-table td {
+  vertical-align: top;
+}
+.agent-tool-content .tests-pane .case-table details {
+  font-variant-numeric: tabular-nums;
+}
+.agent-tool-content .bench-grid code {
+  display: block;
+  margin: 4px 0 0;
+}
+.agent-tool-content .bench-grid td {
+  vertical-align: top;
+}
+.agent-tool-content .bench-head label {
+  grid-template-rows: auto auto;
+}
+.agent-tool-content .trace .actionrow {
+  padding: 0 0 10px;
+}
+.svn-team .team-origin, .svn-team .team-row {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.svn-team .team-origin {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--accent);
+}
+.svn-team .team-item {
+  border-bottom: var(--border);
+  padding: 10px 0;
+  color: var(--subtle);
+  white-space: pre-wrap;
+}
+.svn-team .team-row > div {
+  flex: 1;
+  min-width: 160px;
+}
+.svn-team .team-item strong {
+  color: var(--fg);
+}
+.svn-team .team-item pre {
+  background: var(--chrome);
+  padding: 12px;
+  max-height: 330px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.agent-tool-content .svn .actionrow {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.agent-tool-content .svn .actionrow .picked,
+.agent-tool-content .svn-log button.picked {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.agent-tool-content .svn-body {
+  grid-template-columns: minmax(205px, 25%) minmax(0, 1fr);
+}
+.agent-tool-content .svn-body > section {
+  overflow: hidden;
+}
+.agent-tool-content .svn-log > button {
+  display: grid;
+  grid-template-columns: minmax(34px, auto) minmax(0, 1fr);
+  border: 0;
+  border-bottom: var(--border);
+  border-radius: 0;
+  padding: 8px 12px;
+}
+.agent-tool-content .svn-body table {
+  min-width: 395px;
+}
+.agent-tool-content .svn-foot {
+  line-height: 1.6;
+  max-height: 6em;
+  white-space: normal;
+  flex-shrink: 0;
+  padding: 8px 12px;
+}
+.agent-tool-content .svn .actionrow input.fill {
+  flex-basis: 160px;
+}
+.agent-tool-content .svn .actionrow select {
+  max-width: 100%;
+}
+.agent-tool-content .svn-release .actionrow input[aria-label="发布版本"] {
+  max-width: 145px;
+}
+
+@container tool (max-width: 760px) {
+  .agent-tool-content .svn-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(112px, min(190px, 35%)) minmax(185px, 1fr);
+    overflow: auto;
+  }
+  .agent-tool-content .svn-body > section {
+    border: 0;
+    border-bottom: var(--border);
+  }
+  .agent-tool-content .svn-log > button {
+    grid-template-columns: minmax(34px, auto) minmax(0, 1fr) auto;
+  }
+  .agent-tool-content .svn-log small {
+    grid-column: 3;
+  }
+  .agent-tool-content .svn > .actionrow {
+    max-height: 36%;
+    overflow: auto;
+  }
+  .agent-tool-content .svn .actionrow {
+    padding: 7px 10px;
+  }
+  .agent-tool-content .tool-blueprint {
+    padding: 0 12px;
+  }
+  .agent-tool-content :is(.blueprint, .bench-grid table, .bench-grid tbody, .blueprint tbody) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .agent-tool-content :is(.blueprint, .bench-grid) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .agent-tool-content .blueprint tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 12px 0;
+    border-bottom: var(--border);
+  }
+  .agent-tool-content .blueprint td {
+    border: none;
+    display: flex;
+    width: auto;
+    gap: 6px;
+    padding: 0;
+    align-items: center;
+  }
+  .agent-tool-content .blueprint td:first-child {
+    font-weight: 600;
+    grid-area: 1 / 1;
+  }
+  .agent-tool-content .blueprint td:nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+    flex-wrap: wrap;
+  }
+  .agent-tool-content .blueprint td:nth-child(3) {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+  .agent-tool-content .blueprint td:nth-child(4) {
+    grid-area: 1 / 2;
+  }
+  .agent-tool-content .blueprint td:last-child {
+    grid-area: 4 / 1 / 5 / -1;
+    color: var(--subtle);
+    font-size: 12px;
+  }
+  .agent-tool-content .blueprint td:nth-child(2)::before {
+    content: "内容";
+  }
+  .agent-tool-content .blueprint td:nth-child(3)::before {
+    content: "来源";
+  }
+  .agent-tool-content .blueprint td:nth-child(4)::after {
+    content: "确认";
+  }
+  .agent-tool-content .blueprint td:last-child::before {
+    content: "更新时间";
+  }
+  .agent-tool-content .blueprint input:not([type="checkbox"]) {
+    min-width: 0;
+    flex: 1;
+  }
+  .agent-tool-content .blueprint .warn {
+    flex-basis: 100%;
+  }
+  .agent-tool-content .tool-blueprint .buttons {
+    margin: 0;
+  }
+  .agent-tool-content .bench-grid {
+    max-height: min(42vh, 490px);
+  }
+  .agent-tool-content .bench-grid tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 8px;
+    gap: 8px;
+    border-bottom: var(--border);
+  }
+  .agent-tool-content .bench-grid td {
+    padding: 0;
+    border: none;
+  }
+  .agent-tool-content .bench-grid td:first-child {
+    font-weight: 600;
+    align-self: center;
+  }
+  .agent-tool-content .bench-grid td:first-child::before {
+    content: "用例 ";
+  }
+  .agent-tool-content .bench-grid td:nth-child(2)::before {
+    content: "地址（十进制）";
+  }
+  .agent-tool-content .bench-grid td:nth-child(3)::before {
+    content: "预期值";
+  }
+  .agent-tool-content .bench-grid td:nth-child(4)::before {
+    content: "容差 ±";
+  }
+  .agent-tool-content .bench-grid td:nth-child(5)::before {
+    content: "次数";
+  }
+  .agent-tool-content .bench-grid td:nth-child(6)::before {
+    content: "超时（毫秒）";
+  }
+  .agent-tool-content .bench-grid td:nth-child(7) {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .agent-tool-content .bench-grid td:nth-child(7)::after {
+    content: "仅观察";
+  }
+  .agent-tool-content .bench-grid td:nth-child(8) {
+    grid-area: 1 / 3;
+    text-align: end;
+  }
+  .agent-tool-content .bench-grid input[type="number"] {
+    display: block;
+    margin-top: 3px;
+    width: 100%;
+  }
+}

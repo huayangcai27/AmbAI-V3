@@ -1,0 +1,67 @@
+html:has(.agent-workbench[data-skin=cat]) {
+  --desk:#f2efe6; --paper:#fbf9f3; --surface:#fffefb; --line:#e4dfd2;
+}
+html:has(.agent-workbench[data-skin=dog]) {
+  --desk:#f6e9d9; --paper:#fffaf3; --surface:#fffefd;
+}
+html:has(.agent-workbench[data-skin=white]) { --desk:#f5f6f7 }
+html:has(.agent-workbench[data-skin=black]) {
+  --desk:#151618; --paper:#1c1d20; --surface:#25262a;
+}
+.agent-workbench .aw-frame {padding:0}
+.agent-workbench[data-skin] .aw-canvas {
+  border:0; border-radius:0; margin:0;
+}
+.agent-workbench[data-skin] .aw-toolbar {
+  position:relative; container:workspacebar / inline-size; height:62px;
+  padding-inline:20px; border-bottom:0;
+}
+.agent-workbench .aw-toolbar .ws-manage {gap:7px}
+.aw-toolbar .ws-manage span {font-size:14px;color:currentColor}
+.agent-workbench .aw-toolbar .mb-urgent {max-width:18%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+@container workspacebar (width < 690px){
+  .aw-toolbar .ws-manage span {display:none}
+}
+.agent-workbench .aw-talk.fresh {
+  justify-content:flex-start; overflow-y:auto; padding-block:16px clamp(20px,10vh,120px);
+}
+.agent-workbench .aw-talk.fresh .aw-prompt {margin:auto; padding:0 clamp(12px,4cqw,40px)}
+.ws-start {display:flex; align-items:center; flex-direction:column; gap:17px; padding-bottom:33px}
+.ws-start .hero-art {width:192px}
+.agent-workbench[data-skin] .aw-prompt .ws-start h1 {
+  margin:0; font-size:clamp(23px,4.1cqw,32px); font-weight:600; letter-spacing:-.6px
+}
+.agent-workbench[data-skin] .aw-talk .ac-compose {max-width:800px}
+.agent-workbench[data-skin] .aw-talk .ac-compose .ac-strip:not(:has(.ac-projects)) {background:transparent}
+.agent-workbench[data-skin] .aw-talk .ac-card {
+  border-radius:22px; padding:18px 16px 14px; box-shadow:0 5px 17px #30291309,0 1px 3px #30291307;
+}
+.agent-workbench[data-skin] .aw-talk .ac-card:focus-within {
+  border-color:color-mix(in srgb,var(--brand) 35%,var(--line)); box-shadow:0 5px 21px #3029130e;
+}
+.agent-workbench[data-skin] .aw-talk .ac-card.ac-dragging {border-color:var(--brand);background:var(--wash)}
+.agent-workbench .aw-talk .ac-compose textarea {font-family:var(--ui);font-size:var(--gs-size,15px)}
+.agent-workbench .aw-talk.fresh .ac-compose textarea {min-height:clamp(56px,8vh,84px)}
+.agent-workbench .aw-talk .ac-compose .ac-controls .ac-send {border-radius:50%; width:35px;height:35px}
+.agent-workbench .aw-talk .ac-suggestions {gap:12px; padding-top:23px}
+.agent-workbench .aw-talk .ac-suggestions button {
+  border-radius:24px; padding-inline:16px; font-size:14px; gap:8px; color:var(--subtle);
+  background:color-mix(in srgb,var(--surface) 65%,transparent);
+}
+.agent-workbench .aw-talk .ac-suggestions button:not(:disabled):hover {
+  background:var(--surface); color:var(--ink); border-color:color-mix(in srgb,var(--ink) 24%,var(--line))
+}
+.ac-suggestions button:nth-child(1) svg {color:var(--brand)}
+.ac-suggestions button:nth-child(2) svg {color:var(--caution)}
+.ac-suggestions button:nth-child(3) svg {color:var(--info)}
+@media(max-height:750px){
+  .ws-start {gap:10px; padding-bottom:20px}
+  .ws-start .hero-art {width:136px}
+  .agent-workbench[data-skin] .aw-prompt .ws-start h1 {font-size:25px}
+  .agent-workbench .aw-talk.fresh {padding-bottom:4vh}
+}
+@container agenttalk (width < 540px){
+  .agent-workbench .aw-talk .ac-suggestions {gap:6px}
+  .agent-workbench .aw-talk .ac-suggestions button {padding-inline:9px; gap:4px; font-size:13px}
+  .agent-workbench[data-skin] .aw-talk .ac-card {padding:12px 9px}
+}

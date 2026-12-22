@@ -1,0 +1,15 @@
+dialog.issue-preview { width:min(860px,85vw); max-height:84vh; margin:auto; color:var(--ink); background:var(--surface); padding:22px 26px; border:1px solid var(--line); border-radius:16px; box-shadow:0 20px 64px #12322e22; font-size:14px }
+.issue-preview::backdrop { background:#14242242 }
+.issue-preview header,.issue-preview footer { display:flex; align-items:center; gap:12px }
+.issue-preview strong { font-size:19px }
+.issue-preview span { color:var(--brand); background:var(--lifted); padding:3px 9px; border-radius:6px; font-size:12px }
+.issue-preview header button { margin-left:auto; font-size:21px; border:0; background:transparent; cursor:pointer }
+.issue-preview h3 { margin:15px 0; font-size:14px; overflow-wrap:anywhere }
+.issue-preview pre { padding:16px; background:var(--paper); border-radius:10px; overflow:auto; max-height:55vh; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.8 Consolas,"Microsoft YaHei UI",sans-serif; user-select:text }
+.issue-preview pre::first-line { color:var(--brand); font-weight:700; font-size:15px; line-height:2 }
+.issue-preview p { color:var(--subtle); font-size:13px; line-height:1.6; margin:14px 0 18px }
+.issue-preview footer { justify-content:flex-end }
+.issue-preview footer button { padding:8px 14px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:7px; cursor:pointer }
+.issue-preview footer button:last-child { background:var(--brand); color:var(--on-brand); border-color:transparent }
+.issue-preview button:hover { filter:brightness(.92) }
+.issue-preview button:disabled { opacity:.45; cursor:default }

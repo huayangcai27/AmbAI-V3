@@ -1,0 +1,10 @@
+/* 每个检查周期由调度器汇总任务完成位，全部满足时才调用板级喂狗。 */
+int AmbFeed(unsigned long required, unsigned long *completed, void (*reload)(void));
+---
+int AmbFeed(unsigned long required, unsigned long *completed, void (*reload)(void))
+{
+    if (!required || !completed || !reload || (*completed & required) != required) return 0;
+    *completed &= ~required;
+    reload();
+    return 1;
+}

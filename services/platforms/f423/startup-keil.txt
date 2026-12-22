@@ -1,0 +1,27 @@
+        PRESERVE8
+        THUMB
+        AREA STACK, NOINIT, READWRITE, ALIGN=3
+        SPACE 2048
+__initial_sp
+        EXPORT __initial_sp
+        AREA RESET, DATA, READONLY
+        EXPORT __Vectors
+__Vectors
+        DCD __initial_sp, Reset_Handler
+        GBLA n
+n       SETA 126
+        WHILE n > 0
+        DCD trap
+n       SETA n-1
+        WEND
+        AREA |.text|, CODE, READONLY
+Reset_Handler PROC
+        EXPORT Reset_Handler
+        IMPORT __main
+        B __main
+        ENDP
+trap    PROC
+        B trap
+        ENDP
+        ALIGN
+        END

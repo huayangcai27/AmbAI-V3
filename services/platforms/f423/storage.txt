@@ -1,0 +1,20 @@
+/* 驱动回调负责具体读写、页边界、擦除和校验，成功返回 1。 */
+typedef struct {
+    unsigned long length;
+    int (*read)(unsigned long, unsigned char *, unsigned int);
+    int (*write)(unsigned long, const unsigned char *, unsigned int);
+} AmbStore;
+int AmbRead(const AmbStore *store, unsigned long pos, unsigned char *buf, unsigned int len);
+int AmbWrite(const AmbStore *store, unsigned long pos, const unsigned char *buf, unsigned int len);
+---
+int AmbRead(const AmbStore *s, unsigned long pos, unsigned char *buf, unsigned int len)
+{
+    if (!s || !s->read || !buf || !len || pos >= s->length || len > s->length - pos) return 0;
+    return s->read(pos, buf, len);
+}
+
+int AmbWrite(const AmbStore *s, unsigned long pos, const unsigned char *buf, unsigned int len)
+{
+    if (!s || !s->write || !buf || !len || pos >= s->length || len > s->length - pos) return 0;
+    return s->write(pos, buf, len);
+}

@@ -1,0 +1,14 @@
+.aj-current { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px 5px; margin:8px 0 14px; }
+.aj-current>div,.aj-progress li { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.aj-current>div { font-size:13px; color:var(--brand); }
+.aj-progress { padding:0; min-width:0; font-size:13px; margin:8px 0 0; }
+.aj-progress :is(details,span) { overflow-wrap:anywhere; min-width:0; }
+.aj-progress summary { cursor:pointer; }
+.aj-progress details p { white-space:pre-wrap; max-height:200px; overflow:auto; }
+.aj-progress b { flex:none; }
+.aj-progress [data-step-state=running] b { color:var(--brand); font-weight:600; }
+.aj-progress li { padding:7px 0; border-top:1px solid var(--line); text-align:left; }
+.aj-progress b { color:var(--subtle); font-weight:500; }
+.aj-progress small { color:var(--subtle); margin-left:12px; }
+.aj-progress [data-step-state=done] b { color:var(--brand); }
+.aj-progress :is([data-step-state=failed],[data-step-state=timeout]) b { color:var(--caution); }

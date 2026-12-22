@@ -1,0 +1,14 @@
+node_modules/
+native/target/
+out/
+dist/
+runtime/
+local-data/
+.env
+*.tsbuildinfo
+*.log
+__pycache__/
+.pytest_cache/
+target/
+*.pyc
+.storybook-static/

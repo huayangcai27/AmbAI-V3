@@ -1,0 +1,9 @@
+body{margin:0;background:#f3f6f5;color:#19362f;font:14px/1.65 "Microsoft YaHei UI",sans-serif}header,main{display:flex;align-items:center;gap:20px;padding:18px 3vw}header{background:white;border-bottom:1px solid #dae5df}header b{font-size:18px}header span{flex:1}main{align-items:start;display:grid;grid-template-columns:1fr 1.25fr 1fr}section{background:white;border:1px solid #dbe5de;border-radius:12px;padding:24px;min-width:0;overflow-wrap:anywhere}h2{font-size:16px;margin:0 0 16px}h2 button{float:right;padding:2px 8px}button,input,select,textarea{font:inherit;border:1px solid #d3dfd9;border-radius:7px;padding:7px 11px;box-sizing:border-box}button{color:white;background:#196652;cursor:pointer}main form{display:grid;gap:12px;margin-bottom:20px}textarea{min-height:120px;resize:vertical}p{white-space:pre-wrap}#list button{display:block;width:100%;background:white;color:inherit;text-align:left;border:0;border-bottom:1px solid #eee;padding:14px 10px}#list button:hover,#list button[aria-current=true]{background:#edf6ee}#filter{width:100%}small{color:#57716a}input,select,textarea{min-width:0}#login button{margin-left:8px}[hidden]{display:none}
+main.reviewer{grid-template-columns:minmax(300px,1fr) minmax(400px,2fr)}
+#identity{background:#ecf6f0;padding:3px 10px;border-radius:6px}
+#identity:empty{display:none}
+#reviews p{border-left:3px solid #88bdad;padding:4px 12px;color:#38594e}
+#list,#history,#reviews{overflow:auto;max-height:55vh}
+#list{margin-top:12px}
+#reviews{max-height:27vh}
+#history{max-height:29vh}#attachments img{max-width:100%;height:auto} #attachments pre{max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}

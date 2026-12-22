@@ -1,0 +1,108 @@
+.td-assignment {margin:12px 0 2px}
+.td-assignment .td-links {align-items:center;margin:0 0 5px}
+.td-assignment small,.td-assignment .td-check {font-size:12px;color:var(--subtle);white-space:nowrap}
+.td-assignment i {width:6px;height:6px;flex:none;border-radius:100%;background:var(--subtle)}
+.td-assignment i[data-state=running] {background:#347bca;box-shadow:0 0 0 3px #347bca1a}
+.td-assignment i[data-state=done] {background:var(--brand)}
+.td-assignment i:is([data-state=failed],[data-state=timeout],[data-state=blocked]) {background:#cb6239}
+.td-assignment button.td-check,button.td-citation {display:flex;align-items:center;gap:8px;max-width:100%;cursor:pointer;background:transparent;border:0;padding:4px 12px}
+.td-assignment span,.td-citation span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.td-citation,.td-desk button.td-citation {border-left:3px solid var(--line);font-size:14px;font-weight:600;color:var(--brand);margin:0 0 9px;padding-left:10px}
+.td-assignment button:hover,button.td-citation:hover {background:var(--wash)}
+.ah-task-row {display:flex;align-items:center;gap:5px}
+.ah-task-row .ah-task {flex:1;min-width:0}
+.ah-task-row .ah-preview {width:32px;height:32px;justify-content:center;color:var(--subtle);border-radius:8px}
+.ah-preview:hover,.td-links button:hover {background:var(--lifted);color:var(--brand)}
+.td-links {display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.td-links button,.td-desk button {display:flex;align-items:center;gap:7px;border:0;background:transparent;cursor:pointer;font:inherit;color:inherit}
+.td-links button {max-width:min(88%,460px);border:1px solid var(--line);border-radius:22px;padding:7px 12px;color:var(--ink);font-size:13px}
+.td-links span,.td-desk button span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.td-links svg,.td-desk svg {flex:none}
+.aw-tools.td-desk {width:clamp(390px,32vw,535px);border:1px solid var(--line);border-radius:18px;margin:0 14px 14px 0;color:var(--ink);background:var(--surface)}
+.aw-work:has(.td-desk.full)>.cp-scroll {display:none}
+.td-desk>header {display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:49px;gap:3px;padding:0 9px;font-size:13px}
+.td-desk>header button {height:30px;padding:0 7px;border-radius:6px;min-width:0}
+.td-desk button:hover,.td-desk .td-home[aria-pressed=true] {background:var(--paper)}
+.td-desk .td-home {max-width:33%;flex:none}
+.td-tabs {flex:1;min-width:0;display:flex;gap:3px;overflow:auto;scrollbar-width:none}
+.td-tabs>div {display:flex;align-items:center;flex:0 1 auto;min-width:min(88px,100%);max-width:min(184px,100%);border:1px solid transparent;border-radius:8px}
+.td-tabs>div button:first-child {flex:1;padding-right:0}
+.td-tabs>div button:last-child {flex:none}
+.td-tabs>div[data-selected=true] {background:var(--paper);border-color:var(--line)}
+.td-tabs>div button:last-child {padding:0 5px;height:24px;margin-right:3px}
+.td-tabs>div button:last-child:hover {background:var(--line)}
+.td-report,.td-choose {overflow:auto;flex:1;min-height:0;width:100%;max-width:900px;margin:0 auto;padding:26px clamp(20px,2.1vw,44px);box-sizing:border-box}
+.agent-workbench .td-report.ac-thread {display:block}
+.td-report h2 {font-size:19px;line-height:1.5;margin:6px 0 20px}
+.td-report article {margin:17px 0}
+.td-report article[data-from=用户] {padding:12px 15px;background:var(--wash);border-radius:12px}
+.td-report article header {display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;margin-bottom:5px;background:transparent}
+.td-report small,.td-report time,.td-choose small,.td-choose p {display:block;color:var(--subtle);font-size:12px;font-weight:400}
+.td-report summary {cursor:pointer;font-size:13px;color:var(--subtle)}
+.td-desk footer {padding:14px 16px 16px;border-top:1px solid var(--line);height:auto;font:inherit;gap:10px}
+.td-desk footer button {color:var(--on-brand);justify-content:center;background:var(--brand);height:38px;width:100%;border-radius:9px}
+.td-desk footer button:hover {background:var(--brand)}
+.td-desk footer button.td-associate {width:auto;flex:none;padding:0 14px;background:var(--paper);color:var(--brand)}
+.td-desk footer button.td-associate:hover {background:var(--wash)}
+.td-desk .td-choose button {justify-content:flex-start}
+.td-desk .td-report .ac-code {max-width:100%}
+.td-report .td-events {padding:4px 0 4px 13px;border-left:2px solid var(--line);font-size:13px;color:var(--subtle)}
+.td-report .td-events>div {padding:5px 0}
+.td-table {overflow:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.td-table table {border-spacing:0;border-collapse:separate;width:100%;font-size:13px;text-align:left}
+.td-table :is(th,td) {padding:8px 12px;border:0;border-bottom:1px solid var(--line);min-width:84px;vertical-align:top}
+.td-table th {background:var(--paper);font-weight:600}
+.td-table tbody tr:last-child td {border-bottom:0}
+.td-choose input {width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.td-choose button {padding:12px 8px;width:100%;border-radius:8px;gap:12px}
+.td-choose button span {flex:1}
+.td-choose button span small {margin-top:5px}
+.td-choose:has(button) .td-empty {display:none}
+@media(max-width:820px){.aw-work:has(.td-desk)>.cp-scroll {display:none}}
+
+/* 工作台和内容页签共用主题色。预览只在本栏滚动，保留左边的会话位置。 */
+.td-desk .ab-body {padding:0 24px 24px;box-sizing:border-box;font-size:14px;overflow-wrap:anywhere}
+.td-desk .ab-body .ab-tabs {gap:clamp(13px,1.4vw,23px);margin:0;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+.td-desk .ab-tabs button {padding:17px 1px 13px;flex:none;font-size:14px}
+.td-desk .ab-tabs button:hover {color:var(--brand);background:transparent;border-color:var(--brand)}
+.td-desk .ab-body>section {padding:25px 0}
+.td-desk .ab-body>section>header {margin-bottom:15px;font-size:14px}
+.td-desk .ab-body h2 {font-size:18px;line-height:1.5;margin:0 0 12px;font-weight:600}
+.td-desk .ab-body h4 {margin:22px 0 7px}
+.ab-current>p,.ab-changes>p,.ab-source p {color:var(--soft);line-height:1.8}
+.ab-current .aj-current {margin:0;padding:0;border:0;background:transparent}
+.ab-current .aj-current>div,.ab-current .aj-progress li:is([data-step-state=done],[data-step-state=running]) b {display:none}
+.ab-current .aj-progress {font-size:14px}
+.ab-current .aj-progress li {position:relative;min-height:38px;padding:8px 0 8px 29px;border:0;line-height:1.55}
+.ab-current .aj-progress li:before {content:"";position:absolute;left:0;top:11px;width:15px;height:15px;border:1.5px solid var(--subtle);border-radius:100%;box-sizing:border-box}
+.ab-current .aj-progress li[data-step-state=done]:before {content:"✓";text-align:center;color:var(--brand);border-color:currentColor;font:600 11px/12px system-ui}
+.ab-current .aj-progress li[data-step-state=running]:before {border:2px dashed var(--brand)}
+.ab-current .aj-progress li:is([data-step-state=failed],[data-step-state=timeout],[data-step-state=blocked]):before {border-color:var(--caution)}
+.ab-current .aj-progress li[data-step-state=waiting] {color:var(--subtle)}
+.ab-current .aj-progress summary {white-space:normal}
+.ab-body button.ab-file,.ab-related>div {display:flex;align-items:center;gap:10px;border-radius:8px;padding:10px 6px}
+.ab-body .ab-file svg,.ab-related>div svg {color:var(--soft)}
+.ab-body button.ab-file:disabled {opacity:1;cursor:default;background:transparent}
+.ab-source pre,.ab-transcript>p {white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.ab-source pre {font:13px/1.7 Consolas,"Microsoft YaHei UI",monospace;background:var(--paper);padding:12px;border-radius:8px}
+.ab-body .ab-usage {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ab-body .ab-usage small:nth-child(3) {width:100%}
+.ab-topic-history {margin-top:12px}
+.ab-topic-history summary {padding:6px 0;color:var(--brand);cursor:pointer;font-size:13px}
+.ab-topic-history small {flex:none}
+.ab-receipt>summary,.ab-transcript>summary {cursor:pointer;color:var(--brand);padding:8px 0}
+.ab-output:not(:has(> :not(header))) {display:none}
+.ab-receipt>small {user-select:text}
+.agent-workbench .ab-body .ab-changes.ac-thread {display:block}
+.ab-changes summary {cursor:pointer}
+.ab-body .td-report.ac-thread {padding:0;overflow:visible}
+.td-desk>footer {display:flex;align-items:center;flex:none}
+.td-desk>footer button {white-space:nowrap;min-width:0}
+@media(max-width:1000px){
+  .aw-work .aw-tools.td-desk {margin:0;border:0;border-left:1px solid var(--line);border-radius:0}
+  .td-desk .ab-body {padding-inline:16px}
+}
+@media(max-width:530px){
+  .td-desk .ab-body .ab-tabs {gap:13px}
+  .td-desk>footer {flex-wrap:wrap}
+}

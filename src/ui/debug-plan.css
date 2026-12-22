@@ -1,0 +1,103 @@
+.debug-plan-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 4px 8px;
+  gap: 5px 12px;
+  background: var(--shade);
+  color: var(--fg);
+  border-bottom: var(--border);
+  max-height: 24vh;
+  overflow: auto;
+}
+.debug-plan-description,
+.debug-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+.debug-plan-description {
+  flex: 1 1 350px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.debug-plan-actions button {
+  border: var(--border);
+  background: var(--bg);
+  padding: 2px 8px;
+}
+.debug-plan-alert {
+  font-weight: 600;
+}
+.agent-workbench .agent-device-plan {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  font-size: 13px;
+  padding: 15px 18px 24px;
+  line-height: 1.65;
+  color: #242931;
+}
+.agent-workbench .agent-device-plan p {
+  margin: 0 0 13px;
+  color: #60666e;
+}
+.agent-workbench .agent-device-plan label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+  margin: 0 0 15px;
+}
+.agent-workbench .agent-device-plan :is(select, input) {
+  width: 100%;
+  padding: 5px 8px;
+  min-height: 33px;
+  border: 1px solid #d8dbdf;
+  background: #fff;
+  border-radius: 7px;
+}
+.agent-workbench .agent-device-plan :is(select, input):focus {
+  border-color: #4b9484;
+  outline: none;
+}
+.agent-workbench .agent-device-plan .device-caution {
+  color: #8b540f;
+}
+.agent-workbench .device-location {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 94px;
+  gap: 10px;
+}
+.agent-workbench .agent-device-plan pre {
+  margin: -4px 0 14px;
+  padding: 9px 10px;
+  background: #f6f7f8;
+  color: #2d3934;
+  font:
+    12px/1.5 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 90px;
+  overflow: auto;
+}
+.agent-workbench .agent-device-plan button {
+  background: #d0f4e5;
+  border: 1px solid #b8e5d3;
+  border-radius: 7px;
+  padding: 6px 15px;
+  color: #163a2d;
+  margin: 2px 0 10px;
+}
+.agent-workbench .agent-device-plan button:not(:disabled):hover {
+  background: #b9ead6;
+  border-color: #8acdb3;
+}
+.agent-workbench .agent-device-plan small {
+  display: block;
+  font-size: 12px;
+  color: #666d76;
+}

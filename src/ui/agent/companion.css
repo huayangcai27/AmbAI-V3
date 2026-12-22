@@ -1,0 +1,28 @@
+.ab-chat,.agent-workbench[data-skin] .td-desk {--soft:color-mix(in srgb,var(--ink) 66%,var(--surface));--lift:color-mix(in srgb,var(--brand) 7%,var(--surface))}
+.ab-body header{background:transparent;z-index:auto}
+.agent-workbench .ab-toolbar button{color:var(--soft);font-weight:500}
+.agent-workbench[data-skin] .aw-tools.td-desk{background:var(--surface);color:var(--ink);border-color:var(--line);font-size:13px}
+.agent-workbench .td-desk>header{background:var(--surface);border-color:var(--line);padding-inline:13px}
+.agent-workbench .td-desk :is(button:hover,.td-home[aria-pressed=true],.td-tabs>div[data-selected=true]){background:var(--wash);color:var(--ink)}
+.ab-body{flex:1;min-height:0;overflow:auto;padding:22px clamp(16px,1.45vw,34px) 38px;scrollbar-width:thin;width:100%;max-width:920px;margin:auto}
+.ab-body button{padding:6px;border-radius:7px}
+.ab-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ab-tabs{gap:19px;margin-top:15px;border-bottom:1px solid var(--line)}
+.ab-body .ab-tabs button{border-bottom:2px solid transparent;border-radius:0;padding:12px 0 10px;color:var(--soft)}
+.ab-body .ab-tabs button[aria-pressed=true]{color:var(--brand);font-weight:650;border-color:var(--brand)}
+.ab-body>section{padding:21px 0;border-bottom:1px solid var(--line)}
+.ab-body>section:last-child{border:0}
+.ab-body>section>header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;margin-bottom:11px;position:relative}
+.ab-body>section>header button,.ab-body .ab-link{font-size:13px;color:var(--brand);font-weight:400}
+.ab-body .ab-link{margin-top:5px}
+.ab-body .ab-search{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font:inherit;color:var(--ink);width:100%}
+.ab-body .ab-search{margin-block:9px}
+.ab-body small{display:block;font-size:12px;color:var(--soft);line-height:1.65;font-weight:400}
+.ab-file{width:100%;text-align:left}
+.ab-file>span{flex:1;min-width:0}
+.aj-progress details{min-width:0;flex:1;overflow-wrap:anywhere}
+.aj-progress details summary{cursor:pointer}
+.aj-progress details p{white-space:pre-wrap;overflow-wrap:anywhere}
+.agent-workbench[data-skin=black] .td-desk :is(.td-report,.ah-book,.ac-changes,.aj-progress){color:var(--ink);background:var(--surface)}
+.agent-workbench[data-skin=black] .td-desk :is(.td-report article,.ah-book input,.ah-book textarea,.aj-progress li){background:var(--paper);color:var(--ink)}
+.agent-workbench[data-skin=black] .td-desk :is(.td-report small,.td-report time,.td-report summary,.ah-book h2){color:var(--soft)}

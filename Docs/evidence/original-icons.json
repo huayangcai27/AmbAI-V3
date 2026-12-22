@@ -1,0 +1,641 @@
+{
+  "evidence": "ev_1a5390754d220c8479f7f29370d53a3fb478ec7148be369a3a32f986e710831a",
+  "sourceSha256": "d5e1f1cbcdd06fb27ac19a72b9f21a7286e6b8d79f58c21f43a7b9dc617874d8",
+  "resources": {
+    "571": "8e0bfd91611f68cea56a09bb2f1aff18ee66fc0035866b8655b48ef279838deb",
+    "558": "fcfd709ba673fa9264f9595ed9027b7543004ec5784008e3ecd41bac43459c19"
+  },
+  "count": 70,
+  "icons": [
+    {
+      "name": "new",
+      "resource": 558,
+      "slot": 0,
+      "width": 16,
+      "height": 15,
+      "pixels": 189,
+      "sha256": "e6b579a92a4128fd676d5d0ba2ae756614f73a7d75479710ea67cf6e6efc3f53"
+    },
+    {
+      "name": "open",
+      "resource": 558,
+      "slot": 1,
+      "width": 16,
+      "height": 15,
+      "pixels": 177,
+      "sha256": "917b5ca7ef57ddfba404b6273f98fd3acaf0fba6d3c94d08b052d510c249fe3e"
+    },
+    {
+      "name": "save",
+      "resource": 558,
+      "slot": 2,
+      "width": 16,
+      "height": 15,
+      "pixels": 196,
+      "sha256": "3c516bdab8adabbac7b1f82ef0d7812104a5141bbcfb1282ada78aad65d89046"
+    },
+    {
+      "name": "saveAll",
+      "resource": 558,
+      "slot": 3,
+      "width": 16,
+      "height": 15,
+      "pixels": 172,
+      "sha256": "2bd1959beb0abfc922751c0a10282ac7bbe6497a92987d8aaec6815579cd92a6"
+    },
+    {
+      "name": "cut",
+      "resource": 558,
+      "slot": 4,
+      "width": 16,
+      "height": 15,
+      "pixels": 88,
+      "sha256": "c409544f9a73ceaa6f472880572d0fa4a961d3a42767c41d0f9f008ed225cbe1"
+    },
+    {
+      "name": "copy",
+      "resource": 558,
+      "slot": 5,
+      "width": 16,
+      "height": 15,
+      "pixels": 153,
+      "sha256": "2b9b587aeee30becf914d6017407407aa8c2c7ab190d8fd1976f220f483f7b1c"
+    },
+    {
+      "name": "paste",
+      "resource": 558,
+      "slot": 6,
+      "width": 16,
+      "height": 15,
+      "pixels": 184,
+      "sha256": "a0d357370efa2debe6847b035cdf17f375f2f7d70f8acc26097872bf921f38cc"
+    },
+    {
+      "name": "undo",
+      "resource": 558,
+      "slot": 7,
+      "width": 16,
+      "height": 15,
+      "pixels": 90,
+      "sha256": "207615ce25f280fc4f2fe05b66d49ff35425b8ac2cb2193fca27b83edc6b15c8"
+    },
+    {
+      "name": "redo",
+      "resource": 558,
+      "slot": 8,
+      "width": 16,
+      "height": 15,
+      "pixels": 90,
+      "sha256": "dec6965c4d5fb1502a27b924d44fb030b828a84b192b8f3f81011d20e4d11776"
+    },
+    {
+      "name": "back",
+      "resource": 558,
+      "slot": 9,
+      "width": 16,
+      "height": 15,
+      "pixels": 76,
+      "sha256": "24b686ec61ba6d0446e67d556140fde873719f61ee395e9e473fad65acc8e71a"
+    },
+    {
+      "name": "forward",
+      "resource": 558,
+      "slot": 10,
+      "width": 16,
+      "height": 15,
+      "pixels": 76,
+      "sha256": "e40d73465b7549f84a9c7d074543df992aa68539cdbdc74a414248bd57d06ce7"
+    },
+    {
+      "name": "bookmark",
+      "resource": 558,
+      "slot": 11,
+      "width": 16,
+      "height": 15,
+      "pixels": 104,
+      "sha256": "83b311f1a5e1d20e49e54cda262ebc8734775fb13445e32c857f965413a9be97"
+    },
+    {
+      "name": "prevMark",
+      "resource": 558,
+      "slot": 12,
+      "width": 16,
+      "height": 15,
+      "pixels": 131,
+      "sha256": "5378f18341ac688c5e09aecb1653140ac6fb37410168e5add6a722918fa04833"
+    },
+    {
+      "name": "nextMark",
+      "resource": 558,
+      "slot": 13,
+      "width": 16,
+      "height": 15,
+      "pixels": 131,
+      "sha256": "2faaa0057e3c6db01deacf291f9a0c995dc29ec38a6fa93de54afc139094ad95"
+    },
+    {
+      "name": "clearMarks",
+      "resource": 558,
+      "slot": 14,
+      "width": 16,
+      "height": 15,
+      "pixels": 133,
+      "sha256": "1e9afec79c8c7bd8e758769a0716027eab081982a8ab0bd5ff4b5ce6673fb485"
+    },
+    {
+      "name": "findFiles",
+      "resource": 558,
+      "slot": 15,
+      "width": 16,
+      "height": 15,
+      "pixels": 180,
+      "sha256": "802fe7a40e71295a49a44f4af32dc7c6841ebf59a6a7c06a9e742f005e1fcd0e"
+    },
+    {
+      "name": "find",
+      "resource": 558,
+      "slot": 17,
+      "width": 16,
+      "height": 15,
+      "pixels": 195,
+      "sha256": "cf3846acf3c7420972d15bba4bb784ffd25235d07a6fada1464a278a09a484fb"
+    },
+    {
+      "name": "incremental",
+      "resource": 558,
+      "slot": 18,
+      "width": 16,
+      "height": 15,
+      "pixels": 104,
+      "sha256": "e4683cc96c55c5d1ca550e93c9813032d7c7b36fd893504ee77bdafe2086e236"
+    },
+    {
+      "name": "comment",
+      "resource": 558,
+      "slot": 19,
+      "width": 16,
+      "height": 15,
+      "pixels": 70,
+      "sha256": "d63afea26a91c2f4072f9ea992a92ddd7f6fa5ad8a28c0bfe5874172ef6f56ee"
+    },
+    {
+      "name": "uncomment",
+      "resource": 558,
+      "slot": 20,
+      "width": 16,
+      "height": 15,
+      "pixels": 92,
+      "sha256": "0c2139953ba98171ff7e3278644d43a5dc6a46b9ee68760295b5134850074ffe"
+    },
+    {
+      "name": "debug",
+      "resource": 558,
+      "slot": 21,
+      "width": 16,
+      "height": 15,
+      "pixels": 171,
+      "sha256": "12441118fdc58e93d2f6e1cd41a007d9019be55b111aac0134ddf5891dc0f899"
+    },
+    {
+      "name": "break",
+      "resource": 558,
+      "slot": 22,
+      "width": 16,
+      "height": 15,
+      "pixels": 96,
+      "sha256": "9535203099b9b22b96a2b627f568b7d5614dfdca6383c96d8b3e8b74211ea859"
+    },
+    {
+      "name": "clearBreaks",
+      "resource": 558,
+      "slot": 23,
+      "width": 16,
+      "height": 15,
+      "pixels": 176,
+      "sha256": "a75beb0c3447b1aba5a8ee583a1de82e92f954a47b99aeccdf2a2d432bae0851"
+    },
+    {
+      "name": "enable",
+      "resource": 558,
+      "slot": 24,
+      "width": 16,
+      "height": 15,
+      "pixels": 96,
+      "sha256": "b91d837c52d28c32464b8d33ab4db2a8b92e8880ccaf10ca9dc417ca4b0f36a2"
+    },
+    {
+      "name": "disableAll",
+      "resource": 558,
+      "slot": 25,
+      "width": 16,
+      "height": 15,
+      "pixels": 152,
+      "sha256": "12b6cffbc9739e577a2c672c4dfee6a6066bcca78a75439a6195e8fb26d55192"
+    },
+    {
+      "name": "project",
+      "resource": 558,
+      "slot": 26,
+      "width": 16,
+      "height": 15,
+      "pixels": 182,
+      "sha256": "90294874e431d06154d53d9e273922a28aa95ed2adfb88541e057f4d79823ad6"
+    },
+    {
+      "name": "tools",
+      "resource": 558,
+      "slot": 27,
+      "width": 16,
+      "height": 15,
+      "pixels": 112,
+      "sha256": "835720919888ca887003d87e82a61d624b5ffa440487cb4dba1138d2f67bff6e"
+    },
+    {
+      "name": "translate",
+      "resource": 558,
+      "slot": 28,
+      "width": 16,
+      "height": 15,
+      "pixels": 152,
+      "sha256": "8eb10dd112f191e709fd935a26dc867e75e542e0bfe7bcd58b49d20e4ff12b7f"
+    },
+    {
+      "name": "build",
+      "resource": 558,
+      "slot": 29,
+      "width": 16,
+      "height": 15,
+      "pixels": 124,
+      "sha256": "fa7c90fa6646a2a03b588077754354900e8309a27857b6d2988110b0ff65aca4"
+    },
+    {
+      "name": "rebuild",
+      "resource": 558,
+      "slot": 30,
+      "width": 16,
+      "height": 15,
+      "pixels": 136,
+      "sha256": "6bf7228cf2e394a75bbbe741d8e7fb4b1634b46e92431081e5a83da5f97c5d00"
+    },
+    {
+      "name": "stopBuild",
+      "resource": 558,
+      "slot": 32,
+      "width": 16,
+      "height": 15,
+      "pixels": 144,
+      "sha256": "61c37f555c44c1f9d4308e1f670de55565334e3f15093b0d8bc4fde094a70938"
+    },
+    {
+      "name": "flash",
+      "resource": 558,
+      "slot": 33,
+      "width": 16,
+      "height": 15,
+      "pixels": 124,
+      "sha256": "a789cacf99257a75ca9cf5088e3f5ed1ce50235949bc1034402943b3b19eb55e"
+    },
+    {
+      "name": "options",
+      "resource": 558,
+      "slot": 34,
+      "width": 16,
+      "height": 15,
+      "pixels": 93,
+      "sha256": "6ded81cf13652c4e4f1e4a6f6283a3ee48470c3a0888b2901a9d70a733282d83"
+    },
+    {
+      "name": "manage",
+      "resource": 558,
+      "slot": 35,
+      "width": 16,
+      "height": 15,
+      "pixels": 162,
+      "sha256": "9bff42b35c41a36aa563f893b3470869808f58eb7ee50157bccf2445d6b3cb94"
+    },
+    {
+      "name": "multiProject",
+      "resource": 558,
+      "slot": 36,
+      "width": 16,
+      "height": 15,
+      "pixels": 165,
+      "sha256": "b3de1bb4081ab6b9dcb3ec3fa82babe09569fe05f27eec5b24687a0251f30651"
+    },
+    {
+      "name": "reset",
+      "resource": 558,
+      "slot": 37,
+      "width": 16,
+      "height": 15,
+      "pixels": 136,
+      "sha256": "a1b5d37c6b1970c13a366103e7eb27c62f7242a41bfc8237c7e2a887f168cb65"
+    },
+    {
+      "name": "run",
+      "resource": 558,
+      "slot": 38,
+      "width": 16,
+      "height": 15,
+      "pixels": 183,
+      "sha256": "092029876406f743313c0b779371be99060e1a36d3faeefb312afcb74b623744"
+    },
+    {
+      "name": "pause",
+      "resource": 558,
+      "slot": 39,
+      "width": 16,
+      "height": 15,
+      "pixels": 177,
+      "sha256": "17718086d4cdc9ce90754df41109409c75d6d1bf18be1e076f559531571891e2"
+    },
+    {
+      "name": "into",
+      "resource": 558,
+      "slot": 40,
+      "width": 16,
+      "height": 15,
+      "pixels": 67,
+      "sha256": "dba27343a85b0a9224634156b1cebf517e721e454711550a01cb826c52958544"
+    },
+    {
+      "name": "over",
+      "resource": 558,
+      "slot": 41,
+      "width": 16,
+      "height": 15,
+      "pixels": 72,
+      "sha256": "1d20645e9ebc5a8c8cbff1871a12c77a7c91d7084b3dd98461e2fe877d1553c5"
+    },
+    {
+      "name": "out",
+      "resource": 558,
+      "slot": 42,
+      "width": 16,
+      "height": 15,
+      "pixels": 72,
+      "sha256": "c7e6dd4d6e11f8044b32855cb3413b60b157dbaa5d937df62fcbb244901d645d"
+    },
+    {
+      "name": "cursor",
+      "resource": 558,
+      "slot": 43,
+      "width": 16,
+      "height": 15,
+      "pixels": 56,
+      "sha256": "6d4cbf5244960a75cd526924f95139da1f4329d01e1ddf0333af2a0b7dbff8e7"
+    },
+    {
+      "name": "source",
+      "resource": 558,
+      "slot": 44,
+      "width": 16,
+      "height": 15,
+      "pixels": 56,
+      "sha256": "a824e02da0c52be7e7d20c0f0637c7255be10763b967f36b336f419e5bc01dbb"
+    },
+    {
+      "name": "output",
+      "resource": 558,
+      "slot": 45,
+      "width": 16,
+      "height": 15,
+      "pixels": 182,
+      "sha256": "829538d13d994d7b59cafc22354cb0ec219b78c81a1e0b26e63169bb3cd2324f"
+    },
+    {
+      "name": "assembly",
+      "resource": 558,
+      "slot": 46,
+      "width": 16,
+      "height": 15,
+      "pixels": 192,
+      "sha256": "1ccccc293ec16dce5e4087dba74ebf9cee194e6491b3690772753f44f1107f6d"
+    },
+    {
+      "name": "registers",
+      "resource": 558,
+      "slot": 47,
+      "width": 16,
+      "height": 15,
+      "pixels": 117,
+      "sha256": "e1924315dfa888df2c32ad883762feac961d5dd19e2298e76fac9d45ecbd484f"
+    },
+    {
+      "name": "stack",
+      "resource": 558,
+      "slot": 48,
+      "width": 16,
+      "height": 15,
+      "pixels": 159,
+      "sha256": "f6eccdef7f1860c60d1943c82fdd98bedaf3c84c772c645616b25449d0d7d4de"
+    },
+    {
+      "name": "watch",
+      "resource": 558,
+      "slot": 49,
+      "width": 16,
+      "height": 15,
+      "pixels": 201,
+      "sha256": "e2368b082319043834f6f0b8892d1e2031a32a5050a563b021c1b8f4db76770b"
+    },
+    {
+      "name": "memory",
+      "resource": 558,
+      "slot": 50,
+      "width": 16,
+      "height": 15,
+      "pixels": 182,
+      "sha256": "cd1ad3f181c969bba707854148a48bbc1c4673cd89e612c437879a3eb18de358"
+    },
+    {
+      "name": "svd",
+      "resource": 558,
+      "slot": 53,
+      "width": 16,
+      "height": 15,
+      "pixels": 196,
+      "sha256": "9b3242f9cbe5aa27d6d1ae103cbfe53380d90480b9e28438c3dd36513ba874d4"
+    },
+    {
+      "name": "symbols",
+      "resource": 558,
+      "slot": 55,
+      "width": 16,
+      "height": 15,
+      "pixels": 200,
+      "sha256": "bbe56d9fb7eb0d1602b43c9d181c699a05bad4e785c94080dd345d0f5d1dc9ed"
+    },
+    {
+      "name": "book",
+      "resource": 558,
+      "slot": 58,
+      "width": 16,
+      "height": 15,
+      "pixels": 189,
+      "sha256": "5f5abb97191f3ea1b2755f11e6224861995272c61aece3d2705055efc51454b1"
+    },
+    {
+      "name": "functions",
+      "resource": 558,
+      "slot": 59,
+      "width": 16,
+      "height": 15,
+      "pixels": 44,
+      "sha256": "ac774245071b6c3c9ed0f8078a136f8f08781b8d7f84125bef35607e9f22e29c"
+    },
+    {
+      "name": "templates",
+      "resource": 558,
+      "slot": 64,
+      "width": 16,
+      "height": 15,
+      "pixels": 68,
+      "sha256": "0af9826c8905d421c9f60ec5e8f70cd0c34c0cc87320a600d5d1e9d2f91e213b"
+    },
+    {
+      "name": "outdent",
+      "resource": 558,
+      "slot": 69,
+      "width": 16,
+      "height": 15,
+      "pixels": 86,
+      "sha256": "1930a077a7e207b4a30ca43e92fb0605e25e32aba13761e5c497e0e82f5c14a2"
+    },
+    {
+      "name": "indent",
+      "resource": 558,
+      "slot": 70,
+      "width": 16,
+      "height": 15,
+      "pixels": 86,
+      "sha256": "4211d26f647bf61732c38e2fc31a8945f486c307cc70759ade9def43a8d8dca0"
+    },
+    {
+      "name": "rte",
+      "resource": 558,
+      "slot": 78,
+      "width": 16,
+      "height": 15,
+      "pixels": 113,
+      "sha256": "9d3daff7373582ebf64136fde3e238964d1e79f18e7292f3363e24107bc34e74"
+    },
+    {
+      "name": "pack",
+      "resource": 558,
+      "slot": 80,
+      "width": 16,
+      "height": 15,
+      "pixels": 193,
+      "sha256": "2d95bf86e8176da2e6add9b39b424cfa15d26b081041d0eb113a8397645b32ec"
+    },
+    {
+      "name": "packs",
+      "resource": 558,
+      "slot": 83,
+      "width": 16,
+      "height": 15,
+      "pixels": 126,
+      "sha256": "35c50052c525a7e935730997134cd68743fa45263593ca8e3a188649989dcd03"
+    },
+    {
+      "name": "batch",
+      "resource": 558,
+      "slot": 106,
+      "width": 16,
+      "height": 15,
+      "pixels": 132,
+      "sha256": "76ed6e03db739f0c1babc072e3ed2e4e31ff84081e6b6d2a673261caa8ef4079"
+    },
+    {
+      "name": "root",
+      "resource": 571,
+      "slot": 1,
+      "width": 16,
+      "height": 16,
+      "pixels": 85,
+      "sha256": "febb1de00b87d4a33635817096e5fdeb8aa6eff714a0a29106f65096484d9b0e"
+    },
+    {
+      "name": "component",
+      "resource": 571,
+      "slot": 16,
+      "width": 16,
+      "height": 16,
+      "pixels": 113,
+      "sha256": "8b7d2870812362c37f2369734c59cff54df739ddfd8a42cf630cc6767307dd95"
+    },
+    {
+      "name": "closedFolder",
+      "resource": 571,
+      "slot": 28,
+      "width": 16,
+      "height": 16,
+      "pixels": 152,
+      "sha256": "3ee56ca369021f201c1fa64cb2be6e18166686ba41bb8bc7cd1b1e8e82726db5"
+    },
+    {
+      "name": "folder",
+      "resource": 571,
+      "slot": 29,
+      "width": 16,
+      "height": 16,
+      "pixels": 154,
+      "sha256": "af328069c04cee1b8b26a351edb8df705de95101f5beaa3648e96abab205e573"
+    },
+    {
+      "name": "closedTarget",
+      "resource": 571,
+      "slot": 30,
+      "width": 16,
+      "height": 16,
+      "pixels": 165,
+      "sha256": "28245f37b6048de11df4f1871d35a816405637267c65f00d859f6e19c5fa42ae"
+    },
+    {
+      "name": "targetFolder",
+      "resource": 571,
+      "slot": 31,
+      "width": 16,
+      "height": 16,
+      "pixels": 167,
+      "sha256": "17e4fdffc2ed5ccc789925d017e1882f3c9c829413fe3abff4b06b86e967bcb4"
+    },
+    {
+      "name": "sourcePage",
+      "resource": 571,
+      "slot": 33,
+      "width": 16,
+      "height": 16,
+      "pixels": 174,
+      "sha256": "2597586a96c47983b07fc3eaab27f12052b30bd6f7d49de4515ccc9fbb1710ef"
+    },
+    {
+      "name": "sourceLocked",
+      "resource": 571,
+      "slot": 37,
+      "width": 16,
+      "height": 16,
+      "pixels": 184,
+      "sha256": "901d71729f9eba517aed36426a5003fca4a12af0597ae994ae838fdbf26a60aa"
+    },
+    {
+      "name": "file",
+      "resource": 571,
+      "slot": 46,
+      "width": 16,
+      "height": 16,
+      "pixels": 174,
+      "sha256": "a42f4ce75070e9ec2958afed3032ffa8e8891388f43be24216e9f5b1b27190d6"
+    },
+    {
+      "name": "fileLocked",
+      "resource": 571,
+      "slot": 51,
+      "width": 16,
+      "height": 16,
+      "pixels": 184,
+      "sha256": "e48e669c9dfc2aa42601b192e5259069f5f6ba3d1fab1637be38879b209de43f"
+    }
+  ]
+}

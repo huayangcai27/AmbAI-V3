@@ -1,0 +1,11 @@
+/* 只检查向量范围，不能代替产品身份、完整性和升级协议检查。 */
+int AmbVector(unsigned long sp, unsigned long reset, unsigned long begin, unsigned long end,
+              unsigned long ramBegin, unsigned long ramEnd);
+---
+int AmbVector(unsigned long sp, unsigned long reset, unsigned long begin, unsigned long end,
+              unsigned long ramBegin, unsigned long ramEnd)
+{
+    unsigned long entry = reset & ~1UL;
+    if (sp <= ramBegin || sp > ramEnd || (sp & 7UL) || !(reset & 1UL)) return 0;
+    return entry >= begin && entry < end;
+}

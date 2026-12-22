@@ -1,0 +1,485 @@
+.agent-workbench .ac-thread {
+  --ac-muted: var(--subtle);
+  --ac-edge: var(--line);
+  --ac-code: 13px/1.65 Consolas, "Microsoft YaHei UI", monospace;
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  color: var(--ink);
+  font:
+    14px/1.75 "Segoe UI",
+    "Microsoft YaHei UI",
+    sans-serif;
+  user-select: text;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.ac-thread .ac-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  overscroll-behavior: contain;
+}
+.ac-history { position:relative; }
+.ac-history-rows { min-width:0; }
+.ac-rail { position:absolute; left:-30px; top:0; width:14px; display:flex; flex-direction:column; align-items:center; gap:8px; padding:22px 0; height:max-content; max-height:calc(100vh - 120px); }
+.ac-rail::before { content:""; position:absolute; top:18px; bottom:18px; width:1px; border-left:1px dashed var(--line); opacity:.9; }
+.ac-rail button { appearance:none; position:relative; display:block; width:10px!important; min-width:10px!important; height:10px!important; min-height:10px!important; margin:0; border:0!important; border-radius:50%!important; background:var(--paper)!important; padding:0!important; color:var(--subtle); box-shadow:none!important; cursor:pointer; z-index:1; }
+.ac-rail button i { display:block; width:6px; height:6px; margin:2px; border:1px solid currentColor; background:var(--paper); border-radius:50%; transition:transform .2s ease, background .2s ease; }
+.ac-rail button:hover i, .ac-rail button:focus-visible i { transform:scale(1.6); background:var(--brand); color:var(--brand); }
+.ac-rail button span { position:absolute; left:15px; top:50%; transform:translateY(-50%) translateX(-4px); opacity:0; pointer-events:none; width:230px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 8px 24px #0002; font-size:12px; line-height:1.45; color:var(--ink); text-align:left; transition:opacity .18s ease, transform .18s ease; z-index:3; }
+.ac-rail button:hover span, .ac-rail button:focus-visible span { opacity:1; transform:translateY(-50%) translateX(0); }
+@container (max-width: 760px) { .ac-rail { display:none; } }
+.ac-message-actions { display:flex; gap:3px; margin-top:4px; opacity:0; transition:opacity .16s ease; }
+.ac-message:hover .ac-message-actions, .ac-message:focus-within .ac-message-actions { opacity:1; }
+.ac-message-actions button { border:0; background:transparent; color:var(--subtle); padding:3px 5px; border-radius:5px; cursor:pointer; }
+.ac-message-actions button:hover, .ac-message-actions button:focus-visible { color:var(--brand); background:var(--wash); }
+.ac-quote-action { font-size:12px; }
+.ac-annotations { margin-top:8px; border-top:1px dashed var(--line); padding-top:4px; font-size:12px; color:var(--subtle); }
+.ac-annotations blockquote { margin:5px 0; padding:5px 8px; border-left:2px solid var(--brand); background:var(--wash); color:var(--ink); }
+.ac-thread .ac-scroll:focus {
+  outline: none;
+}
+.ac-thread .ac-content {
+  width: min(920px, 100% - 56px);
+  margin: 0 auto;
+  padding: 12px 0 20px;
+}
+.ac-thread .ac-content > * + * {
+  margin-top: 25px;
+}
+/* 保留会话结束位置和状态定位，空结果不额外占一行。 */
+.ac-thread .ac-content > .ac-result:empty {
+  margin-top: 0;
+  min-height: 1px;
+}
+.ac-thread .ac-line,
+.ac-thread .ac-author,
+.ac-thread .ac-buttons,
+.ac-thread .ac-diff-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ac-thread .ac-line,
+.ac-thread .ac-diff-bar {
+  justify-content: space-between;
+}
+.ac-thread .ac-author {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.ac-thread time {
+  color: var(--ac-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ac-thread .ac-user {
+  width: fit-content;
+  max-width: 88%;
+  margin-left: auto;
+}
+.ac-thread .ac-user .ac-author {
+  flex-direction: row-reverse;
+  font-size: 12px;
+  color: var(--ac-muted);
+}
+.ac-thread .ac-user .ac-body {
+  background: var(--paper);
+  padding: 10px 16px;
+  border-radius: 15px 5px 15px 15px;
+}
+.ac-thread .ac-prose {
+  white-space: pre-wrap;
+}
+.ac-thread .ac-prose code {
+  background: var(--lifted);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font: var(--ac-code);
+}
+.ac-thread .ac-body > * + * {
+  margin-top: 8px;
+}
+.ac-thread .ac-detail[open] > summary {
+  margin-bottom: 8px;
+}
+.ac-thread .ac-detail[open] {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.ac-thread .ac-source {
+  font-size: 12px;
+  color: var(--subtle);
+}
+.ac-thread .ac-cache-hit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: var(--subtle);
+  font-size: 12px;
+}
+.ac-thread .ac-cache-hit button {
+  color: var(--brand);
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.ac-thread .ac-cache-hit button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ac-thread em,
+.ac-thread .ac-attachment-warning {
+  color: var(--caution);
+  font-size: 12px;
+  font-style: normal;
+}
+.ac-thread em {
+  margin-left: 8px;
+}
+.ac-thread button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  line-height: 20px;
+}
+.ac-thread button:not(:disabled):hover {
+  background: var(--paper);
+  border-color: var(--line);
+}
+.ac-thread button:focus-visible,
+.ac-thread summary:focus-visible,
+.ac-thread pre:focus-visible,
+.ac-thread .ac-diff:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.ac-thread button:disabled {
+  cursor: default;
+}
+.ac-thread button.ac-primary {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.ac-thread button.ac-primary:not(:disabled):hover {
+  color: var(--on-brand);
+  background: var(--brand);
+  border-color: var(--ink);
+}
+.ac-thread .ac-code,
+.ac-thread .ac-snapshot > pre {
+  margin: 10px 0 3px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--ac-edge);
+}
+.ac-thread .ac-code .ac-line {
+  padding: 5px 10px 5px 14px;
+  border-bottom: 1px solid var(--ac-edge);
+  font-size: 12px;
+  color: var(--ac-muted);
+}
+.ac-thread .ac-code .ac-line span {
+  flex: 1;
+}
+.ac-thread .ac-code button,
+.ac-thread .ac-diff-bar button {
+  padding: 1px 7px;
+  font-size: 12px;
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+}
+.ac-thread pre {
+  overflow: auto;
+  max-height: 330px;
+  font: var(--ac-code);
+  padding: 10px 14px;
+  scrollbar-width: thin;
+}
+.ac-thread summary {
+  color: var(--subtle);
+  cursor: pointer;
+  font-size: 13px;
+  list-style: none;
+  user-select: none;
+}
+.ac-thread summary::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  content: "";
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  margin: 0 10px 2px 2px;
+  flex: none;
+}
+.ac-thread details[open] > summary::before {
+  transform: rotate(135deg);
+}
+.ac-thread summary:hover {
+  color: var(--ink);
+}
+.ac-thread .ac-snapshot > img {
+  display: block;
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 6px;
+}
+.ac-thread .ac-thinking {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ac-muted);
+}
+.ac-thinking button {
+  color: inherit;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 2px;
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.ac-thinking button strong { color: var(--ink); font-weight: 500; }
+.ac-thinking button:hover strong { color: var(--brand); }
+.ac-thinking button[aria-expanded=true] svg { transform: rotate(180deg); }
+.ac-thinking button i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--brand);
+  border-radius: 50%;
+}
+.ac-thinking[data-live=true] i { border-right-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .ac-thinking[data-live=true] i { animation: ac-spin 1.2s linear infinite; }
+}
+@keyframes ac-spin { to { transform: rotate(360deg); } }
+.ac-thinking > div {
+  max-height: min(36vh, 22rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 6px 0 0 6px;
+  padding: 0 12px 0 16px;
+  border-left: 2px solid var(--ac-edge);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ac-thread .ac-evidence {
+  color: var(--ac-muted);
+  font-size: 13px;
+}
+.ac-thread .ac-evidence > summary {
+  display: flex;
+  align-items: center;
+}
+.ac-thread .ac-evidence summary span:first-child {
+  white-space: nowrap;
+}
+.ac-thread .ac-evidence summary span:last-child {
+  margin-left: 18px;
+  color: var(--ac-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ac-thread .ac-evidence .ac-message {
+  padding: 10px 0 2px 18px;
+  margin-left: 5px;
+  border-left: 1px solid var(--ac-edge);
+}
+.ac-thread .ac-evidence .ac-author {
+  font-size: 12px;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.ac-thread .ac-evidence .ac-prose {
+  max-height: 20em;
+  overflow: auto;
+}
+.ac-thread .ac-changes {
+  border: 1px solid var(--ac-edge);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.ac-thread .ac-changes > .ac-line,
+.ac-thread .ac-file summary {
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.ac-thread .ac-file {
+  border-top: 1px solid var(--ac-edge);
+}
+.ac-thread .ac-file summary {
+  display: flex;
+  align-items: center;
+}
+.ac-thread .ac-file summary span {
+  flex: 1;
+  font: var(--ac-code);
+}
+.ac-thread .ac-file summary small {
+  margin-left: 12px;
+  color: var(--ac-muted);
+  font-size: 12px;
+}
+.ac-thread .ac-file > .ac-code {
+  margin: 8px 12px 12px;
+}
+.ac-thread .ac-diff-bar {
+  background: var(--paper);
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--ac-muted);
+}
+.ac-thread .ac-diff {
+  overflow: auto;
+  max-height: min(345px, 40vh);
+  font: var(--ac-code);
+  white-space: pre;
+  tab-size: 4;
+  scrollbar-width: thin;
+}
+.ac-thread .ac-hunk {
+  width: max-content;
+  min-width: 100%;
+}
+.ac-thread .ac-hunk + .ac-hunk {
+  margin-top: 8px;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+.ac-thread .ac-hunk > div {
+  padding: 0 14px 0 0;
+}
+.ac-thread .ac-hunk span {
+  display: inline-block;
+  width: 6ch;
+  padding-right: 1ch;
+  margin-right: 0.5ch;
+  color: var(--subtle);
+  text-align: right;
+  border-right: 1px solid #00000008;
+  user-select: none;
+}
+.ac-thread .ac-hunk > [data-mark="+"] {
+  color: var(--ink);
+  background: var(--wash);
+}
+.ac-thread .ac-hunk > [data-mark="-"] {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+.ac-thread .ac-hunk .ac-eof {
+  color: var(--caution);
+  padding-left: 13ch;
+}
+.ac-thread .ac-status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.ac-thread .ac-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.ac-thread [data-status="done"] .ac-status i {
+  background: var(--brand);
+}
+.ac-thread [data-status="running"] .ac-status i {
+  background: var(--info);
+  box-shadow: 0 0 0 4px #4484f515;
+}
+.ac-thread [data-status="failed"] .ac-status i {
+  background: var(--danger);
+}
+.ac-thread .ac-result:has(.ac-action) .ac-status {
+  color: var(--caution);
+  font-weight: 600;
+}
+.ac-thread .ac-result:has(.ac-action) .ac-status i {
+  background: var(--caution);
+}
+.ac-thread .ac-action {
+  font-size: 13px;
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-radius: 10px;
+  border: 1px solid var(--ac-edge);
+}
+.ac-thread .ac-action p {
+  margin: 4px 0 12px;
+}
+.ac-thread .ac-buttons {
+  justify-content: flex-end;
+}
+.ac-thread .ac-queue {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--subtle);
+}
+.ac-thread .ac-queue ol {
+  margin: 6px 0;
+  padding-left: 2em;
+  white-space: pre-wrap;
+}
+.ac-thread button.ac-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 12px #1f292f15;
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+.ac-copy-buffer {
+  position: fixed;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  top: 0;
+  left: 0;
+}
+@container (max-width: 550px) {
+  .ac-thread .ac-content {
+    width: calc(100% - 28px);
+  }
+  .ac-thread .ac-user {
+    max-width: 96%;
+  }
+  .ac-thread .ac-file summary {
+    padding: 8px;
+  }
+  .ac-thread .ac-hunk span {
+    width: 5ch;
+  }
+  .ac-thread .ac-action {
+    padding: 10px;
+  }
+}

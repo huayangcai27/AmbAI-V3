@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>双模式使用说明与目标选项　·　AmbAI Next P4</title>
+<style>
+:root{--ink:#13283e;--faded:#536679;--line:#d1dbe4;--accent:#1159a7;--back:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--back)}
+main,header>div{width:min(1276px,100% - 48px);margin:auto}
+header{background:#122940;color:#edf5fc}
+header>div,nav,.bar,.tools,figcaption,.tabs,.links,.readout,.example{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header>div,figcaption,.bar{justify-content:space-between}
+header>div{padding:11px 0}
+header b{font-size:15px;font-weight:600}
+header span{font-size:13px;color:#bdd3e8;padding-left:14px;margin-left:12px;border-left:1px solid #477092}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header a{color:#dcecff;font-size:13px}
+h1{margin:0;font-size:25px;line-height:1.4;letter-spacing:.3px}
+h2{font-size:17px;margin:8px 0}
+p{margin:0}
+small,figcaption span,.muted{font-size:13px;color:var(--faded)}
+.bar{padding:19px 0 10px}
+.bar p{margin-top:5px}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--accent)}
+button,select{background:white;border:1px solid #becbd8;border-radius:4px;padding:5px 12px}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:2px solid #2482dc;outline-offset:3px}
+.mode-select{display:flex}
+.mode-select button:first-child{border-radius:4px 0 0 4px}
+.mode-select button:last-child{border-radius:0 4px 4px 0;border-left:0}
+.tabs{gap:0;border-bottom:1px solid #bdcbd8}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 17px 8px;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-top:13px}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:7px;gap:3px}
+figcaption b{font-size:14px}
+.frame{display:block;position:relative;width:100%;aspect-ratio:626/465;overflow:hidden;background:#e9edf1;box-shadow:0 0 0 1px #becbd6;border-radius:6px}
+.frame img{display:block;width:100%;height:100%}
+.frame img.client{position:absolute;top:5.5914%;left:.15974%;width:99.6805%;height:94.19355%}
+.caption{display:flex;align-items:center;padding:0 3%;font-size:12px;color:var(--faded);position:absolute;top:0;height:5.6%}
+#overlay{max-width:626px;margin:12px auto 0}
+#overlay figure{position:relative}
+#overlay .frame{box-shadow:none;border-radius:0}
+#swipe{display:block;touch-action:pan-y;cursor:ew-resize;outline:1px solid #c2cdd9;--split:50%}
+#swipe .layer{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#swipe:after{content:"";position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#0071cf;box-shadow:0 0 0 1px #ffffffb3;pointer-events:none}
+#swipe img{pointer-events:none;user-select:none}
+#level{width:100%;display:block;margin:7px 0 0}
+.readout{padding:14px 0;align-items:baseline;gap:10px}
+.readout b{color:var(--accent)}
+.readout p{flex:1;min-width:200px}
+.links{gap:15px;font-size:13px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:10px 0 21px;border-block:1px solid var(--line)}
+.foot p,.foot div{color:#425469;font-size:13px;line-height:1.9}
+.foot h2{color:var(--ink);font-size:15px;margin:4px 0}
+code,kbd{font:13px/1.4 Consolas,monospace}
+kbd{font-size:12px;padding:1px 4px;border:1px solid #c4d0da;border-radius:3px;background:#fff;color:#13283e;white-space:nowrap}
+footer{padding:16px 0 26px}
+footer p{margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.tabs button{padding-inline:11px}.readout .links{width:100%}.foot{gap:18px}.stage{gap:16px}}
+@media(max-width:820px){.stage,.foot{grid-template-columns:minmax(0,1fr)}.stage{max-width:626px;margin:auto}.foot{gap:12px}.tabs button{width:20%;padding-inline:0}.bar{gap:10px}main,header>div{width:min(100% - 26px,750px)}header>div{gap:6px}header nav{gap:12px}.readout p{min-width:100%}.tools{gap:8px}.caption{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div><b>AmbAI Next <span>P4　双模式工作台</span></b><nav><a href="screenshots/dual-agent.png">Agent</a><a href="screenshots/dual-ide.png">IDE</a><a href="Icons.html">图标索引</a><a href="evidence/summary.json">目标选项验证记录</a></nav></div></header>
+<main>
+<details open style="margin:18px 0;padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:#fff">
+  <summary style="cursor:pointer;font-size:17px;font-weight:600">从 Agent 开始，随时切换到 IDE</summary>
+  <p style="margin-top:8px">在 Agent 左下角选择“内网账号登录”或“外网自定义API登录”，也可跳过。两种登录方式只决定可选模型以及模型请求使用的服务和凭据。登录、切换、退出或跳过均保留原项目、任务、对话、草稿、附件、资料授权和技能设置。IDE 和手动工具无需登录。登录后，AmbAI 会为当前 Windows 用户加密保存上次使用的模型服务，重启后自动恢复。主动退出或切换账号会清除原登录。公司网关使用 HTTP，请仅在可信内网使用。切至外网后，请核对要发送给服务商的上下文。</p>
+  <p style="margin-top:8px">常规启动打开中文新任务。按 <kbd>Ctrl+O</kbd> 选择项目，输入 <kbd>@</kbd> 引用文件，输入 <kbd>/</kbd> 选择工具或技能。项目资料首次交给模型前，请在“工具 → 资料授权”中选择目录和资料类型。可在<a href="screenshots/dual-tools.png">工程分析与知识</a>中手动深度分析。</p>
+  <p style="margin-top:8px">选择产品根目录或 <code>.ambaiproj</code> 后，点击左侧 <b>工程管理</b>，按 APP、IAP 核对目标和编译器。<b>结构检查</b> 会列出编号、版本、分区与引用差异。<b>迁移预览</b> 只展示拟调整和保留的项目。两者都不会移动文件或执行构建脚本。</p>
+  <p style="margin-top:8px">在 <b>工程备份</b> 中预览、创建并核验本机备份。填写产品信息，预览清单后可生成工程副本。打开副本时先看标题中的“副本”标识，核实脚本和工具路径后再构建。旧协议字段、原生目录和正式固件不会自动改写。</p>
+  <p>选择“自主执行”或“先审方案”，再选“原工程”或“隔离副本”。按 <kbd>Enter</kbd> 发送，任务运行中会排队。按 <kbd>Ctrl+Enter</kbd> 立即纠正，按 <kbd>Shift+Enter</kbd> 换行。纠正前排队的改动会先展示方案。重启后，异常中断的任务等你核对并点击“继续”。</p>
+  <p>点击左下角账号，或按 <kbd>Ctrl+,</kbd> 打开<a href="screenshots/agent-settings.png">设置</a>。按 <kbd>Ctrl+F</kbd> 搜索，按 <kbd>Esc</kbd> 返回。账号与模型、工具路径和快捷键属于应用设置。技能与服务、资料授权和工程专属规则按当前工程管理。只有手动保存才会写入 <code>.ambai/AGENTS.md</code>，规则不会自动发给模型或更改授权。</p>
+  <p>打开任务后，用右侧工具栏查看任务摘要、工程资料、代码变更和验证结果。按 <kbd>Ctrl+Alt+B</kbd> 展开或收起面板。<a href="screenshots/agent-side-chat.png">侧边对话</a>用于只读追问，会发送本任务与侧聊的近期对话文字，不自动附带文件。点击“引用到主任务”只会追加到草稿，核对后再发送。图中账号和回答使用模拟数据。</p>
+  <p>点击右上角的模式名称或按 <kbd>Ctrl+J</kbd> 切换。点击 IDE 旁的下拉箭头可独立显示或合并 IDE。切换时各自保留工程，选择“在 IDE 打开当前工程”才会交接。IDE 中右键将选区加入 Agent 草稿，确认后再发送。IDE 默认英文，可在 Help 菜单切换中文。</p>
+</details>
+<div class="bar">
+  <div><h1>目标选项对照</h1><p class="muted">在 AmbAI 中按 <kbd>Alt+F7</kbd> 打开当前目标，按 <kbd>Ctrl+Tab</kbd> 切换选项页。</p></div>
+  <div class="tools">
+    <label>对照版本　<select id="variant"><option value="ambai">CM3 Simulator · 浅色</option><option value="dark">CM3 Simulator · 深色</option><option value="gcc">GCC 示例 · 浅色</option></select></label>
+    <div class="mode-select" role="group" aria-label="对照方式"><button id="side" aria-pressed="true">并排</button><button id="stack" aria-pressed="false">叠图</button></div>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="选项页"></nav>
+<div id="pair" class="stage">
+  <figure>
+    <figcaption><b id="left"></b><span id="leftSize"></span></figcaption>
+    <a class="frame" id="refLink" href="screenshots/keil-1.png" title="打开参考原图"><span class="caption" hidden>Keil 5.35　·　客户区截图</span><img id="reference" src="screenshots/keil-1.png" width="626" height="465" alt="Keil 参考"></a>
+  </figure>
+  <figure>
+    <figcaption><b id="right"></b><span>626 × 465　·　实测</span></figcaption>
+    <a class="frame" id="viewLink" href="screenshots/ambai-1.png" title="打开 AmbAI 实测原图"><img id="view" src="screenshots/ambai-1.png" width="626" height="465" alt="AmbAI 实测"></a>
+  </figure>
+</div>
+<div id="overlay" hidden>
+  <figure>
+    <figcaption><b>左侧　Keil 5.35</b><span>拖动分界线或移动滑块</span><b>右侧　AmbAI Next</b></figcaption>
+    <div class="frame" id="swipe">
+      <span class="caption" hidden>Keil 5.35　·　客户区截图</span>
+      <img id="compareLeft" src="screenshots/keil-1.png" alt="Keil 对照原图" draggable="false">
+      <div class="layer"><img id="compareRight" src="screenshots/ambai-1.png" alt="AmbAI 对照原图" draggable="false"></div>
+    </div>
+    <input id="level" aria-label="分界线位置" type="range" min="0" max="100" value="50">
+  </figure>
+</div>
+<div class="readout" aria-live="polite"><b id="pageName"></b><p id="detail"></p><nav class="links"><a id="source" href="screenshots/keil-1.png">Keil 原图</a><a id="current" href="screenshots/ambai-1.png">AmbAI 原图</a></nav></div>
+<div class="foot">
+  <div><h2>查看与切换</h2><p>在工程树右击目标、组或文件，打开对应的选项。聚焦页签后按方向键切换，<kbd>Home</kbd> 和 <kbd>End</kbd> 跳至首尾。<kbd>F1</kbd> 查看<a href="screenshots/help.png">字段说明</a>，<kbd>Esc</kbd> 返回。</p></div>
+  <div><h2>哪些内容能改</h2><p>导入工程的配置和内存布局只读。AmbAI 新建的独立 GCC 工程可以编辑宏、包含目录、优化项与<a href="screenshots/inheritance.png">分组设置</a>。调试偏好保存在本机。“默认值”只改当前页草稿，点“确定”才保存。</p></div>
+  <div><h2>显示与读数</h2><p>默认界面字号为 12 px。查看 <a href="screenshots/final125.png">125% 缩放</a>、<a href="screenshots/final150.png">150% 缩放与大字号</a>。开关呈灰色时，请悬停查看含义。存储区读数仅供核对，最终分布以链接文件和构建结果为准。</p></div>
+</div>
+<footer>
+  <nav class="links"><a href="evidence/target-report.json">实测坐标</a><a href="evidence/rebuild.json">离线复建</a><a href="evidence/inputs.json">构建输入</a><a href="https://www.keil.com/support/man/docs/uv4/uv4_dg_adstarg.asp" target="_blank" rel="noreferrer">Keil 目标页说明 ↗</a></nav>
+  <p class="muted">目标页使用提供的完整窗口截图，其余九页来自本机 Keil 5.35 的客户区截图，按原尺寸放在标题栏下方。AmbAI 各页为独立测试副本的运行截图。调试工具检测结果仅对应测试环境。</p>
+</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const pages=[
+["器件","Device","在当前工程里搜索器件，查看厂商、软件包与处理器声明。浏览其他条目不会切换构建目标。"],
+["目标","Target","IROM1 从 0x0 开始，大小为 0x40000。IRAM1 从 0x20000000 开始，目标分配了 0x1F000，器件声明为 0x20000。"],
+["输出","Output","查看构建目录、输出文件名和生成选项。最近构建只显示已经在本版登记的结果。"],
+["清单","Listing","分组显示汇编、编译与链接清单，保留 MAP 和构建日志入口。"],
+["用户","User","按编译前、构建前和构建后三个阶段检查命令。查看选项不会执行命令。"],
+["C/C++","C/C++ (AC6)","显示定义、取消定义、语言标准、优化与包含目录。界面按当前目标的编译器调整。"],
+["汇编","Asm","汇编器参数、条件编译符号和源文件来自当前目标。"],
+["链接","Linker","这个示例通过 ARMCM3_ac6.sct 指定布局。可从此页打开工程内已收录的分散加载文件。"],
+["调试","Debug","本机可选择 Renode 或 J-Link。修改偏好不会发起连接，不会下载固件。"],
+["工具","Utilities","原工程下载驱动与 AmbAI 检测到的工具分开显示。打开这一页不会写入设备。"]
+]
+const gcc=[
+"当前示例的器件为 AT32F423CCT7。使用同一组选项页，按 GCC 工程提供的信息显示。",
+"预设为 demo，链接脚本为 demo.ld。FLASH 从 0x08000000 开始，大小 256 KiB。RAM 从 0x20000000 开始，大小 48 KiB。",
+"构建目录和目标名称来自 CMake 预设。","已登记的构建结果可在此核对。","外部 CMake 规则仍由原工程控制。",
+"导入的 CMake 预设保留原配置。新建独立 GCC 工程后可编辑宏和包含目录。","这里只展示当前工程可识别的汇编信息。",
+"查看当前目标引用的 demo.ld 和链接入口。不会执行 CMake 来推断表达式。"
+]
+let index=1
+const buttons=pages.map(([label],i)=>{
+ const b=document.createElement("button")
+ b.type="button";b.textContent=label
+ b.onclick=()=>{index=i;redraw()}
+ byId("tabs").append(b)
+ return b
+})
+function redraw(){
+ const v=byId("variant").value, [name,en,detail]=pages[index]
+ const ref="screenshots/keil-"+index+".png",view="screenshots/"+v+"-"+index+".png"
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)))
+ byId("left").textContent="Keil 5.35　/　"+en
+ byId("right").textContent="AmbAI Next　/　"+name+(v==="gcc"?"　·　GCC":v==="dark"?"　·　深色":"")
+ byId("leftSize").textContent=index===1?"626 × 465　·　参考":"624 × 438　·　客户区"
+ byId("source").href=byId("refLink").href=ref
+ byId("current").href=byId("viewLink").href=view
+ for(const id of ["reference","compareLeft"]){
+   const el=byId(id);el.src=ref;el.alt="Keil 5.35 "+en;el.classList.toggle("client",index!==1)
+ }
+ for(const id of ["view","compareRight"]){
+   const el=byId(id);el.src=view;el.alt="AmbAI Next "+name+"页"
+ }
+ document.querySelectorAll(".caption").forEach(el=>el.hidden=index===1)
+ byId("pageName").textContent=name
+ byId("detail").textContent=v==="gcc"&&gcc[index]?gcc[index]:detail
+}
+byId("variant").onchange=redraw
+byId("tabs").onkeydown=e=>{
+ if(!["Home","End","ArrowLeft","ArrowRight"].includes(e.key))return
+ e.preventDefault()
+ index=e.key==="Home"?0:e.key==="End"?9:(index+(e.key==="ArrowLeft"?9:1))%10
+ buttons[index].focus();redraw()
+}
+function switchMode(stack){
+ byId("pair").hidden=stack;byId("overlay").hidden=!stack
+ byId("side").setAttribute("aria-pressed",String(!stack))
+ byId("stack").setAttribute("aria-pressed",String(stack))
+}
+byId("side").onclick=()=>switchMode(false)
+byId("stack").onclick=()=>switchMode(true)
+const level=byId("level"), swipe=byId("swipe")
+function slide(){swipe.style.setProperty("--split",level.value+"%")}
+function move(e){
+ if(!swipe.hasPointerCapture(e.pointerId))return
+ const b=swipe.getBoundingClientRect()
+ level.value=String((e.clientX-b.left)/b.width*100);slide()
+}
+swipe.onpointerdown=e=>{if(e.button===0){swipe.setPointerCapture(e.pointerId);move(e)}}
+swipe.onpointermove=move
+level.oninput=slide
+redraw()
+</script>
+</body>
+</html>

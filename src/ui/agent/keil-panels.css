@@ -1,0 +1,76 @@
+/* 阶段 4 去 IDE 化新增面板：Keil 操作工具条与检查点回滚的轻量样式 */
+.keil-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 10px 6px;
+  padding: 6px 10px;
+  max-height: 42vh;
+  overflow: auto;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.assistant-view .keil-bar { margin: 0 0 2px; }
+.keil-bar nav { display:flex; flex-wrap:wrap; gap:2px; }
+.keil-bar .keil-toggle { background:var(--wash); color:var(--brand); font-weight:600; }
+.keil-bar .keil-bar-actions button { border:1px solid var(--line); }
+.keil-bar-target select { min-width:0; max-width:min(240px,40vw); opacity:1; color:var(--ink); }
+.keil-bar small { color:var(--subtle); font-size:12px; }
+.keil-bar .keil-result pre { overflow:auto; }
+.keil-bar-main,
+.keil-bar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.keil-bar-actions small.keil-risk-note {
+  color: var(--subtle);
+}
+.keil-light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9ca3af;
+  display: inline-block;
+}
+.keil-light[data-state="ready"] { background: var(--brand); }
+.keil-light[data-state="building"],
+.keil-light[data-state="flashing"],
+.keil-light[data-state="entering"],
+.keil-light[data-state="exiting"],
+.keil-light[data-state="debugging"] { background: #2563eb; }
+.keil-light[data-state="error"] { background: #dc2626; }
+.keil-bar-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--subtle);
+}
+.keil-bar .keil-bar-actions button.keil-danger {
+  border-color: color-mix(in srgb,var(--danger) 44%,var(--line));
+  color: var(--danger);
+}
+.keil-bar-meta {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.keil-result {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--lifted);
+}
+.keil-result[data-keil-result="failed"],
+.keil-result[data-build-log-result="failed"],
+.keil-result[data-checkpoint-result="failed"] {
+  background: var(--danger-bg);
+}
+.keil-checkpoints {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

@@ -1,0 +1,666 @@
+[
+  {
+    "path": ".ignore",
+    "sha256": "125e10d01e0af75575b4491b73f7eab5001cd3d2d69c80e8b3efe3ca0e359fe2"
+  },
+  {
+    "path": ".storybook/main.ts",
+    "sha256": "4902f3c61a6f3c2c20c8830cbb615731973446d1a3cd7475cb3538e690b2d84a"
+  },
+  {
+    "path": ".storybook/preview.ts",
+    "sha256": "c73b520ea6249ceec7091a34f8c7b222ab566fd9a203f0ca39c15e3202c3cb7f"
+  },
+  {
+    "path": "Cargo.lock",
+    "sha256": "3b9db1cea9b3e4de8fa34d1baaa5ebb83ed57510dec8fc17319cc9f36b31207a"
+  },
+  {
+    "path": "Cargo.toml",
+    "sha256": "2a63d78a6e4a9964b5a60ad75a857244c52babf66c6f75bb355f9f427a5dcb55"
+  },
+  {
+    "path": "native/trace/Cargo.toml",
+    "sha256": "b3ddace8abc64603705cfd73c88ee162bbe9d9849d595aab90e6f7038c5d059d"
+  },
+  {
+    "path": "native/trace/src/main.rs",
+    "sha256": "bbd13318942313f39b2d4111d4dfdd892fc8084fedaa73f753f16e9dd7455ec4"
+  },
+  {
+    "path": "package.json",
+    "sha256": "19d793d400f9a754445b559cc0a2e5ac632222513b67e7bcd5cf6a8a69ec77e1"
+  },
+  {
+    "path": "pnpm-lock.yaml",
+    "sha256": "a367250fcca37c545ca66f38fc894e444ce774e6c450d7af6cf4de64e9ef6447"
+  },
+  {
+    "path": "pnpm-workspace.yaml",
+    "sha256": "64559acbcb049a2b9d597b6faaa1aa46818432a12c3729c526ae096d8fae19a0"
+  },
+  {
+    "path": "requirements-test.txt",
+    "sha256": "9d3b0f3cb8ab266a0b03b0eca32dcf98ac60b514c39b9e3f2030da1f788ff650"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9"
+  },
+  {
+    "path": "runtime/python/serial/__init__.py",
+    "sha256": "5dec897fdef45a0eaf63eacda1e01d62e1e75490302584ae0238f75376592344"
+  },
+  {
+    "path": "runtime/python/serial/__main__.py",
+    "sha256": "a12a559270d2d98aa7d89757943b39164d04f1c71d88b209697bcf5948b3423d"
+  },
+  {
+    "path": "runtime/python/serial/rfc2217.py",
+    "sha256": "9dc1bfe53b38d8cfd39bfed737743b884db8cbe946730bb68c2dcc15212fe817"
+  },
+  {
+    "path": "runtime/python/serial/rs485.py",
+    "sha256": "f6deb2b8672d7b7ea093c1b553a3606e82951ad25416ab5ba403978fbbd8c4cd"
+  },
+  {
+    "path": "runtime/python/serial/serialcli.py",
+    "sha256": "bb94271bdd14c6db6ab061bd9d88248f4194c9bd3020ec739548312788027338"
+  },
+  {
+    "path": "runtime/python/serial/serialjava.py",
+    "sha256": "01c1cba760ffb008a1bbb2ffc02720f26b64edeb5feb30320782ffb6eb61568f"
+  },
+  {
+    "path": "runtime/python/serial/serialposix.py",
+    "sha256": "5d56f98513391e1766a1847a04e2e1202ced4172a152803ba1c823a149a9b6f9"
+  },
+  {
+    "path": "runtime/python/serial/serialutil.py",
+    "sha256": "3c84f8c7c319f161a85d6f8db5bedc4f65255714589bdcbeee6f2daf65a17c0a"
+  },
+  {
+    "path": "runtime/python/serial/serialwin32.py",
+    "sha256": "17681ea9a650120c71db1aae9b8881301a40d38c47b34bb0da050e3f5bfbbe00"
+  },
+  {
+    "path": "runtime/python/serial/threaded/__init__.py",
+    "sha256": "8a45e52987a3465cf30b37bd930c51fee00129ad587ee4f2a9c3e3c375515752"
+  },
+  {
+    "path": "runtime/python/serial/tools/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runtime/python/serial/tools/hexlify_codec.py",
+    "sha256": "1512523bca5f8cce8047dfd206a2f7e1ee742d592f9737c529d98249c1a7e34f"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports_common.py",
+    "sha256": "c791c88211b8348cfe5dfe625fa1a4ef165f75e69db36b6a0ac7f226187721fb"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports_linux.py",
+    "sha256": "5275355583f534923b27c667ee063e03699b8b596e81b159495ced7d7f0fd695"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports_osx.py",
+    "sha256": "7a879f3068ae26a0be382bbd6805aaa895fbe701a5073a2a67a91d98c03cd8b3"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports_posix.py",
+    "sha256": "118a83e6445b9347f66b9b1c6914b8b605860729e4a551fbee36bf1ba4b75211"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports_windows.py",
+    "sha256": "53813370e02253ae8b5a83dd317236a0e3382c2779bcac0edc381e4d3e8cdea7"
+  },
+  {
+    "path": "runtime/python/serial/tools/list_ports.py",
+    "sha256": "7830e8c888684b77fd0f7095a6d86a95052a891da5f97d154c618e063b8ce1ec"
+  },
+  {
+    "path": "runtime/python/serial/tools/miniterm.py",
+    "sha256": "7d7be4114f4513253b1cf48d13c6dd5f638282219880279ed3aeb2179f27a2db"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_alt.py",
+    "sha256": "fa46280a0cbd1b231637ac02f0e7b0f052f4e0b8cbe0db71dc71d5a924ca19c4"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_cp2110.py",
+    "sha256": "8942ce4f855dc36d0fff0da37d259db74ae8518d4abbcc495471d873a7772266"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_hwgrep.py",
+    "sha256": "19d29d43db44c4a447273b223dc43d13199a2daebe03bd6ae768b88d0c66a019"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_loop.py",
+    "sha256": "e5b6abaeefe17f03646b28e3073e30dec9c1267d06ec2f9f1bbf9098769e4d6a"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_rfc2217.py",
+    "sha256": "20f3bcaf7a4537ac840e5d59bf68e05277c86b4b50d2263466c0fcff184051e4"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_socket.py",
+    "sha256": "428b5a1c23ddeadf74dd6ffd7dad8bbffe6e125ab49e88abd828b5d1af7ced73"
+  },
+  {
+    "path": "runtime/python/serial/urlhandler/protocol_spy.py",
+    "sha256": "15d51a538dfe6e5d4a5d3cbf4b81e1cf2195e61a54b28a66f08a93ad7d955fee"
+  },
+  {
+    "path": "runtime/python/serial/win32.py",
+    "sha256": "964eaba1df661e4ab381c8666aa077ca08939260164cd434d0827df39663bd32"
+  },
+  {
+    "path": "samples/AC5/demo.sct",
+    "sha256": "6886750c9e176d807643a12416b9531473679a49affca7434c43c4aad20b00a4"
+  },
+  {
+    "path": "samples/AC5/main.c",
+    "sha256": "82634e11d968ab44fac4c2c1b17375e922ecb81a955459ebd9bf6e32550e66ce"
+  },
+  {
+    "path": "samples/AC5/Minimal.uvprojx",
+    "sha256": "bd682f724ddc2a6b8a564bad971d9aa13f1633b3fbf9fe8da1ff434be77831e6"
+  },
+  {
+    "path": "samples/DualTarget/CMakeLists.txt",
+    "sha256": "3e16a16d3384e9e3c9f5049b8e017d35ace8ec93d4b9a78b168f5e85ee4aadc9"
+  },
+  {
+    "path": "samples/DualTarget/CMakePresets.json",
+    "sha256": "df9981143587b6612dcc202c1d288b10379a938ec350bdef03218d12da9b5f15"
+  },
+  {
+    "path": "samples/DualTarget/Demo.ambaiproj",
+    "sha256": "da02b0186d51accd79e3dc2d4f57b8c759c001df88dd700c057d50aa1c01756f"
+  },
+  {
+    "path": "samples/DualTarget/demo.ld",
+    "sha256": "5953a7c02affcadbe238efcc1d1a1bc781c9c0c9092cfce983ae84e32eded385"
+  },
+  {
+    "path": "samples/DualTarget/demo.sct",
+    "sha256": "16b13565b6c3f3275062bce2f675d54b351786a9aa283acd79312e156dbf75e8"
+  },
+  {
+    "path": "samples/DualTarget/Demo.uvprojx",
+    "sha256": "b8712db9c7cbe1962df88aee03d08cc3587998babd652de99d85c737499c297d"
+  },
+  {
+    "path": "samples/DualTarget/main.c",
+    "sha256": "4675cc320a070956b60787f71641ba46690869a11c778b86755ac2cda794b074"
+  },
+  {
+    "path": "samples/Independent/CMakeLists.txt",
+    "sha256": "3553a9f3a05da97de6ebca56995abf4d5cb579b93263124fe428b06adf70c93d"
+  },
+  {
+    "path": "samples/Trace/RTU03.csv",
+    "sha256": "c2fb5db65893ad991ed40843231a5d7e78845ea5f8718955ddee23f4bfaa35c6"
+  },
+  {
+    "path": "scripts/build-native.ps1",
+    "sha256": "6d626842c01fdcf3517965816a92fc086792c0b6ba4d5bf8199b64d4326d4fab"
+  },
+  {
+    "path": "scripts/build.mjs",
+    "sha256": "8cfe7ddfd264e3698ce06bb92d6c79015dc0518fbd54d26b1ae71192aae85b2c"
+  },
+  {
+    "path": "scripts/clangd.py",
+    "sha256": "b98c0810643ec19b667d022da694ce8fb3b6283414331502e1dc4202d3885647"
+  },
+  {
+    "path": "scripts/icon.mjs",
+    "sha256": "4466614d7bb7d2db67bafa17ceadc7673bf022c7aba3d00401f8e1405e993475"
+  },
+  {
+    "path": "scripts/import-keil-icons.ps1",
+    "sha256": "67e7278c2db1949b484b7ee00dcc2b83563d8c7a1916031b0568d885e1f21d42"
+  },
+  {
+    "path": "scripts/runtime.ps1",
+    "sha256": "c877e869be40df0cde96194b5239b020179293cb2abeb090ef345a39452f6983"
+  },
+  {
+    "path": "scripts/shortcut.ps1",
+    "sha256": "4eba627fb2b234eb98e67d10c347ba7bad88f3ae67617520aff60b885bdc0936"
+  },
+  {
+    "path": "scripts/start.mjs",
+    "sha256": "92b637537a85930a3d853c2d4d35967d7bc30dd05f4f793c34a79ae6e3f935e8"
+  },
+  {
+    "path": "services/host_amb300m/Includes.h",
+    "sha256": "8122bba8030ec774ddf96d66a2fbe483d5e93ef7e3fd9cb66c6c4b9daa2c7fdf"
+  },
+  {
+    "path": "services/host_check.py",
+    "sha256": "1d1fb3aa5af22f7540c243792983f26e907bfa8ab0d46d34a433fb6313158891"
+  },
+  {
+    "path": "services/model_input.py",
+    "sha256": "15876ed91a125a9d4f347a18a1de586b7039af465c2e352061fa5262c18b9bde"
+  },
+  {
+    "path": "services/platforms/at32f423cct7.repl",
+    "sha256": "4f6776d0be36b86a10e578be962ba05c2b728ed4252a0d8cf91bb76a3d291516"
+  },
+  {
+    "path": "services/platforms/devices.py",
+    "sha256": "09e6fd0c1cc00d7a4325214408ba74c9fb92b304d110e4a17f7e2a53994ad62a"
+  },
+  {
+    "path": "services/platforms/rs485.py",
+    "sha256": "f3fd654a942266ee2d22822af97a0347be566fcf93ce4ea0104ce435f0e66c0a"
+  },
+  {
+    "path": "services/platforms/uart.py",
+    "sha256": "455000e49ca1144dc4c466422839b3880b5c52cad2432a2a2b5c0d7283060749"
+  },
+  {
+    "path": "services/project.py",
+    "sha256": "45e7c23d990b676fcd085df6d6a92b8005ba8a507499d17b52eeeb149f22632a"
+  },
+  {
+    "path": "services/protocol.py",
+    "sha256": "2f6a5d7c2a6f21e34ce2885e3429cbf11508029f09f5f28401e3bc2d9b3b4cd3"
+  },
+  {
+    "path": "services/svd.py",
+    "sha256": "62b641fce6091307d27ece9be43fe18872f486169d9addae08ce3c0aba2a33b2"
+  },
+  {
+    "path": "services/worker.py",
+    "sha256": "827b01d73d32458323de37adeca21500a3b58eff6600477096014f04ed6cbdf5"
+  },
+  {
+    "path": "src/main/blueprint.ts",
+    "sha256": "06033d9bf72acf2a6b854b754b32b0096f8f8bb11172051deccde84495a14b19"
+  },
+  {
+    "path": "src/main/build.ts",
+    "sha256": "7c9a3d1a37f2a942011eb1e76c8f9162cf074981e240f806c5a3e5ac9332f16e"
+  },
+  {
+    "path": "src/main/debug.ts",
+    "sha256": "e608b7b3d4f7ecebcc1b8601af92a939eec20123803a00d24a49aeedabb12e35"
+  },
+  {
+    "path": "src/main/desktop.ts",
+    "sha256": "a4d32e7040a876ef09746202b8122c93e750dc6d40d8518571483a4d2389e3c8"
+  },
+  {
+    "path": "src/main/files.ts",
+    "sha256": "e261c6e5372160660580dc9bef14fac41cd28ec62040fdbb9234ba8629ded7e7"
+  },
+  {
+    "path": "src/main/firmware.ts",
+    "sha256": "47503613a06ceb2485fe283e2d4b64016aacdd1e68225deb440ef336d8eef289"
+  },
+  {
+    "path": "src/main/flash.ts",
+    "sha256": "b727e3787305ae06b3a6d5cdd1844bdbd3a72a39e1abadcf5ce3bdfccd0eaa21"
+  },
+  {
+    "path": "src/main/language.ts",
+    "sha256": "a2e6801cbdac9dc9a414c84f83b47bec8e6125a16ff64c8cce3d6bc2c720ed6d"
+  },
+  {
+    "path": "src/main/main.ts",
+    "sha256": "9bfd2110db5600a45147a044a69be0e5b1566c73d41175dd31cb2c1b79ad63ca"
+  },
+  {
+    "path": "src/main/managed.ts",
+    "sha256": "7287540b999e307fc8f0ce27ad2f43918426ce2cdb97a1dc2652cfaa4bc57614"
+  },
+  {
+    "path": "src/main/preload.ts",
+    "sha256": "12ee84ebf1bdfadee9243e7d3e280633f64107a5f3be194d5f0a40052645f631"
+  },
+  {
+    "path": "src/main/readback.ts",
+    "sha256": "a0ee699a37324f7ceb32a4624aff379921dda34eb31f7f19fb74372748925cac"
+  },
+  {
+    "path": "src/main/reports.ts",
+    "sha256": "bbd4fe0a945580d8d6d965d3ef806616fb7863ae9498794ef17fe981b23c0795"
+  },
+  {
+    "path": "src/main/resources.ts",
+    "sha256": "702687f9f4907aaf4bd0547294cf1c39ed4e450f152a443ed51db2845b01ea31"
+  },
+  {
+    "path": "src/main/review.ts",
+    "sha256": "8a0c02cd1267e14bc98a711313b21c339f9f4592d9ca47d9f7cd8f43edcb0446"
+  },
+  {
+    "path": "src/main/store.ts",
+    "sha256": "49529be0e74902e65be55f3b03f2b58d08cbe0411f6e6e868f4266ac21a815ab"
+  },
+  {
+    "path": "src/main/svn.ts",
+    "sha256": "085a2bb3138a4c5f1b82060b2b4e289e619ed8ac01967d7f3bfd0f24b9dee051"
+  },
+  {
+    "path": "src/main/tools.ts",
+    "sha256": "7b7c8d9150dcb1476db129a0146d3d8f5a7fdb47a1929e526aebf4ed5a08f87f"
+  },
+  {
+    "path": "src/main/trace.ts",
+    "sha256": "5ae938a174504fe6ea13a8266ab366948aea2702b6d77abdff9b2eb53d8b83bc"
+  },
+  {
+    "path": "src/shared/blueprint.ts",
+    "sha256": "c516629dd393cd332971531bd8ea40f6216dea73203e198badbcd79f2c647991"
+  },
+  {
+    "path": "src/shared/registers.ts",
+    "sha256": "eef5a7217370d861e4ea574384aea1dfea38f5748e3e21438cd448427c80f9ff"
+  },
+  {
+    "path": "src/shared/review.ts",
+    "sha256": "86589da92ee2d5f8c5da97fc6218ec3243428cb1f708d762e47c899f9c8fb480"
+  },
+  {
+    "path": "src/shared/svn.ts",
+    "sha256": "6156d0024d932b18b05a7416c2ccaefdfe3a0ea50411ad2968d39408d1544f33"
+  },
+  {
+    "path": "src/shared/target.ts",
+    "sha256": "f065fb55d89090c6e61b9abac9c1d56f5b89b1246ac8ee7461b6861e9513c70b"
+  },
+  {
+    "path": "src/shared/types.ts",
+    "sha256": "19596165e219e41dbad313ef298567b472c5846d28c5c7195f0744fecc73a86a"
+  },
+  {
+    "path": "src/ui/Bench.tsx",
+    "sha256": "e3733276b44ddc5f8d4d9a0085ed51765d9a1d497f39fa55cb8d09833e8a733d"
+  },
+  {
+    "path": "src/ui/commands.tsx",
+    "sha256": "050ac8680a1bdd70a59da218f234dd108967058ab23f23592c35b824f02a647a"
+  },
+  {
+    "path": "src/ui/components/Button.tsx",
+    "sha256": "171d55827d7a161f2260814029add53e9af782531ee3f3cac1c7e936dd4449f7"
+  },
+  {
+    "path": "src/ui/components/CheckTable.tsx",
+    "sha256": "54acedb9858333a5050e88c760417d0aceb048ab1b48eccfb340db95052a67eb"
+  },
+  {
+    "path": "src/ui/components/Controls.stories.tsx",
+    "sha256": "828dd5f74cfd6665ce1fca3bf8889fe64569cf63673c981d821333bb69e87729"
+  },
+  {
+    "path": "src/ui/components/JLinkSettings.tsx",
+    "sha256": "46d63e0a943700048ef23e4c04033b6c2741dd64bfd051ef86c663651a4b505c"
+  },
+  {
+    "path": "src/ui/components/KeilDialog.css",
+    "sha256": "ff66e455711c12f34d697bdaba6bbc779a7c8dc26abe992992121608f2c5f996"
+  },
+  {
+    "path": "src/ui/components/KeilDialog.tsx",
+    "sha256": "8303cb9e163e94a8a4abe528a2cd3509633b56a38b5ef13c35a58c04eaf4760f"
+  },
+  {
+    "path": "src/ui/Dialogs.tsx",
+    "sha256": "e547c5366a1592f8359c468852e0ef4cbdb3534c552bae085c4b6ad3011a0ef2"
+  },
+  {
+    "path": "src/ui/Editor.tsx",
+    "sha256": "223b1682eb5a193becf0cff3e198db2c94e8aa7bd0258d1e08e843b8b8c9551e"
+  },
+  {
+    "path": "src/ui/Icon.tsx",
+    "sha256": "88540115bd5974444c23bf7801bd7cec3141c9c56847ff33f63c15dd356879a3"
+  },
+  {
+    "path": "src/ui/index.html",
+    "sha256": "acd519e6fbf4651901a13ce66fbff76cc2f084f1184b52400a7e1a25f91b8ff9"
+  },
+  {
+    "path": "src/ui/index.tsx",
+    "sha256": "52292d22b46b4b0a0191b7f3dabfc59c328a8da58f71c3a5b6a9263d0cd27fc5"
+  },
+  {
+    "path": "src/ui/inspect.css",
+    "sha256": "f3538b5ffeffdeca2486f4979085b38db2ff6dc218569e34b068aab6240a9363"
+  },
+  {
+    "path": "src/ui/Inspect.tsx",
+    "sha256": "0330d61a5e9bdb3e3a85d1bc7e93b74de477c079b6fa8a12de9369de5ab16d29"
+  },
+  {
+    "path": "src/ui/main.css",
+    "sha256": "12cd865eafb332fa7209c87fe4ce4af6bd26f0b2cebf8c952d9e4428cb3465c9"
+  },
+  {
+    "path": "src/ui/Panels.tsx",
+    "sha256": "f82df7d43285490df6cad5af7770aa1aa1fa6b9e6d6d392063892b99dc71a505"
+  },
+  {
+    "path": "src/ui/project-items.css",
+    "sha256": "400d0b865cd3e602804cf0b91c536e2e240875c31b6a9751779e89aa6990d934"
+  },
+  {
+    "path": "src/ui/ProjectItems.tsx",
+    "sha256": "150b9a006ab78a8cc239b3fffba8e858c28c382e85e7707e416f83373b24ede1"
+  },
+  {
+    "path": "src/ui/ProjectMenu.tsx",
+    "sha256": "9a4039e7c0459cdadcc6ca705ed9289dcad92400ed9319fe7b0584caf85e0575"
+  },
+  {
+    "path": "src/ui/public/popout.html",
+    "sha256": "17751ce684bb4b6119d5220ea84f3ae33042e3474f3dc2391a68fae08f272e5b"
+  },
+  {
+    "path": "src/ui/Review.tsx",
+    "sha256": "f432292128f786b7daee28381b0472dbc11e9e9f00614d079307a5b9ab547205"
+  },
+  {
+    "path": "src/ui/store.ts",
+    "sha256": "3e5955854c7702584742bb8a3bc3f648fb1dc48fac86fd600fc11eaa6f75834b"
+  },
+  {
+    "path": "src/ui/SystemViewer.tsx",
+    "sha256": "d8923c18c84bc195933715079a81c31ff9f83b64f5bf1b46784775582e155a09"
+  },
+  {
+    "path": "src/ui/target-options.css",
+    "sha256": "f7f00c6c87a7d2bf82355f432ff5d8d9849d487bc413bf5c7d863a762be62a9e"
+  },
+  {
+    "path": "src/ui/TargetPages.tsx",
+    "sha256": "0600ed4b5c3f46b61fa8745ca2aa1c9a4ae39ad4f32a413efad248868eb1b78d"
+  },
+  {
+    "path": "src/ui/theme.ts",
+    "sha256": "4bc342d6b4944176f2e89c2f01c51d75b0c5869c129db808e702edb56c51f23c"
+  },
+  {
+    "path": "src/ui/Trace.tsx",
+    "sha256": "e7d1b19fafd55f45adf9b5a23b5603a5aa56f3cd36fbd11fb3ef7f369309e119"
+  },
+  {
+    "path": "src/ui/TracePlot.tsx",
+    "sha256": "9746ef6d628c107c15f3edb6e553e12a92d0721b017eda25177c8fb4106c80db"
+  },
+  {
+    "path": "src/ui/Versions.tsx",
+    "sha256": "cb3319de35df10feb36019b02df65a8135431c0a9b38676ee75cd41490fe5e70"
+  },
+  {
+    "path": "src/ui/Workspace.tsx",
+    "sha256": "e54cb7191ed858abce6e02303d46608d6db87820dfd3466c8cf6c56997be4f45"
+  },
+  {
+    "path": "tests/bench-ui.mjs",
+    "sha256": "7174cb110c8abbd09d87ee335cb0a3acdb93a9ab7e032f7286de977bf7bc09d3"
+  },
+  {
+    "path": "tests/build.integration.ts",
+    "sha256": "0e11707f10e044f30e4d3819b79e636efc4cedf4429441ea763e02c380a62e90"
+  },
+  {
+    "path": "tests/chinese.mjs",
+    "sha256": "224dcb9733706a8176753634a63e95f286030a98bc943a10ccedcc2618a5f47e"
+  },
+  {
+    "path": "tests/classic-ui.mjs",
+    "sha256": "6879ae9573a5b5a64a2c32397a49d58ba397b541ea74e4df3ea87e5740998e4b"
+  },
+  {
+    "path": "tests/core.test.ts",
+    "sha256": "881a0e710e9f4d45f55f241dc3f77208273b3dbde4a1a957a7d888b7574cbd20"
+  },
+  {
+    "path": "tests/debug.integration.ts",
+    "sha256": "d678d8d13039a5b3299ae196d685ee375e06e5bbe8220c07977b1b6629af9bff"
+  },
+  {
+    "path": "tests/desktop.mjs",
+    "sha256": "92ae6be2ff3cfff6d349a34f3f0e564f246e79cd6bd12d11b41e2f3a712050d3"
+  },
+  {
+    "path": "tests/editor.mjs",
+    "sha256": "0e879f1c7e1123cd5b2926d15c9378d304c04b174a0c3a887fe6af9d9b0097e4"
+  },
+  {
+    "path": "tests/encoding-ui.mjs",
+    "sha256": "d9b61acf691bb7738985a3a03f7e29ee3331e18439f9925a0a9b96f688ace5a8"
+  },
+  {
+    "path": "tests/firmware-ui.mjs",
+    "sha256": "63a34f362cd7e91b104cda2096af3fb81af90cb34d983468c6bf836a3930e4aa"
+  },
+  {
+    "path": "tests/gates-ui.mjs",
+    "sha256": "d211c832427e0fb279c4d939eafd4d7f871c9b443000b5509096025083dd0757"
+  },
+  {
+    "path": "tests/independent.integration.ts",
+    "sha256": "2335d93907d360a7ce0858aa9f69525aa1bceb43cab77fb9c506c052bb3ec082"
+  },
+  {
+    "path": "tests/inspect-ui.mjs",
+    "sha256": "b96246596782e92158d6379f27801a34821767aa8003ca6449f8ed308b22e1f6"
+  },
+  {
+    "path": "tests/inspect.integration.ts",
+    "sha256": "c7cb34af1d6a1b8d158afabedaaa4c4dfd5795024625b158fd83748b240726ae"
+  },
+  {
+    "path": "tests/language.integration.ts",
+    "sha256": "de2c2ee0ca2008db2439467dc9d3f184e1002127dca2fdda19ac540954b964e2"
+  },
+  {
+    "path": "tests/layout.mjs",
+    "sha256": "59b0b73f85678c7defc1c66676508d1c372ad8db76573c2b4c67fa1e1f48d94f"
+  },
+  {
+    "path": "tests/local-icons.mjs",
+    "sha256": "69170f908bc61181246b3af2a8695b1f38b403d5f7e8c5e60321917ad4eee343"
+  },
+  {
+    "path": "tests/menu-states.mjs",
+    "sha256": "23180d84564767b5b814f634ff0d6f36bc5a60a6442fd15df70fb97b78d53385"
+  },
+  {
+    "path": "tests/probe-ui.mjs",
+    "sha256": "9269bb341ac3816a70892004b670537154411eb8382961b33d931d8e0ea0b58e"
+  },
+  {
+    "path": "tests/probe.integration.ts",
+    "sha256": "ee779f9d401eab62ad31d2dd254de57f68391ec7979d6a2bf9d2919230360879"
+  },
+  {
+    "path": "tests/project-items.mjs",
+    "sha256": "b4ff7fade170e7af704c36264c4a22af479e7ab07a1275bc2e16a3c4f3031f9d"
+  },
+  {
+    "path": "tests/projects.mjs",
+    "sha256": "15bfcb42a9518c91f6f8dd7bd8bd05c983f7a3356d4767e98ef9c20ab72a911d"
+  },
+  {
+    "path": "tests/review-ui.mjs",
+    "sha256": "768ad0371c30f9ed6655cec8649fadb1e92909d013c80a0371445cac149ca5c8"
+  },
+  {
+    "path": "tests/simulation-ui.mjs",
+    "sha256": "9d25f505e8b0802f9ce02f26ec07d7ad31f91965a1d5cedfed2cf465859e1226"
+  },
+  {
+    "path": "tests/smoke.mjs",
+    "sha256": "bf9403936d6f5bfdc34ea2ead8afded562fbbbc2ee71f48be6cb7005425eec69"
+  },
+  {
+    "path": "tests/support/download-double.py",
+    "sha256": "566cd27e48455cb3111942e9d841d8e29c9b704f3e62b80c32c5172ecf4f919b"
+  },
+  {
+    "path": "tests/support/fake-serial.py",
+    "sha256": "45ce6f1dcbdcbb9a4a51f9db730bfc9878263fcad68005af99ce930227434a75"
+  },
+  {
+    "path": "tests/support/fixture.rs",
+    "sha256": "19cb70ea8cffe3a897c29c21a2259a40fb1b1d26c0ec6bda9ab790dd2e9d493a"
+  },
+  {
+    "path": "tests/support/rsp.py",
+    "sha256": "41eea9f3e3808e4cf831c2550cd054e8d9d640511d1495fdc710e94a257c02a7"
+  },
+  {
+    "path": "tests/support/values.c",
+    "sha256": "e25f72f3f37edcf7e20b73620443e87e45934c95460509a8b92d83423c56cbf7"
+  },
+  {
+    "path": "tests/svn-publish.mjs",
+    "sha256": "f5ea627b650959be6f4bfd12c2e7f50f512cef74e7fc3dc0d2f90ac04814f7a9"
+  },
+  {
+    "path": "tests/svn-server.integration.ts",
+    "sha256": "cf83b0464b449b924014128a39f670f2e4f954b156d23c1c11073cbe0e465f8e"
+  },
+  {
+    "path": "tests/svn-ui.mjs",
+    "sha256": "3c2383a8cc5f6f2e6362093af763ec1c48b5d4e4a8db47aba86515003b776d66"
+  },
+  {
+    "path": "tests/svn.integration.ts",
+    "sha256": "019a675ee29f795f90109e11fa550e3f29ef58bab40535f9e1578fa2daef3400"
+  },
+  {
+    "path": "tests/test_services.py",
+    "sha256": "1de2b0bf2303f8fa9d80286295cd749ebbc38321401f88afc3cd99c03dcce267"
+  },
+  {
+    "path": "tests/trace_benchmark.py",
+    "sha256": "a39d1f94e6ade6ca85580f0099f8cbb74e0ca1f22a9471ae17c0c9beae7b2643"
+  },
+  {
+    "path": "tests/trace-ui.mjs",
+    "sha256": "42498da23e7046762533e129f224d064e7448a7c6ddfee6f7714dfc043982889"
+  },
+  {
+    "path": "tests/windows.mjs",
+    "sha256": "d62faae25612c754be7dbdd5a18a5c629fa556e94733f8c41688ccba8e67b70d"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "51b3f9d8db5676b27dde2b2ae8494c1264f2f62b807309cf862bac12eb7ff9f2"
+  }
+]

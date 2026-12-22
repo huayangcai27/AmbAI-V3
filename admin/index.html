@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>AmbAI 管理中心</title>
+<link rel="stylesheet" href="/panel.css">
+<header><b>AmbAI　管理中心</b><small id="identity"></small><span role="status" id="message"></span>
+<form id="login"><input type="password" id="key" autocomplete="off" placeholder="独立管理凭据" required><button>登录</button></form>
+<button hidden id="leave">退出管理</button></header>
+<main id="desk" hidden>
+<section><h2>反馈与资源审核 <button id="refresh">刷新</button></h2>
+<input type="search" id="filter" placeholder="筛选标题、模块、状态"><div id="list"></div></section>
+<section><h2 id="title">选择待处理事项</h2><small id="info"></small><p id="body"></p><div id="attachments"></div>
+<p id="knowledge" hidden></p><button id="share" hidden>确认共享到公共库</button>
+<form id="review" hidden>
+<select name="status"><option>待处理<option>已受理<option>开发中<option>待验证<option>已解决<option>暂不采纳<option>等待补充<option>合并重复反馈</select>
+<textarea name="reply" maxlength="1000" placeholder="提交人可以查看回复"></textarea><button>保存处理结果</button>
+</form><h2>处理历史</h2><div id="reviews"></div></section>
+<section id="channels"><h2>维护更新渠道</h2>
+<form id="publish">
+<select name="channel"><option value="stable">正式版</option><option value="beta">测试版</option></select>
+<input name="version" placeholder="版本号，如 1.0.0" required>
+<input name="file" placeholder="内网安装包文件名 .exe" required>
+<input name="digest" placeholder="已核实的 SHA-256" required>
+<textarea name="notes" placeholder="更新说明或回退原因" required></textarea>
+<label><input name="enabled" type="checkbox"> 启用此版本，取消勾选将暂停该渠道</label>
+<button>确认变更</button></form>
+<h2>推送历史</h2><div id="history"></div></section>
+</main><script src="/panel.js"></script></html>

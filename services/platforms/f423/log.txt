@@ -1,0 +1,10 @@
+/* 按字节输出，通道忙时停止并返回实际输出的字节数。 */
+unsigned int AmbLog(const char *s, unsigned int limit, int (*put)(unsigned char));
+---
+unsigned int AmbLog(const char *s, unsigned int limit, int (*put)(unsigned char))
+{
+    unsigned int n = 0;
+    if (!s || !put) return 0;
+    while (n < limit && s[n] && put((unsigned char)s[n])) n++;
+    return n;
+}

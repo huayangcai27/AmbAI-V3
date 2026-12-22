@@ -1,0 +1,277 @@
+import fs from "node:fs"
+import path from "node:path"
+import { createHash } from "node:crypto"
+import { DatabaseSync } from "node:sqlite"
+import assert from "node:assert/strict"
+import { startDesktop } from "./desktop.mjs"
+const report = path.resolve(process.argv[2]),
+  example = path.resolve(process.argv[3]),
+  pack = path.resolve(process.argv[4])
+fs.mkdirSync(report, { recursive: true })
+const session = fs.mkdtempSync(path.join(report, "offline-")),
+  profile = path.join(session, "profile")
+const cm3 = path.join(session, "Simple_View")
+fs.mkdirSync(cm3)
+fs.mkdirSync(profile)
+const hash = (f) => createHash("sha256").update(fs.readFileSync(f)).digest("hex")
+const copies = ["Simple_View.uvprojx", "main.c", "Abstract.txt", "RTE/Device/ARMCM3/ARMCM3_ac6.sct"]
+for (const name of copies) {
+  const src = path.join(example, name),
+    dst = path.join(cm3, name)
+  fs.mkdirSync(path.dirname(dst), { recursive: true })
+  fs.copyFileSync(src, dst, fs.constants.COPYFILE_EXCL)
+  assert.equal(hash(dst), hash(src))
+}
+const results = [],
+  pass = (s) => {
+    results.push(s)
+    console.log("PASS", s)
+  }
+const db = new DatabaseSync(path.join(profile, "next.sqlite"))
+db.exec("CREATE TABLE settings(k TEXT PRIMARY KEY,v TEXT NOT NULL)")
+db.prepare("INSERT INTO settings VALUES(?,?)").run("tools", JSON.stringify({ uv4: "", codex: "", jlink: "" }))
+db.close()
+process.env.PATH = process.env.PATH.split(path.delimiter)
+  .filter((x) => !/keil|segger/i.test(x))
+  .join(path.delimiter)
+const project = path.join(cm3, copies[0])
+let a = await startDesktop({ report, profile, project }),
+  p = a.page
+const hot = (key) => p.keyboard.press(key)
+const b = (name) => p.getByRole("button", { name, exact: true }).first()
+const item = (name) => p.locator(".root-tree .item").getByText(name, { exact: true }).first()
+const tree = (name) => p.locator(".root-tree .item").filter({ hasText: name }).first()
+const tab = (name) => p.getByRole("tab", { name, exact: true })
+const dialog = () => p.locator("[role=dialog]")
+const wait = (selector, text) =>
+  p.locator(selector).filter({ hasText: text }).first().waitFor({ timeout: 20000 })
+const cmd = async (id, letter = "p") => {
+  await hot("Alt+" + letter)
+  await p.locator("[data-command=" + id + "]").click()
+}
+const menu = async (name, action) => {
+  await tree(name).click({ button: "right" })
+  await p.locator(".project-menu button").filter({ hasText: action }).first().click()
+}
+const ok = async () => {
+  await b("确定").click()
+  await dialog().waitFor({ state: "hidden", timeout: 3500 })
+}
+const choose = async (file) =>
+  a.app.evaluate(({ dialog }, v) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [v] })
+  }, file)
+const root = path.join(session, "独立工程")
+const preset = path.join(root, "CMakePresets.json")
+const managed = () =>
+  JSON.parse(fs.readFileSync(preset, "utf8")).buildPresets[0].vendor["ambai/firmware/1.0"].managed
+try {
+  await p.context().setOffline(true)
+  await a.ready()
+  const tools = (await p.evaluate(() => window.ambai.call("host", {}))).tools
+  assert(!tools.uv4 && !tools.jlink && !tools.codex)
+  await hot("Alt+F7")
+  await wait(".target-sheet .chip-name", "ARMCM3")
+  const region = (name) => dialog().getByLabel(name, { exact: true })
+  assert.equal(await region("IROM1 起始地址").inputValue(), "0x0")
+  assert.equal(await region("IROM1 大小").inputValue(), "0x40000")
+  assert.match(await region("IROM1 起始地址").getAttribute("title"), /0x00000000 · 256 KiB/)
+  assert.equal(await region("IRAM1 起始地址").inputValue(), "0x20000000")
+  assert.equal(await region("IRAM1 大小").inputValue(), "0x1F000")
+  assert.ok(await region("IROM1 启动区").isChecked())
+  assert.ok(await region("IRAM1 默认").isChecked())
+  assert.equal(await region("IRAM1 不初始化").isChecked(), false)
+  assert.equal(await region("IRAM1 大小").isEditable(), false)
+  assert.equal(await region("IROM2 起始地址").inputValue(), "")
+  assert.equal(await dialog().locator("[data-region]").count(), 10)
+  assert.equal(await dialog().getByRole("tab").count(), 10)
+  await a.screenshot("zero")
+  await tab("目标").focus()
+  await hot("Control+Tab")
+  await wait("[role=tabpanel]", "构建目录")
+  await hot("Escape")
+  pass("ARMCM3 零地址、目标 RAM 覆盖器件容量、十行存储区、十页选项和 Ctrl+Tab")
+  for (const [obj, name] of [
+    ["CM3 Simulator", "目标"],
+    ["Source Code", "组"],
+    ["main.c", "文件"]
+  ]) {
+    await tree(obj).click({ button: "right" })
+    const first = p.locator(".project-menu button").first()
+    assert.match(await first.innerText(), new RegExp("^" + name + "选项"))
+    if (name === "组") await a.screenshot("import-group")
+    await first.click()
+    await wait("[role=dialog] h2", name + "选项 · " + obj)
+    await hot("Escape")
+  }
+  await tree("Documentation").dblclick()
+  await tree("Abstract.txt").click()
+  assert.doesNotMatch(await p.locator(".filebar").innerText(), /Abstract/)
+  await hot("Enter")
+  await wait(".filebar .selected", "Abstract.txt")
+  await tree("main.c").dblclick()
+  await wait(".filebar .selected", "main.c")
+  await tree("Abstract.txt").click()
+  await hot("Alt+F7")
+  await wait("[role=dialog] h2", "目标选项")
+  await hot("Escape")
+  for (const name of copies) assert.equal(hash(path.join(cm3, name)), hash(path.join(example, name)))
+  pass("导入目标、组和文件右键首项，单击、双击、Enter 和 Alt+F7；原引用哈希不变")
+  await choose(session)
+  await cmd("newProject")
+  await p.getByLabel("工程目录名").fill("独立工程")
+  await a.screenshot("create")
+  await b("选择目录并创建…").click()
+  await tree("调试").waitFor()
+  await hot("Alt+F7")
+  await tab("C/C++").click()
+  await p.getByLabel("预定义宏").fill("MODE=1")
+  await tab("调试").click()
+  await p.getByLabel("默认调试器").selectOption("renode")
+  await ok()
+  await menu("APP", "组选项")
+  const before = hash(preset)
+  await p.getByLabel("预定义宏").fill("MODE=2")
+  await a.screenshot("inheritance")
+  await b("取消").click()
+  assert.equal(hash(preset), before)
+  await menu("APP", "组选项")
+  await p.getByLabel("预定义宏").fill("MODE=2")
+  await ok()
+  await menu("调试", "添加组")
+  await p.getByLabel("组名").fill("驱动")
+  await ok()
+  await tree("驱动").waitFor()
+  await menu("驱动", "新建文件")
+  await p.getByLabel("文件名").fill("port.c")
+  await ok()
+  await wait(".filebar .selected", "port.c")
+  if (!(await tree("port.c").isVisible())) await tree("驱动").dblclick()
+  await menu("port.c", "文件选项")
+  await p.getByLabel("排除此文件", { exact: false }).check()
+  await ok()
+  assert.equal(managed().groups[1].files[0].excluded, true)
+  pass("新建独立工程，配置组宏，取消未写入，文件排除生效")
+  await menu("调试", "管理工程项")
+  await b("复制目标…").click()
+  await p.getByLabel("新目标名称").fill("发布")
+  await ok()
+  await tree("发布").waitFor()
+  await p.getByLabel("选择目标").selectOption({ index: 1 })
+  await tree("调试").waitFor()
+  await p.locator("[data-action=pack]").click()
+  await choose(pack)
+  await b("选择本地 PDSC / SVD…").click()
+  await wait(".project-sdk", "AT32F423_DFP")
+  await b("查看寄存器定义").click()
+  await wait(".svd", "1022")
+  await a.screenshot("sdk")
+  await hot("Escape")
+  pass("目标复制与切换，本机离线 SDK 独立解析，未连接探针")
+  await hot("F7")
+  await wait(".console", "firmware.elf")
+  const db = () => JSON.parse(fs.readFileSync(path.join(root, "build/firmware/compile_commands.json"), "utf8"))
+  assert.equal(db().length, 1)
+  assert(db()[0].command.includes("-DMODE=2"))
+  await menu("调试", "打开 MAP 文件")
+  await wait(".artifact-text", "Reset_Handler")
+  await hot("Escape")
+  await menu("调试", "打开构建日志")
+  await wait(".artifact-text", "firmware.elf")
+  await hot("Escape")
+  if (!(await tree("port.c").isVisible())) await tree("驱动").dblclick()
+  await tree("port.c").dblclick()
+  await wait(".filebar .selected", "port.c")
+  await menu("main.c", "编译 main.c")
+  await wait(".console", "single.o")
+  assert.match(await p.locator(".console").innerText(), /main\.c/)
+  assert.match(await p.locator(".filebar .selected").innerText(), /port\.c/)
+  pass("真实 GCC 构建、MAP 与日志，右击编译 main.c 保留 port.c 编辑位置")
+  await cmd("closeProject")
+  await p.locator(".root-tree").waitFor({ state: "hidden" })
+  await p.locator(".empty-source").getByText("新建工程…", { exact: true }).waitFor()
+  await cmd("recent0", "f")
+  await tree("调试").waitFor()
+  assert.deepEqual(a.errors, [])
+  await a.done()
+  const twins = ["甲/same.c", "乙/same.c"]
+  for (const file of twins) {
+    fs.mkdirSync(path.dirname(path.join(root, file)))
+    fs.writeFileSync(path.join(root, file), "#error SAME_FAILURE\n", { flag: "wx" })
+  }
+  a = await startDesktop({ profile, report })
+  p = a.page
+  await p.context().setOffline(true)
+  await wait(".filebar .selected", "port.c")
+  await p.locator(".editor-host .monaco-editor .view-line").first().waitFor()
+  await tree("调试").waitFor()
+  await tree("驱动").waitFor()
+  await menu("APP", "组选项")
+  assert.equal(await p.getByLabel("预定义宏").inputValue(), "MODE=2")
+  await hot("Escape")
+  await hot("Control+F5")
+  assert.equal(await p.getByLabel("调试器", { exact: true }).inputValue(), "renode")
+  await b("启动 Renode").click()
+  await wait(".warningbar", "请重新构建")
+  assert(!(await p.locator(".registers").isVisible()))
+  pass("重启前增加两个未入组文件，旧工程快照不能启动调试")
+  await p.locator("[data-action=rebuild]").click()
+  await wait("footer", "构建完成")
+  await hot("Control+F5")
+  await b("启动 Renode").click()
+  await wait("footer", "Renode · 已暂停")
+  await a.screenshot("independent-debug")
+  await hot("Control+F5")
+  await wait("footer", "已退出调试")
+  pass("关闭重开和重启保留工程与启动偏好，无 UV4、AI 或 J-Link 工具时可运行本地 Renode")
+  await menu("APP", "添加已有文件")
+  for (const file of twins) await dialog().getByLabel(file, { exact: true }).check()
+  await ok()
+  await hot("F7")
+  await wait("footer", "构建失败")
+  const failures = p.locator(".console .jump").filter({ hasText: "SAME_FAILURE" })
+  const order = await failures.evaluateAll((rows) => rows.map((row) => row.title.replace("双击定位 ", "")))
+  assert.deepEqual([...order].sort(), [...twins].sort())
+  const selected = async (file) => p.locator('.filebar .selected[title="' + file + '"]').waitFor()
+  for (const [key, index] of [
+    ["F4", 0],
+    ["F4", 1],
+    ["Shift+F4", 0]
+  ]) {
+    await hot(key)
+    await selected(order[index])
+  }
+  await failures.nth(1).dblclick()
+  await selected(order[1])
+  for (const file of twins) assert((await p.locator(".filebar").innerText()).includes(file))
+  await a.screenshot("duplicate")
+  pass("两个同名文件产生相同诊断，F4、Shift+F4、双击日志均按相对路径准确跳转")
+  await tree("main.c").dblclick()
+  await selected("main.c")
+  await hot("Control+i")
+  const field = p.locator(".searchtool input[aria-label=查找]")
+  assert(await field.evaluate((el) => document.activeElement === el))
+  await field.fill("count")
+  await wait("footer", "增量查找")
+  await hot("Shift+Enter")
+  assert(!(await field.evaluate((el) => document.activeElement === el)))
+  assert.equal(await p.locator(".filebar .selected").innerText(), "main.c")
+  assert.equal(hash(path.join(root, "main.c")), hash(path.resolve("samples/DualTarget/main.c")))
+  pass("Ctrl+I 聚焦增量查找，Shift+Enter 返回编辑器，未更改源码")
+  assert.deepEqual(a.errors, [])
+  fs.writeFileSync(
+    path.join(report, "acceptance.json"),
+    JSON.stringify({ results, source: hash(project), tools, profile }, null, 2)
+  )
+} catch (e) {
+  await a.describe().catch(() => {})
+  await a.screenshot("error").catch(() => {})
+  console.log(
+    await dialog()
+      .innerText({ timeout: 500 })
+      .catch(() => "")
+  )
+  throw e
+} finally {
+  await a.done()
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ambai-next-p4-target",
+  "productName": "AmbAI Next P4 目标选项版",
+  "version": "0.1.0-dev",
+  "private": true,
+  "type": "module",
+  "main": "out/main.cjs",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "pnpm check && node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "vitest run",
+    "smoke": "node tests/smoke.mjs",
+    "stories": "storybook dev -p 6066 --host 127.0.0.1 --no-open --disable-telemetry",
+    "stories:build": "storybook build --disable-telemetry --output-dir out/storybook"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.1.15",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "diff": "8.0.3",
+    "echarts": "6.0.0",
+    "iconv-lite": "0.7.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "3.4.0",
+    "zod": "4.4.3",
+    "zustand": "5.0.11"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10.2.8",
+    "@tailwindcss/vite": "4.2.1",
+    "@types/node": "22.19.11",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "electron": "44.11.0",
+    "esbuild": "0.27.3",
+    "playwright": "1.58.2",
+    "storybook": "10.2.8",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.0.18"
+  }
+}

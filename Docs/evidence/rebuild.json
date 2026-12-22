@@ -1,0 +1,73 @@
+{
+  "inputs": 166,
+  "icons": false,
+  "files": 13,
+  "equal": 13,
+  "outputs": [
+    {
+      "path": "out/AmbAI.ico",
+      "sha256": "3ec0dd63bdb6f64799cf8f0c7f1590361f8b0b77acf3c9ac1dc0cde7f12d1a90",
+      "equal": true
+    },
+    {
+      "path": "out/main.cjs",
+      "sha256": "9f9531d32fc2d4a0ae1bffcd9cc7749b3f6adb0641de3d5f013d1b8d748e9af1",
+      "equal": true
+    },
+    {
+      "path": "out/preload.cjs",
+      "sha256": "6312c77358cc7fc485b86c18faa97aaef1f22fd0ce155f18f44fb8cba986ce23",
+      "equal": true
+    },
+    {
+      "path": "out/ui/index.html",
+      "sha256": "8cf459c2cd2538522f5482792d17197e0827c72027fb0f4bc00cf06e642e6572",
+      "equal": true
+    },
+    {
+      "path": "out/ui/popout.html",
+      "sha256": "17751ce684bb4b6119d5220ea84f3ae33042e3474f3dc2391a68fae08f272e5b",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/codicon-ngg6Pgfi.ttf",
+      "sha256": "9d25513c861704be650eacef8c4588aceabdc8b668857747b5e42b299e926918",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/cpp-BbWJElDN.js",
+      "sha256": "2c1afb37aaf5c69f7a69fcb6ad664fae21ec42024b2870473ddbbdcd2f8fa097",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/editor.worker-DDcaCrHc.js",
+      "sha256": "d97bdd7ebc83a883fecddf1ffa483bf64c510b2515bec324d914f3b105de74c7",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/index-BYDnYk6A.css",
+      "sha256": "8a114b3e04b79eae0f8d1f11727486f02e6e31ac4ba42d222d95394bcb187616",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/index-CY_X8-nE.js",
+      "sha256": "7db96ba92cd65e20f91ca196a7eda2776207e1fd0e2b965c9aa3125eab91f39d",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/python-ConJGd44.js",
+      "sha256": "30ed37f01a0c96bfa1d1b27e45eaa1349c63f9f2e5b6bc2ab5e1c7b4e1f7b2bf",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/TracePlot-m1KQP2pP.js",
+      "sha256": "42f9e91ac3aec89690bc270abb5de3385c2d18a7a6bd771f97e76b1d1701ddd7",
+      "equal": true
+    },
+    {
+      "path": "out/ui/assets/xml-swx5YcV1.js",
+      "sha256": "28dcd7b5da7eafd7426a4922326581b53ac5692eac6c56a394b7a5686c1cb0ae",
+      "equal": true
+    }
+  ]
+}

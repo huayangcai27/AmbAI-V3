@@ -1,0 +1,370 @@
+{
+  ".ambai/AGENTS.md": {
+    "target": ".ambai/AGENTS.md",
+    "before": "0c8749892079f762c1a1db884febdba7d384497303b5e5abe8067bd7ae5c1389",
+    "after": "0eab3670fd7d71012727439708371b238a55bd145c08bde5384b462745be83ee",
+    "edits": [
+      [3, 0, 121, "2026-12-15 基础目录迁移副本。适用的工程规范见 [项目规范入口](workflow/spec/project/index.md)。旧工作流与任务归档随完整备份保留。工程编号为 4660，旧固件上报的协议软件编号仍为 4786。本次未调整旧研发字段，未升版或发布"],
+      [7, 8, 47, "验证证据入口见 [工程总览](knowledge/工程总览.md)。原始资料与既有正式记录保存在 `Docs/`。本副本不携带版本管理数据，日常历史使用本地 SVN，正式提交使用服务器 SVN"]
+    ]
+  },
+  ".ambai/build/app/build-evidence.ps1": {
+    "target": ".ambai/scripts/app/build-evidence.ps1",
+    "before": "36dc8d4b285aa61aeb087faba75502f1d3189a3a9dd702e2370c6f062deb50f2",
+    "after": "bb0bfb5942e785fc8de73f19a42cf69aaef8e0e7b4d6eaaf9108bb4b2e5e9008",
+    "edits": [
+      [49, 58, 0, "protocol','"],
+      [55, 5, 66, "scriptRoot=Join-Path (Split-Path -Parent $EngineRoot) '.ambai\\scripts"],
+      [57, 25, 5, "script"],
+      [59, 45, 5, "scripts"],
+      [167, 8, 104, "# 新副本不沿用旧输出目录，先核对原生工程的写入范围。\n        $keilRoot=Join-Path (Split-Path -Parent $lockPath) 'keil'\n        $outputDirectory=Join-Path $keilRoot 'output'\n        $listingDirectory=Join-Path $keilRoot 'listings'\n        if([IO.Path]::GetFullPath((Join-Path $projectDirectory ([string]$common.OutputDirectory))).TrimEnd('\\') -ne $outputDirectory){throw 'Unexpected Keil output directory'}\n        if($common.ListingPath -and [IO.Path]::GetFullPath((Join-Path $projectDirectory ([string]$common.ListingPath))).TrimEnd('\\') -ne $listingDirectory){throw 'Unexpected Keil listing directory'}\n        foreach($folder in @($keilRoot,$outputDirectory,$listingDirectory)){\n            if(([IO.Directory]::CreateDirectory($folder).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'Keil output path contains a link'}\n        }"],
+      [173, 46, 5, "scripts"]
+    ]
+  },
+  ".ambai/build/app/build.ps1": {
+    "target": ".ambai/scripts/app/build.ps1",
+    "before": "e0409dbece4fe0cf3949d3f21cbe63bafd9aadb541359daadf98720e01c34554",
+    "after": "28e2d0a77d97f5bd1fa4173b9f16a223e63dc422a8864edcc033f01d84d3f79c",
+    "edits": [
+      [9, 125, 2, ""]
+    ]
+  },
+  ".ambai/build/app/version-output.ps1": {
+    "target": ".ambai/scripts/app/version-output.ps1",
+    "before": "d242c0606e0818b2779bd1edd0e0412972fb06818e8a0a775fab7c61be0425ba",
+    "after": "c5314ab279d297e44d9c54782e7c6bd8a8fe8641033a4776ad6eb1b6554aebb9",
+    "edits": [
+      [110, 5, 107, "keilDirectory=Join-Path $buildRoot 'keil'\n    $output=Join-Path $keilDirectory 'output'\n    foreach($folder in @($project,$buildRoot,$keilDirectory"],
+      [181, 0, 58, ""],
+      [183, 46, 139, "\\project'\n    $buildDirectory=Join-Path $projectRoot '.ambai\\build\\app'\n    $keilDirectory=Join-Path $buildDirectory 'keil'\n    $outputDirectory=Join-Path $keilDirectory 'output'\n    foreach($folder in @($PSScriptRoot,$buildDirectory,$keil"],
+      [202, 39, 2, ""]
+    ]
+  },
+  ".ambai/build/batch-evidence.ps1": {
+    "target": ".ambai/scripts/batch-evidence.ps1",
+    "before": "2787417e6976b6f2ea72f1f47294f09f8451bc20397d5dcae2d2f06c6d3fc6ac",
+    "after": "bee449caa59e3586495a469039c02dc32a8f3019d4bfa09143940faa1c9141ce",
+    "edits": [
+      [23, 16, 242, "scripts\\build.ps1','.ambai\\scripts\\verify.ps1','.ambai\\scripts\\batch-evidence.ps1',\n        '.ambai\\scripts\\app\\build.ps1','.ambai\\scripts\\app\\build-evidence.ps1','.ambai\\scripts\\app\\version-output.ps1',\n        '.ambai\\scripts\\iap\\build.ps1','.ambai\\scripts"]
+    ]
+  },
+  ".ambai/build/build.ps1": {
+    "target": ".ambai/scripts/build.ps1",
+    "before": "9f9e25aab34431afd68fc0a2933cd9813e7aefaeb6ea6fa7d8b64639adced528",
+    "after": "34604475c655bf4f1ed01cc6fbe604090118d814279d4eca0bdb46c78c1cb683",
+    "edits": [
+      [18, 18, 26, "PSScriptRoot '"],
+      [20, 18, 26, "PSScriptRoot '"],
+      [24, 32, 14, "projectRoot '.ambai\\build\\"]
+    ]
+  },
+  ".ambai/build/iap/build-evidence.ps1": {
+    "target": ".ambai/scripts/iap/build-evidence.ps1",
+    "before": "4f276f6b3e29d9bda8a97dce5d1a99d20887b601d01982202fd8fd7c4bfaf019",
+    "after": "d6014bbc9f1340975b1be2002f535ca55da95c0cee4d17de8fb3fc4d5aeaa9b5",
+    "edits": [
+      [49, 51, 0, "protocol','"],
+      [55, 5, 66, "scriptRoot=Join-Path (Split-Path -Parent $EngineRoot) '.ambai\\scripts"],
+      [57, 25, 5, "script"],
+      [59, 45, 5, "scripts"],
+      [147, 8, 104, "# 新副本不沿用旧输出目录，先核对原生工程的写入范围。\n        $keilRoot=Join-Path (Split-Path -Parent $lockPath) 'keil'\n        $outputDirectory=Join-Path $keilRoot 'output'\n        $listingDirectory=Join-Path $keilRoot 'listings'\n        if([IO.Path]::GetFullPath((Join-Path $projectDirectory ([string]$common.OutputDirectory))).TrimEnd('\\') -ne $outputDirectory){throw 'Unexpected Keil output directory'}\n        if($common.ListingPath -and [IO.Path]::GetFullPath((Join-Path $projectDirectory ([string]$common.ListingPath))).TrimEnd('\\') -ne $listingDirectory){throw 'Unexpected Keil listing directory'}\n        foreach($folder in @($keilRoot,$outputDirectory,$listingDirectory)){\n            if(([IO.Directory]::CreateDirectory($folder).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'Keil output path contains a link'}\n        }"]
+    ]
+  },
+  ".ambai/build/iap/build.ps1": {
+    "target": ".ambai/scripts/iap/build.ps1",
+    "before": "5c80a89fdc5879da3a55ae097efc341af38fdeda7b88a97675088c211ac3f277",
+    "after": "6d8bc16b06c533809e256a50d7616d79b60779f2f4aa04d126ea2555cdc6c734",
+    "edits": [
+      [8, 125, 2, ""]
+    ]
+  },
+  ".ambai/build/retire-release-firmware.py": {
+    "target": ".ambai/scripts/retire-release-firmware.py",
+    "before": "45f31a6367426fe90dbcb1fcb679c33716c45352e95a62b4a541d7da289f1016",
+    "after": "a02e80b8976cd9955e9df3f91cf4de4afc8df88c9b88264e9a8d45d2da9b6b16",
+    "edits": [
+      [16, 22, 2, "s"],
+      [49, 36, 4, "knowledge"],
+      [82, 77, 4, "knowledge"],
+      [103, 36, 0, "\"keil\" / "],
+      [171, 34, 0, "keil/"]
+    ]
+  },
+  ".ambai/build/verify.ps1": {
+    "target": ".ambai/scripts/verify.ps1",
+    "before": "9f36c57d6bff95e31940988baa7cdd3fa49ff154f95478879ad7c5c870390d89",
+    "after": "f7e10ecaabcaf375bb577a390dede288382f4c7c4c293f062f9a689023d671fc",
+    "edits": [
+      [2, 20, 99, "(Join-Path $env:USERPROFILE '.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe')"],
+      [15, 50, 14, "projectRoot '.ambai\\build\\"]
+    ]
+  },
+  ".ambai/docs/原资料入口.md": {
+    "target": ".ambai/knowledge/原资料入口.md",
+    "before": "1dff7d8f653d215d45e243857a7a3fd39efc5ab7c0a2941e500d54a5f5b51e4c",
+    "after": "3ffdbeeb3e0b6830542546e40f70ea205510380cbc1cf739a37250dc739d170d",
+    "edits": [
+      [6, 5, 32, "版本记录](版本记录/V100.md)\n- [当前构建批次及验证结果的查找方法](../workflow/spec/project/build-entry.md)（2026-12-15 基础迁移副本，未发布）"]
+    ]
+  },
+  ".ambai/docs/工程总览.md": {
+    "target": ".ambai/knowledge/工程总览.md",
+    "before": "01aabb410d02a9a74527ce2732d69c8879cf05c1d8f9c3162be5ec11834577d2",
+    "after": "b13d1b0ccff87b2da96d88ff20f0ea77a0ff607f711420a30acc6820ef13d214",
+    "edits": [
+      [3, 0, 137, "2026-12-15　·　4660 基础目录迁移副本　·　固定 4S"],
+      [5, 0, 142, "当前 APP 与 BootLoader 配套使用。工程编号和文件前缀为 **4660**。[version.h](../../App/user/version.h) 中的旧协议软件编号仍为 4786，当前版本为 V100，旧研发编号为 1000。目录迁移保留这些固件字段，未升版或发布。寄存器出厂值及读写行为由协议回归用例核对，构建、验证和交付均无需当前 Excel 地址表"],
+      [7, 0, 145, "用 AmbAI 打开根目录的 `AMB500_510_2S-4S.ambaiproj`。v2 入口记录产品身份、型号、芯片、功能描述、APP 与 IAP 的 Keil 工程和 Target，以及仪表测试计划相对路径。编译参数由两份原生工程各自维护，保留既有 `.ambai/config.json`。\r\n\r\n副本不含 SVN 管理数据，不与服务器自动同步。开发版本使用本地 SVN，正式工程经确认后提交服务器 SVN。源码、工程入口和 `.ambai/tests` 下的测试定义随工程保存。仪表数据库、现场配置和原始读数保留在本机，已选定的正式报告归入 `Docs/软件验证记录/`"],
+      [15, 32, 6, "/protocol"],
+      [17, 51, 254, "/project/AMB500_510_2S-4S.uvprojx) |\r\n| BootLoader Keil工程 | [AMB500_510_2S-4S_IAP.uvprojx](../../Iap/project/AMB500_510_2S-4S_IAP.uvprojx) |\r\n| APP独立构建 | `.ambai/scripts/app/build.ps1` 与 [APP构建说明](工程说明/App/README.md) |\r\n| BootLoader独立构建 | `.ambai/scripts"],
+      [22, 2, 34, "两侧 Keil 产物 | `.ambai/build/app/keil/output/`、`.ambai/build/iap/keil/output/`，列表文件在各自相邻的 `listings/"],
+      [24, 2, 67, "新批次与软件验证结果 | `.ambai/verification/`，命名与复核方法见[构建与联合验证入口契约](../workflow/spec/project/build-entry"],
+      [26, 46, 2, "s"],
+      [31, 4, 235, "/` 和 `Iap/` 各自保存源码、升级记录、厂商库及 Keil 工程。两侧都有 `user/`、`app/`、`protocol/`、`drv/`、`bsp/`、`libraries/`、`project/`，APP 另有 `task/`。APP 的 Modbus 模块在 `App/protocol/`，IAP 的 YMODEM 在 `Iap/protocol/`。两侧的升级记录各自保留在 `app/`"],
+      [33, 3, 301, " 工程与 Target 均为 `AMB500_510_2S-4S`。构建从 `App/user/version.h` 读取版本，生成版本化 AXF、HEX 和 BIN。V100 的文件基名为 `4660_AMB500_AT32F423RCT7_234S_V100`。APP 单独 HEX 和 BIN 按版本存入 `.ambai/build/app/release/`。联合脚本将配套镜像归档到本次构建批次。普通构建不会改版、合并客户固件或替换历史交付文件"],
+      [37, 0, 113, "请在副本根目录运行下列 Windows PowerShell 命令。联合构建依次处理 APP 和 BootLoader。两边也可以单独构建。"],
+      [40, 6, 95, "生成同批 APP 和 IAP 结果，省略 Mode 时同样默认 Rebuild\r\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts"],
+      [44, 50, 5, "scripts"],
+      [47, 50, 76, "scripts\\app\\build.ps1\r\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts"],
+      [51, 50, 5, "scripts"],
+      [54, 50, 5, "scripts"],
+      [63, 18, 245, "。`Build` 仅在产物刷新，或成功状态证明输入、工具及产物完全相同时接受。构建前后输入变化、工具链不符、陈旧产物和清单哈希不符均会失败。测试和夹具位于 `.ambai/tests/`。旧文档中的批次号及路径只用于追溯，不能证明副本已通过构建或验证"],
+      [67, 6, 26, "s/` 保存原始资料、正式报告和历史交付记录。`.ambai/knowledge/` 保存工程说明和版本记录。历史原文保留当时的目录名"],
+      [72, 3, 8, "旧版交付记录与本次范围"],
+      [74, 0, 127, "副本使用 `.ambai/scripts/` 中的脚本，工程专用规范见[项目规范入口](../workflow/spec/project/index.md)。通用工作流、历史任务和本机缓存不参与编译"],
+      [76, 0, 236, "历史正式交付记录在 `Docs/软件验证记录/4660_V100/`，包含 IAP 与 APP 合并 HEX 和 APP 升级 BIN。旧发布流程要求使用同批次镜像，完成验证、发布确认和版本历史登记后核验两份固件，保留报告、计划、原始读数和版本记录"],
+      [78, 0, 191, "本次副本仅用于目录、引用和构建验证。发布工具仍需验证新目录适配，勿在此副本运行发布或回收脚本。预览、普通编译和验证失败均不触发发布后清理。重验时先核对联合批次及其来源"]
+    ]
+  },
+  ".ambai/docs/工程说明/App/README.md": {
+    "target": ".ambai/knowledge/工程说明/App/README.md",
+    "before": "d8604f2acaf33cc339a5e636570c1094f72a3a7603eec910556af307bb4e6b67",
+    "after": "a6694850c2c7c64637179aa04a7ec0dbdfe7459454fdfbf5bd9aa2b12e9bdd04",
+    "edits": [
+      [3, 0, 112, "2026-12-15 基础目录迁移副本。`App/` 保存 AMB500/AMB510 的 APP 源码、独立升级记录、厂商库和 Keil 工程。验证夹具在 `.ambai/tests/app/`。当前 APP Target 为 `AMB500_510_2S-4S`，实际功能固定为 4S。本次未升版、发布或修改协议。下文引用的旧批次只说明当时的结果"],
+      [26, 3, 66, "protocol/app_modbus_slave.c`、`protocol/app_modbus_master.c` | 双口从机与扩展模块通信。收到合法帧后"],
+      [28, 3, 73, "protocol/app_modbus_slave_regmap.c` | 寄存器地址、读写校验、协议镜像与写后保存适配，保留原公共入口 |\r\n| `protocol"],
+      [32, 29, 0, "/app"],
+      [34, 35, 42, " | 本固件的硬件驱动、厂商库与工程配置"],
+      [36, 0, 181, "工程标准编号及产物前缀均为 `4660`，`FIRMWARE_PRODUCT_NAME` 为 `AMB500-510-234S`。旧源码仍用 `FIRMWARE_SOFTWARE_CODE=4786` 供寄存器 `0x0003` 和功能码 `0x11` 上报。协议值迁移需另行验证，本次保持原值"],
+      [38, 34, 164, "。bit15 为 0 表示常规版 V，为 1 表示特殊版 T，低 15 位为十进制版本编号。V100 为 `0x0064`，T100 为 `0x8064`。旧寄存器 `0x0005` 保留独立研发编号。当前 `user/version.h` 对应 V100、研发编号 1000。旧流程约定研发变动时研发编号加 1，正式发布时两种编号各加 1。本次未执行这些操作，普通构建不会"],
+      [40, 0, 194, "现有版本字段为 `user/version.h` 中的 `FW_RELEASE_NUMBER`、`FW_VERSION_IS_TEST` 和 `FW_DEVELOPMENT_NUMBER`。Keil 界面和构建脚本共用版本定义。构建成功后自动生成带 V/T 和版本编号的 AXF、HEX、BIN。旧研发编号不加入文件名。专项验证默认读取本次输出记录，并核对版本定义及固件哈希。修改版本后需"],
+      [42, 20, 133, "按版本保存到 `.ambai/build/app/release`。这里的 HEX 只含 APP。历史正式交付的合并 HEX 另含 IAP，见 `Docs/软件验证记录/4660_V100/`。普通编译不会"],
+      [95, 1, 8, "迁移副本的工程根目录运行下列命令。"],
+      [98, 50, 5, "scripts"],
+      [101, 10, 2, ""],
+      [108, 4, 291, "的 Keil 输出位于 `.ambai/build/app/keil/output/`，列表文件位于 `.ambai/build/app/keil/listings/`。Keil 使用固定基名 `4660_AMB500_AT32F423RCT7_234S` 保存内部调试输出。构建后按版本另生成带版本号的产物及 `version-output.json` 记录。新台架验证产物写入 `.ambai/verification/<yyyy-MM>/<BatchId>/App/`。BatchId 格式为 `YYYY-MM-DD_自动验证_HHmmss_fff_guid8`，可用 `-BatchId` 显式指定。归档包含下列文件。"],
+      [111, 33, 11, "V100.bin` 为 V"],
+      [117, 15, 110, "scripts/build.ps1` 以同一 BatchId 依次调用本入口和 `.ambai/scripts/iap/build.ps1`，两者成功后形成联合成功清单。需要联合验证时先运行根构建入口；`.ambai/scripts"],
+      [121, 0, 166, "旧版 `keil-version-build-package` 发布流程要求先选择 V/T，核对真实修改历史及交付范围，确认后使用该次预览校验码执行。它复用同批 APP/IAP 构建和验证，生成合并 HEX 与 APP BIN 并累计历史。该发布工具对新目录的适配和在线上传均需另行验证。本副本只用于构建和软件验证"]
+    ]
+  },
+  ".ambai/docs/工程说明/App验证/README.md": {
+    "target": ".ambai/knowledge/工程说明/App验证/README.md",
+    "before": "3184115c888d378317f9309a3197c15545052b3dfc074b597e0afdd536003398",
+    "after": "7eca80bdec00a55e70739f02acca8bb2254c6f232d669acc63012d6888688d76",
+    "edits": [
+      [3, 0, 9, "2026-12-15 基础目录迁移副本。旧协议期望仍为 4786，旧研发字段保留。下文的历史批次不代表本副本实测，未发布固件。\r\n\r\nAPP 入口为 `.ambai/tests/app/protocol/"],
+      [9, 12, 88, "scripts/verify.ps1`是当前统一入口，依次执行APP 22组、IAP 11组、2组镜像与恢复验证，以及APP/IAP启动初始化检查。先运行`.ambai/scripts"],
+      [16, 97, 69, "本批次 APP 隔离结果，包含所验证 AXF 的 SHA256、版本预期和实际检查项目"],
+      [27, 3, 0, ".ambai/tests/integration/"],
+      [44, 29, 4, "knowledge"],
+      [52, 103, 134, "当时的 AXF、脚本和 loader 身份记录在 `.ambai/verification/2026-11/2026-11-12_自动验证_102127_697_57cf554a/SourceEquivalence/candidate-sources.json`，该历史批次未随本次副本提供"],
+      [66, 129, 39, ""],
+      [72, 2, 90, "2026-10-29 集中整理说明原位于 `.ambai/verification/2026-10/2026-10-29_结果集中整理/验证说明.md`。该历史记录未随副本提供。当前验收请读取所选批次的原始清单和结果"]
+    ]
+  },
+  ".ambai/docs/工程说明/Iap/README.md": {
+    "target": ".ambai/knowledge/工程说明/Iap/README.md",
+    "before": "217dfc94eb9eb4bdb8ea4369b310c54bbbdec086522089b7912e3c199c0c9179",
+    "after": "28c98239ffbd13e238f9c59bf90efd8d3bb2027e910a6dd83e894b9f6f29ae26",
+    "edits": [
+      [2, 0, 0, "\r\n2026-12-15 基础目录迁移副本。以下保留该产品的串口升级说明。本次仅调整目录和引用，未执行设备操作或发布。\r\n"],
+      [7, 27, 622, "/project/AMB500_510_2S-4S_IAP.uvprojx)及调试配置位于 `Iap/project`。\r\n- `user/main.c` 负责启动和选口，`app/iap_control.c` 负责握手与菜单，`protocol/iap_ymodem.c` 推进传输；生产代码及依赖均位于 IAP 自己的 `user`、`app`、`protocol`、`bsp`、`drv` 和 `libraries`。\r\n- `drv/iap_flash.c` 负责 APP 分区擦写、读回和安全跳转，`app/iap_record.c` 保存升级状态；`bsp/iap_uart.c` 管理两口独立队列，`bsp/iap_timer.c` 管理超时及等待服务。\r\n- 当前隔离入口为 `.ambai/tests/iap/verify_10_9_iap.py`，底层夹具为同目录 `verify_iap.py`。\r\n- [build.ps1](../../../scripts/iap/build.ps1) 只构建 `AMB500_510_2S-4S_IAP` Target，归档 AXF、HEX、日志与来源清单。默认 `-Mode Rebuild` 使用 `-r`，显式 `-Mode Build` 使用 `-b`；每次归档到唯一 BatchId，已有目录拒绝覆盖。`.ambai/scripts/build.ps1` 依次调用 APP、BootLoader 并生成同批联合清单，`.ambai/scripts"],
+      [26, 19, 52, "scripts/build.ps1`生成配套批次；仅构建BootLoader时运行`.ambai/scripts"],
+      [42, 0, 354, "构建和验证结果保存到 `.ambai/verification/<yyyy-MM>/<BatchId>/{App,Iap}`。BatchId 格式为 `YYYY-MM-DD_自动验证_HHmmss_fff_guid8`。每次联合验证追加 `Integration/<VerificationId>`，保留成功或失败证据。Keil 工程文件留在 `Iap/project/`，输出和列表文件位于 `.ambai/build/iap/keil/output/` 与 `.ambai/build/iap/keil/listings/`。`.ambai/scripts/verify.ps1` 默认选择最后成功的联合构建，也接受 `-BatchId`，明确显示批次并仅消费该批次的归档 "],
+      [46, 55, 3, "protocol"]
+    ]
+  },
+  ".ambai/tests/app/protocol/app_version_output.py": {
+    "target": ".ambai/tests/app/protocol/app_version_output.py",
+    "before": "77ff547e1be6d3a21ea0c1fd3a509021b96b5383c1eea7f0b6fb1c140b3cf5fb",
+    "after": "4c172f8ac043a24e587af6d93b80cad424c6ae442c57c033344787d269ab2a59",
+    "edits": [
+      [14, 61, 2, ""],
+      [16, 65, 0, "keil' / '"]
+    ]
+  },
+  ".ambai/tests/app/protocol/point_table_audit.py": {
+    "target": ".ambai/tests/app/protocol/point_table_audit.py",
+    "before": "b02dcef52ef1c254bb3aaa7cf4e6d509d5652e5cb787f76394743bcd97df2a63",
+    "after": "c959619c4fbda9af2dc95c2e960afbf1fe83a308010510b90d666124fcaf7851",
+    "edits": [
+      [25, 43, 2, "s"]
+    ]
+  },
+  ".ambai/tests/app/protocol/verify_version_output_paths.py": {
+    "target": ".ambai/tests/app/protocol/verify_version_output_paths.py",
+    "before": "2b093b2435dc5e358b98d495a5f4984bda6c27afb5187a6fbba879a44c4a24bb",
+    "after": "7dc4e662c2329ea2abdfb9e573285d67c5f5e11e9cdab59e64cf57b25cf45984",
+    "edits": [
+      [48, 42, 2, ""],
+      [51, 70, 0, "keil' / '"]
+    ]
+  },
+  ".ambai/tests/iap/verify_920_firmware.py": {
+    "target": ".ambai/tests/iap/verify_920_firmware.py",
+    "before": "8fc6e88db5850a1398a083954e6db69577081a5fb507d363641c62b447783440",
+    "after": "cd9b6893155d3570086726791441dbd76b7d1e8b9a2527da592c037acb5d79ef",
+    "edits": [
+      [495, 101, 0, "keil/"]
+    ]
+  },
+  ".ambai/tests/iap/verify_iap.py": {
+    "target": ".ambai/tests/iap/verify_iap.py",
+    "before": "b3d1942e9c1ff330903c0d160201abb553a579cc8db20a98168367f616d0d28a",
+    "after": "67624b571163216e8d2cd54a2b012fbdea0118d896d0ca2abb0a7a417552e5fd",
+    "edits": [
+      [23, 83, 0, "keil/"]
+    ]
+  },
+  ".ambai/tests/instrument-acceptance.json": {
+    "target": ".ambai/tests/instrument-acceptance.json",
+    "before": "a2be83868b65da4dca43761efcf03416e45e368d8694bb57d3c040cf674bbb05",
+    "after": "ab05dd73b9f21c7ee570146b11d064299c00f56dbf73132b97c17462e6b06ddd",
+    "edits": [
+      [647, 27, 2, ""]
+    ]
+  },
+  ".ambai/tests/integration/verify_startup_boot.py": {
+    "target": ".ambai/tests/integration/verify_startup_boot.py",
+    "before": "66118d21a38c97be1436867ad571248f6e7d4cfb653e7e547aae7526bf9967fc",
+    "after": "4ec4cc8a5d45128fd800338ea507e5df2cf07aee85e21228e25189a1bf311aab",
+    "edits": [
+      [18, 73, 0, "keil/"]
+    ]
+  },
+  ".ambai/tests/tools/test-build-evidence.ps1": {
+    "target": ".ambai/tests/tools/test-build-evidence.ps1",
+    "before": "c3b00944cbbf948003212ef48c3f42c53edfe3b9e677e4ddf4553582664a656d",
+    "after": "429b89b94d7db177019d65cf36eed956fd43aa88251528e3c6609043704d415f",
+    "edits": [
+      [7, 20, 801, "\\app','Iap\\bsp','Iap\\drv','Iap\\libraries','Iap\\project','.ambai\\scripts\\iap','.ambai\\build\\iap\\keil\\output','.ambai\\build\\iap\\keil\\listings','UV4','ARM\\ARMCC\\bin')){New-Item -ItemType Directory -Path (Join-Path $fixture $p) -Force|Out-Null}\nCopy-Item -LiteralPath (Join-Path $root '.ambai\\scripts\\iap\\build.ps1'),(Join-Path $root '.ambai\\scripts\\iap\\build-evidence.ps1') -Destination (Join-Path $fixture '.ambai\\scripts\\iap')\n[IO.File]::WriteAllText((Join-Path $fixture 'Iap\\app\\main.c'),'int main(void){return 0;}')\n[IO.File]::WriteAllText((Join-Path $fixture 'Iap\\project\\AMB500_510_2S-4S_IAP.uvprojx'),'<Project><Targets><Target><TargetName>AMB500_510_2S-4S_IAP</TargetName><pCCUsed>5060960::V5.06 update 7 (build 960)::.\\ARMCC</pCCUsed><uAC6>0</uAC6><TargetOption><TargetCommonOption><OutputDirectory>..\\..\\.ambai\\build\\iap\\keil\\output\\</OutputDirectory><ListingPath>..\\..\\.ambai\\build\\iap\\keil\\listings\\</ListingPath"],
+      [14, 30, 5, "scripts"],
+      [28, 70, 157, "keil\\output\\AMB500_510_IAP.axf'),'fresh compiled ARM fixture '+[Guid]::NewGuid().ToString())\n        [IO.File]::WriteAllText((Join-Path $fixture '.ambai\\build\\iap\\keil"],
+      [31, 87, 2, ""],
+      [35, 97, 2, ""],
+      [46, 49, 2, ""],
+      [55, 27, 5, "scripts"]
+    ]
+  },
+  ".ambai/tests/tools/test-process-boundary.ps1": {
+    "target": ".ambai/tests/tools/test-process-boundary.ps1",
+    "before": "1df086a8c47a3457662df2986841e0ed12788171c64911fe590c8a2376e7d624",
+    "after": "9a23bcf74655464ca23439fcbb64647bd02ea2ea9a6c92ecccb2be482205a925",
+    "edits": [
+      [6, 20, 364, "\\app','Iap\\bsp','Iap\\drv','Iap\\libraries','Iap\\project','.ambai\\scripts\\iap','.ambai\\build\\iap\\keil\\output','.ambai\\build\\iap\\keil\\listings','UV4','ARM\\ARMCC\\bin')){New-Item -ItemType Directory -Path (Join-Path $fixture $p) -Force|Out-Null}\nCopy-Item -LiteralPath (Join-Path $root '.ambai\\scripts\\iap\\build.ps1'),(Join-Path $root '.ambai\\scripts\\iap\\build-evidence.ps1') -Destination (Join-Path $fixture '.ambai\\scripts"],
+      [12, 32, 297, "\\project\\AMB500_510_2S-4S_IAP.uvprojx'\n$baseXml='<Project><Targets><Target><TargetName>AMB500_510_2S-4S_IAP</TargetName><pCCUsed>5060960::V5.06 update 7 (build 960)::.\\ARMCC</pCCUsed><uAC6>0</uAC6><TargetOption><TargetCommonOption><OutputDirectory>..\\..\\.ambai\\build\\iap\\keil\\output\\</OutputDirectory><ListingPath>..\\..\\.ambai\\build\\iap\\keil\\listings\\</ListingPath"],
+      [15, 48, 2, ""],
+      [17, 30, 5, "scripts"],
+      [21, 75, 5, "scripts"],
+      [28, 153, 2, ""],
+      [33, 0, 0, "$invocation=Join-Path $fixture 'invoked-arguments.txt'\n$beforeInvocation=Get-BuildHash $invocation\nforeach($name in @('output','listings')){\n    [IO.File]::WriteAllText($project,$baseXml.Replace(\"keil\\$name\\\", \"legacy\\$name\\\"))\n    Fail {Run Rebuild (New-BuildBatchId)} \"Unexpected $name directory accepted\"\n    Assert ((Get-BuildHash $invocation) -eq $beforeInvocation) \"Compiler invoked for unexpected $name directory\"\n}\n$checks+='misdirected output and listings rejected before compilation'\n"],
+      [44, 30, 2, ""],
+      [47, 49, 2, ""],
+      [49, 49, 2, ""]
+    ]
+  },
+  ".ambai/tests/tools/test-verification-boundary.ps1": {
+    "target": ".ambai/tests/tools/test-verification-boundary.ps1",
+    "before": "b178a9ed47a26464f31fb7ac8556d408bf91680338bc7da97ea6a407ca2d06cc",
+    "after": "01c5e267060b8889126139ab2102ea4e8cbcf6156a8c58de05c71d2b494beea5",
+    "edits": [
+      [7, 12, 234, "scripts\\build.ps1','.ambai\\scripts\\verify.ps1','.ambai\\scripts\\batch-evidence.ps1',\n    '.ambai\\scripts\\app\\build.ps1','.ambai\\scripts\\app\\build-evidence.ps1','.ambai\\scripts\\app\\version-output.ps1',\n    '.ambai\\scripts\\iap\\build.ps1','.ambai\\scripts"],
+      [19, 30, 5, "scripts"],
+      [69, 34, 5, "scripts"],
+      [72, 34, 5, "scripts"],
+      [78, 34, 181, "scripts\\verify.ps1') -Python $python -BatchId $id -ExpectedSoftwareCode 4786 -ExpectedSoftwareVersion 101 -ExpectedDevelopmentNumber 1001\n    Fail {& (Join-Path $fixture '.ambai\\scripts"],
+      [82, 40, 5, "scripts"],
+      [88, 40, 5, "scripts"],
+      [97, 40, 5, "scripts"],
+      [114, 34, 5, "scripts"],
+      [121, 40, 5, "scripts"],
+      [127, 40, 5, "scripts"],
+      [145, 34, 97, "scripts\\verify.ps1') -Python $python -BatchId $metaId\n    Fail {& (Join-Path $fixture '.ambai\\scripts"],
+      [150, 40, 5, "scripts"],
+      [153, 40, 5, "scripts"]
+    ]
+  },
+  ".ambai/tests/tools/test_release_retention.py": {
+    "target": ".ambai/tests/tools/test_release_retention.py",
+    "before": "d75e53bdf43c144a40fad88e0f77177099cb0e1ee9982e34f809a631956fdd81",
+    "after": "7b4910319af00f88ab7efa03ab4b941253535c66aeb7ca0bd9fbd03165640e19",
+    "edits": [
+      [22, 33, 113, "scripts/retire-release-firmware.py\", b\"\")\r\n            shutil.copyfile(Path(__file__).resolve().parents[2] / \"scripts"],
+      [26, 23, 2, "s"],
+      [33, 38, 65, "keil/output/app.o\", b\"object\"),\r\n                put(\".ambai/build/iap/keil"],
+      [44, 41, 0, "keil/"],
+      [54, 24, 4, "knowledge"]
+    ]
+  },
+  ".ambai/tests/本体测试说明.md": {
+    "target": ".ambai/tests/本体测试说明.md",
+    "before": "457054f5e8a3c30d9051949b8b7afc08a5568facaedab556f9effcb98fe9786b",
+    "after": "585ae6f4fcbc31b49f9f09902f854f3b8ea4c8c21ce139a9b40b6fdc2eed5676",
+    "edits": [
+      [24, 7, 79, "/app/app_datasave.c` 的 `syspara_load_defaults`、`sys_para_extension_reset` 和 `App/protocol/"]
+    ]
+  },
+  ".ambai/workflow/spec/project/build-entry.md": {
+    "target": ".ambai/workflow/spec/project/build-entry.md",
+    "before": "31b0f074d9e53e1ea013352c68e6021af9f4d0c9883897a50d630fd7c5b543cc",
+    "after": "6a19581a6391116ccf66aef3561c0aab252b5d9aa8d01c5b3cbbc6d105f063a6",
+    "edits": [
+      [3, 0, 57, "2026-12-15　·　4660 基础目录迁移副本。沿用 2026-11-13 的批次、固件、Target、版本和协议约定。本次未升版或发布。请从副本根目录运行，所有固件构建均留在副本内"],
+      [8, 50, 427, "scripts\\build.ps1 -Mode Rebuild\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts\\build.ps1 -Mode Build\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts\\app\\build.ps1 [-Keil <path>] [-FromElf <path>] [-Mode Build|Rebuild] [-BatchId <id>]\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts\\iap\\build.ps1 [-Keil <path>] [-Mode Build|Rebuild] [-BatchId <id>]\npowershell -ExecutionPolicy Bypass -File .\\.ambai\\scripts"],
+      [17, 2, 154, "和验证入口在 `.ambai/scripts/`。两侧的原生工程分别在 `App/project/` 和 `Iap/project/`。Keil 产物与列表文件分别在 `.ambai/build/{app,iap}/keil/output/` 和 `.ambai/build/{app,iap}/keil/listings/`。配置和专用规范位于 `.ambai/`。原通用工作流和任务记录留在完整备份中"],
+      [22, 122, 41, "已有历史批次仅在能找到原清单和完整镜像时按原位置核验"],
+      [34, 32, 66, "。`.ambai/scripts/app/version-output.ps1` 从 `App/user/version.h` 读取版本编号和 V/T 标志，生成版本化 AXF、HEX、BIN，并记录版本头和产物哈希。文件前缀为 4660，旧协议软件编号为 4786。旧"],
+      [36, 31, 0, ".ambai/build/app/"],
+      [48, 110, 169, "同一批次重验保留每次成功或失败证据，不改原构建清单和镜像。\n- 验证前记录构建脚本、测试脚本、加载器及 Python 身份，成功前复核一致。中途变化判失败。记录当前验证输入版本，允许显式重验历史构建批次。联合验证不依赖 Excel 地址表"],
+      [53, 3, 6, "既有发布流程的适用范围"],
+      [55, 2, 184, "本次迁移不执行正式发布。旧版 `keil-version-build-package` 的 `package_keil_version.ps1` 按原目录识别 APP，不能直接沿用旧版预览结果。适配新目录后，仍需指定 `-VersionKind V|T` 和真实修改历史。用户确认同一版本、历史及交付范围后，携带本次预览的 `-PreviewToken` 与 `-ConfirmHistory` 才能正式发布。"],
+      [57, 0, 359, "- 旧版 AMB500 专用分支曾在本机 Skill、AmbAI 内置 Skill、研发中心及中文和空格安装路径完成只读预览，并核验版本头、工程与构建状态未变。旧流程按实际 Skill 安装目录查找脚本和合并工具，优先使用显式 `-PythonExe`，其次为 `$env:EMBAI_PYTHON`，最后读取项目验证入口默认值。该历史验证不覆盖本副本"],
+      [59, 2, 364, "旧版发布复用联合 Rebuild 和同批验证。历史交付目录现位于 `Docs/软件验证记录/4660_V100/`，其中为 IAP 与 APP 合并 HEX 和 APP 升级 BIN。累计历史见 `Docs/软件验证记录/软件验证历史纪录.txt`，版本记录见 `.ambai/knowledge/版本记录/`。原流程不生成 ZIP 或独立发布说明。\n- 失败时仅恢复能够确认未被外部修改的版本内容及可安全恢复的状态。保留并报告外部修改和备份。脚本 `.ambai/scripts/retire-release-firmware.py` 仅供正式发布后按已确认范围回收。普通编译、发布预览或失败均不触发清理。"],
+      [66, 56, 69, "同批归档联合验证。原 2026-11-13 清单要求 APP 21 组，当前 `verify_10_9_firmware.py` 含 22 组，包含自动编址。本副本应核对 APP 22 组、IAP 11 组、集成 2 组及启动初始化检查，历史跳过项不得计为通过。构建前后核对生产文件。输出仅用于软件和台架验证，"]
+    ]
+  },
+  ".ambai/workflow/spec/project/index.md": {
+    "target": ".ambai/workflow/spec/project/index.md",
+    "before": "da8d80915b7c64f6bbe22eeb6b32253da233f5f8b2b1699e213c067cb7f0a5dd",
+    "after": "bc9b3321f8063d39299319b18ee6fd56158c534dc0818713dc3b3584cc7837bd",
+    "edits": [
+      [7, 0, 45, "2026-12-15 基础迁移副本。当前说明从[工程总览](../../../knowledge/工程总览.md)进入，开发前按任务核对上述规范与实际源码。历史工作流随完整备份保留，本次仅做目录及引用迁移和软件验证"]
+    ]
+  },
+  ".ambai/workflow/spec/project/profile.md": {
+    "target": ".ambai/workflow/spec/project/profile.md",
+    "before": "5a87f3a9d97821ba93fc4befb0dfe583dd590a23b16d0be86e185889cadb5743",
+    "after": "7990162ef7725c901282cbff1eff32d43b142bfb3a3ce816eb8f61ec390bd064",
+    "edits": [
+      [3, 0, 28, "2026-12-15　·　4660 基础目录迁移副本。当前入口按副本布局列出，保留原始固件与协议。下方历史结论按原日期阅读，"],
+      [5, 2, 110, "根目录以包含 `AMB500_510_2S-4S.ambaiproj` 的副本目录为准。原始 SVN 工作副本不参与试编。\r\n- 本副本不携带版本管理数据。开发历史使用本地 SVN，正式工程经确认后提交服务器 SVN。\r\n- Keil 双固件，使用 Arm Compiler V5.06 update 7（build 960）。本次不升版、不发布。"],
+      [11, 6, 99, "/project/AMB500_510_2S-4S_IAP.uvprojx`：Target=AMB500_510_2S-4S_IAP；Device=-AT32F423RCT7\r\n- `App"],
+      [16, 29, 273, "knowledge/工程总览.md`\r\n- `.ambai/knowledge/工程说明/App/README.md`\r\n- `.ambai/knowledge/工程说明/Iap/README.md`\r\n- `.ambai/knowledge/工程说明/App验证/README.md`\r\n- `.ambai/knowledge/版本记录/V100.md`\r\n- `App/protocol/app_modbus_slave_regmap.c` 及 `.ambai/tests/app/protocol/verify_10_9_firmware.py` 分别提供当前寄存器实现和隔离验证入口。\r\n- `Docs/芯片手册/HT7034 L版 用户手册V1.9.pdf`\r\n- `.ambai/verification/<yyyy-MM>/<BatchId>/manifest.json` 为成功联合构建的批次清单，构建后生成。\r\n- `.ambai/knowledge"],
+      [28, 10, 1182, "scripts/build.ps1` 接受 `Keil`、`FromElf`、`Mode`、`BatchId`，生成唯一批次并依次调用 APP、IAP 入口；默认 Rebuild，显式 Build 为增量。两工程独立 helper，不跨工程加载源码或构建脚本。\r\n- `.ambai/scripts/app/build.ps1` 只构建 `AMB500_510_2S-4S`，从归档 AXF 生成 APP BIN，归档 AXF、HEX、BIN、日志及输入/工具/产物指纹到 `.ambai/verification/<yyyy-MM>/<BatchId>/App`。\r\n- `.ambai/scripts/iap/build.ps1` 只构建 `AMB500_510_2S-4S_IAP`，校验并归档 AXF、HEX、日志及来源清单到同批 `Iap` 子目录。BatchId 格式为 `YYYY-MM-DD_自动验证_HHmmss_fff_guid8`；已有结果目录拒绝覆盖，失败证据保留。\r\n- `.ambai/scripts/verify.ps1` 默认经 `.ambai/build/.state/latest-build.json` 选择最后成功联合批次，也支持显式 `-BatchId`，打印实际来源。它核对同批根/子清单与哈希，只消费归档 AXF/BIN；每次向 `.ambai/verification/<yyyy-MM>/<BatchId>/Integration/<VerificationId>` 写入验证结果，记录当前构建、验证脚本及 Python 身份。重验历史批次时须提供完整的原清单、镜像与日志。完整契约见 `build-entry.md`。\r\n- APP 工程和 Target 使用 `AMB500_510_2S-4S` 名称；当前功能固定为 4S。Keil 内部调试输出使用固定基名，构建后从 `App/user/version.h` 自动生成版本化 AXF、HEX、BIN，例如 T100 的名称为 `4660_AMB500_AT32F423RCT7_234S_T100`；联合验证使用已归档副本。\r\n- 当前工程无需 Excel 地址表。历史点表仅供追溯。升级说明入口为 `.ambai/knowledge/工程说明/Iap/README.md`，涉及行为时继续核对源码。\r\n- 2026-11-13 统一了辅助资料和工作流位置。本副本沿用工程专用规范，原通用工作流及历史任务保留在完整备份。旧历史记录中的目录名仅对应当时布局"],
+      [42, 57, 239, "。旧表审计结果在 `.ambai/knowledge/history/2026-09/src/verification/protocol/`。\r\n- 构建脚本在 `.ambai/scripts/`。状态位于 `.ambai/build/.state/` 和 `.ambai/build/{app,iap}/.state/`。Keil 输出和列表分别在 `.ambai/build/{app,iap}/keil/output/` 和 `.ambai/build/{app,iap}/keil/listings/`。测试位于 `.ambai/tests/{app,iap,tools,integration}/`。\r\n- 2026-10-29 原有结果迁移清单和说明当时保存在 `.ambai/verification/2026-10/2026-10-29_结果集中整理`。该历史批次未随本副本提供"],
+      [48, 0, 227, "`App/` 和 `Iap/` 均含 `user/`、`app/`、`protocol/`、`bsp/`、`drv/`、`libraries/`、`project/`。APP 另有 `task/`。APP 的 Modbus 模块在 `App/protocol/`，IAP 的 YMODEM 模块在 `Iap/protocol/`。两侧 `app/` 分别保存升级记录模块，各自独立维护生产源码、头文件和厂商库。批次内 `App/` 和 `Iap/` 仍分别保存两侧构建结果"],
+      [54, 5, 460, "/app/app_status.c/h：统一 RUN/COM/ALARM 与蜂鸣器状态，保留原报警/维护入口和调用时机；12字节内部诊断快照不变，不新增协议地址。\r\n- App/protocol/app_modbus_sources.c/h：集中管理自定义电参量默认/配置读写校验/源编号迁移/刷新，130项常量描述表存放Flash；原唯一缓存、缩放与64位电能语义保持。\r\n- App/app/app_maintenance.c/h：维护命令业务动作；寄存器镜像及整帧保存收尾仍由 regmap 持有。\r\n- App/app/app_auto_address.c/h、App/bsp/bsp_auto_address.c/h：COM1 自动编址状态机、输入消抖及串接交棒；地址提交和升级联动详见当前 APP 工程说明，4S 实际接线与时序待实板核对。\r\n- 标准编号和文件前缀为 4660。旧协议软件编号仍为 4786，产品字符串为 `AMB500-510-234S`。当前为 V100，旧研发编号为 1000。本次只调整目录和引用，保留目标与协议行为"],
+      [61, 107, 4, "knowledge"]
+    ]
+  },
+  ".ambai/workflow/spec/project/validation.md": {
+    "target": ".ambai/workflow/spec/project/validation.md",
+    "before": "7b9b50f9735d6026a2592fcdb31f89373efb0d474e43d5804c6f39f883e6ad8e",
+    "after": "e3362d902bffa644b2ef3fef9a1ccc8c19608545a7389bcf4785834e722c4839",
+    "edits": [
+      [8, 2, 53, "本次目录迁移副本不带版本管理元数据。开发版本保存在本地 SVN，正式工程版本经确认后提交服务器 SVN。副本验证无需操作原工作副本或服务器"]
+    ]
+  }
+}

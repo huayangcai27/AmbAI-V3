@@ -1,0 +1,58 @@
+/* 项目导航与选择器共用工作台当前主题。 */
+.agent-workbench[data-skin] .aw-aside {padding:0 15px;gap:3px}
+.agent-workbench[data-skin] .aw-aside .aw-side-title {height:79px;margin:0;border:0;padding:0 3px 0 9px}
+.aw-aside .aw-side-title b {font-size:23px;font-weight:650}
+.agent-workbench[data-skin] .aw-aside > button.aw-row {height:42px;gap:13px;font-size:15px;border-radius:9px}
+.agent-workbench[data-skin] .aw-aside > button.aw-row > svg {width:19px;height:19px}
+.agent-workbench[data-skin] .aw-aside > button.aw-new[aria-current=true] {background:var(--wash);color:var(--brand);font-weight:600}
+.agent-workbench[data-skin] .aw-aside > button.aw-new:hover {box-shadow:inset 0 0 0 1px var(--line)}
+.aw-new kbd {font:400 12px var(--ui);color:var(--subtle);margin-left:auto}
+.aw-aside .aw-project-heading {margin-top:18px;padding-top:12px}
+.aw-aside .aw-scroll {padding-bottom:12px}
+.aw-aside .pm-project {height:41px;margin:3px 0;padding-right:5px;border-radius:9px}
+.agent-workbench[data-skin] .aw-aside .pm-project.selected {background:var(--wash);color:var(--brand);font-weight:600}
+.agent-workbench[data-skin] .aw-aside .pm-project button.aw-row {height:100%;padding:0;gap:8px;font-size:14.5px;background:none}
+.agent-workbench[data-skin] .aw-aside .pm-project:not(:has(.aw-fold)) {padding-left:27px}
+.agent-workbench .aw-aside .pm-project button.aw-fold {opacity:1;width:27px;height:29px;background:transparent}
+.agent-workbench .aw-aside .pm-project button.aw-fold:hover {background:var(--surface)}
+.agent-workbench[data-skin] .aw-aside .aw-group button.aw-task {
+  height:36px;margin:1px 0 0 22px;width:calc(100% - 22px);font-size:14px;padding:0 12px;color:var(--subtle);border-radius:9px;
+}
+.agent-workbench[data-skin] .aw-aside .aw-group button.aw-task[aria-current=true] {background:var(--surface);color:var(--brand)}
+.aw-aside .aw-group:has(.aw-task) {margin-bottom:9px}
+@media(max-height:740px) {
+  .agent-workbench[data-skin] .aw-aside .aw-side-title {height:58px}
+  .agent-workbench[data-skin] .aw-aside > button.aw-row {height:35px}
+  .aw-aside .aw-project-heading {margin-top:8px;padding-top:6px}
+}
+
+.aw-overlay:has(.pm-picker) {background:#17241f30;backdrop-filter:blur(3px)}
+.aw-projects.pm-picker {width:min(580px,92vw);border:1px solid var(--line);border-radius:23px;padding:27px 31px 23px;scrollbar-width:thin}
+.pm-picker .aw-dialog-head {font-size:22px;margin:0 -6px 24px 0}
+.pm-picker .aw-project-buttons {gap:10px;margin:0}
+.agent-workbench .pm-picker .aw-project-buttons button {
+  font-size:14px;gap:9px;height:48px;padding:0 13px;border-radius:10px;
+}
+.agent-workbench .pm-picker .aw-project-buttons button.pm-open {
+  background:var(--brand);color:var(--on-brand);border-color:transparent;
+}
+.agent-workbench .pm-picker .aw-project-buttons button.pm-open:hover {filter:brightness(1.08)}
+.pm-picker .pm-sources {display:flex;gap:8px;margin-top:12px}
+.agent-workbench .pm-picker .pm-sources button {flex:auto;justify-content:center;background:var(--lifted);height:40px}
+.pm-picker .aw-checkout {margin:17px 0 0}
+.pm-picker p.pm-help {margin:14px 0 0;color:var(--subtle)}
+.pm-picker .pm-help button {color:var(--brand)}
+.pm-picker h3 {margin:26px 0 11px;font-size:14px;font-weight:500}
+.agent-workbench .pm-picker button.aw-pick {
+  min-height:48px;padding:12px;margin:3px 0;font-size:15px;gap:12px;border-radius:10px;
+}
+.agent-workbench .pm-picker button.aw-pick[aria-current=true] {background:var(--wash);color:var(--brand)}
+.pm-picker .aw-pick span {min-width:0;white-space:nowrap}
+.pm-picker .aw-pick small {white-space:normal;overflow-wrap:anywhere;line-height:1.5;margin-top:4px}
+.pm-picker .pm-footer {margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.agent-workbench .pm-picker button.aw-empty-option {
+  justify-content:center;background:transparent;margin:0;font-size:14px;color:var(--subtle);padding:10px 0;min-height:40px;
+}
+@media(max-width:760px) {
+  .aw-projects.pm-picker {padding:19px}
+}

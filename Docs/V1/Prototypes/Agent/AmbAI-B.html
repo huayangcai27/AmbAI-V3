@@ -1,0 +1,855 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AmbAI · 松墨工作台｜会话交互原型</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body,#app{height:100%;margin:0}body{--ink:#1d292c;--sub:#637177;--dim:#758389;--bg:#f5f7f7;--paper:#fff;--line:#e2e8e7;--wash:#f2f6f5;--hover:#e9eeed;--brand:#05745e;--accent:#00846a;--pale:#e0f2ec;--user:#e5f5ef;--left:269px;--right:355px;--column:896px;--radius:13px;--raw:#7a96b9;--gold:#af7113;--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--shadow:0 5px 16px #283e3610;color:var(--ink);background:var(--bg);font:14px/1.55 var(--font);overflow:hidden}
+body[data-theme=A]{--ink:#202323;--sub:#626766;--dim:#787e7e;--bg:#f5f5f5;--line:#e9e9e9;--wash:#f7f7f7;--hover:#eaeaea;--pale:#e5e5e5;--brand:#252a29;--accent:#13866c;--user:#c7f5e0;--left:292px;--column:920px;--radius:16px}
+body[data-theme=B]{--ink:#342f29;--sub:#6e675b;--dim:#857967;--bg:#eee8dc;--line:#e0d8c9;--wash:#f7f2e8;--paper:#fffcf5;--hover:#e9e2d5;--pale:#dfe9df;--user:#e3ece1;--brand:#386958;--accent:#307863;--left:264px;--right:335px;--column:826px;--raw:#ad8667;--radius:10px;--shadow:0 3px 7px #63563d09}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;white-space:nowrap;transition:background .14s,color .14s}button:hover{background:var(--hover)}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button:active{filter:brightness(.94)}button:disabled{opacity:.5;cursor:default}input,textarea{outline:0;border:0;background:none}textarea{resize:none}h1,h2,h3,h4,p{margin:0}b,strong,h2,h3,h4{font-weight:600}.row{display:flex;align-items:center;gap:9px}.grow{flex:1;min-width:0}.muted{color:var(--sub)}.small,small{font-size:12px;color:var(--dim)}.ico{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;flex:none;vertical-align:middle}.i14 .ico{width:14px;height:14px}.ic{height:30px;min-width:30px;color:var(--sub)}.button{border:1px solid var(--line);background:var(--paper);padding:0 13px;min-height:34px;font-size:13px}.primary{color:white!important;background:var(--brand)!important;border-color:transparent!important}.primary:hover{filter:brightness(1.12)}.quiet{padding:6px 9px;color:var(--sub);font-size:13px}.link{color:var(--brand);padding:4px 5px}.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.sp{width:1px;height:16px;background:var(--line);margin:0 5px}::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:transparent;border-radius:6px}:hover::-webkit-scrollbar-thumb{background:#89958e4a}::placeholder{color:var(--dim)}
+#app{display:flex;flex-direction:column}.top{height:56px;flex:none;padding:0 19px 0 21px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);background:var(--paper);z-index:4}.logo{gap:9px;font-size:21px;font-weight:700;letter-spacing:-.65px}.logo svg{width:29px;height:29px}.top .row{gap:6px}.top .logo{gap:9px;margin-right:10px}.top .logo:hover{background:none}.switcher{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid var(--line);background:var(--wash);border-radius:11px}.switcher button{font-size:13px;height:29px;padding:0 16px;color:var(--sub);gap:8px}.switcher b{font-size:12px}.switcher .on{color:var(--brand);font-weight:600;background:var(--paper);box-shadow:0 1px 4px #192d2820,0 0 0 1px #1625230a}.switcher .on b{color:#fff;background:var(--brand)}.switcher b{border-radius:4px;display:grid;place-items:center;width:17px;height:17px;background:var(--hover)}.end{justify-content:flex-end}.prototype{font-size:12px;color:var(--sub);padding-right:5px}.prototype:before{content:'';width:6px;height:6px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:7px;vertical-align:2px}
+.shell{min-height:0;flex:1;display:flex}.sidebar{display:flex;flex-direction:column;width:var(--left);flex:none;padding:15px 14px 10px;border-right:1px solid var(--line)}.navHead{height:39px;margin:0 5px 14px 8px}.navHead b{font-size:17px}.nav{width:100%;padding:0 12px;height:39px;gap:12px;justify-content:flex-start}.nav.add{margin-bottom:8px}.nav.add:not(.primary){background:var(--pale)}.nav kbd{margin-left:auto;font:12px var(--font);opacity:.75}.hr{height:1px;flex:none;background:var(--line);margin:17px 6px}.cap{height:30px;padding-left:10px;color:var(--sub);font-size:13px;margin-bottom:6px;gap:2px}.projectList{overflow:auto;min-height:0;flex:1;padding-bottom:10px}.pr{height:38px;margin-top:3px;gap:2px;border-radius:8px;padding-right:3px}.pr:hover,.task:hover{background:var(--hover)}.pr button:hover{background:none}.pr .pname{justify-content:flex-start;font-size:14px;padding:8px 0;gap:8px;overflow:hidden}.pr .ic{min-width:24px}.pr .gear{opacity:0}.pr:hover .gear,.pr.current .gear,.pr:focus-within .gear{opacity:1}.pr.current .pname{font-weight:600}.pr.current .folder{color:var(--brand)}.folder{display:flex}.task{width:calc(100% - 24px);margin:1px 0 1px 24px;justify-content:flex-start;text-align:left;padding:0 12px 0 16px;min-height:36px;color:var(--sub);font-size:13px;position:relative}.task.now{background:var(--pale);color:var(--brand);font-weight:600}.dot{width:6px;height:6px;border-radius:50%;background:#de982c;flex:none;margin-left:auto}.dot.done{background:#219875}.account{display:flex;margin-top:8px;padding:13px 5px 3px;border-top:1px solid var(--line)}.ava{width:32px;height:32px;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#d9e7e3;color:#23594f;font-weight:650}.account .grow{justify-content:flex-start}.account small{font-weight:400;background:var(--hover);padding:2px 6px;border-radius:4px}.mini .sidebar{width:60px;align-items:center;padding:16px 5px;gap:10px}.mini .sidebar .ic{width:38px;height:38px}
+.main{background:var(--paper);flex:1;min-width:0;display:flex;position:relative;flex-direction:column}.head{min-height:60px;padding:0 24px;gap:10px;border-bottom:1px solid var(--line);flex:none}.crumb{font-size:13px;color:var(--sub);padding:5px}.head strong{font-size:15px}.head .slash{color:var(--dim);opacity:.62}.head .ide{font-size:13px;padding:6px 10px}.head .chosen,.chosen{background:var(--pale);color:var(--brand)}.dialogue{display:flex;flex-direction:column;position:relative;min-height:0;flex:1}.scroll{overflow:auto;min-height:0;flex:1;scroll-behavior:smooth}.col{width:min(calc(100% - 92px),var(--column));margin:0 auto}.history{padding-top:29px;padding-bottom:24px}.stamp{font-size:12px;text-align:center;color:var(--dim);margin-bottom:20px}.ask{display:flex;justify-content:flex-end;align-items:flex-end;margin-bottom:28px}.ask p{font-size:15px;line-height:1.7;background:var(--user);padding:13px 20px;border-radius:16px 16px 4px 16px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}.author{gap:10px;margin-bottom:13px;font-size:15px}.bot{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}.bot svg{width:32px;height:32px}.author .time{font-size:12px;color:var(--dim);margin-left:2px}.ai{padding-left:42px;font-size:15px;line-height:1.8}.fold{font-size:13px;color:var(--sub);gap:7px;margin:0 0 12px -4px;padding:4px}.fold .ico:first-child{color:var(--brand)}.logs{padding:4px 14px;border-left:2px solid var(--line);font-size:13px;color:var(--sub);margin:0 0 12px 3px}.logs .ico{color:var(--accent)}.bubble{overflow-wrap:anywhere}.bubble h2{font-size:20px;line-height:1.5;letter-spacing:.1px;margin-bottom:7px}.em{font-weight:600;color:var(--brand)}.actions{margin-top:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools{gap:2px;margin-top:12px;margin-left:-6px}.tools .ic{color:var(--dim);min-width:28px}.fref{font-family:Consolas,monospace;font-size:14px;color:var(--brand);background:var(--wash);padding:3px 7px;border-radius:5px;gap:5px}.chart{margin:17px 0 14px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);line-height:1.5}.chartHead{padding:13px 14px 0 19px;gap:12px}.chartHead b{font-size:14px}.mock{font-size:11px;line-height:20px;background:var(--wash);padding:0 7px;color:var(--sub);border:1px solid var(--line);border-radius:5px}.legend{font-size:12px;gap:6px;color:var(--sub);padding:5px 3px}.legend:before{content:"";height:3px;background:var(--accent);width:16px;border-radius:4px}.legend.raw:before{background:var(--raw);height:2px}.legend.off{text-decoration:line-through;opacity:.6}.plot{padding:4px 16px 5px}.plot svg{display:block;width:100%;overflow:visible;cursor:crosshair}.plot text{font:12px var(--font);font-variant-numeric:tabular-nums;fill:var(--sub)}.plot .tag{fill:var(--paper);font-size:12px;font-weight:600}.chartFoot{font-size:13px;background:var(--wash);color:var(--sub);padding:10px 18px;border-top:1px solid var(--line);gap:8px}.chartFoot b{color:var(--ink);font-weight:600}.chartFoot .ico{color:var(--accent)}.timeline{position:absolute;right:15px;top:41%;display:flex;flex-direction:column;align-items:end}.tick{width:24px;height:16px;justify-content:end}.tick:after{content:'';width:11px;background:var(--dim);opacity:.42;height:2px;border-radius:2px}.tick.active:after,.tick:hover:after{width:20px;background:var(--brand);opacity:1}.tick:hover{background:none}
+.dock{padding:13px 0 17px;width:min(calc(100% - 68px),calc(var(--column) + 22px));margin:0 auto}.compose{border:1px solid #ced9d5;border-radius:16px;padding:13px 15px 11px;background:var(--paper);box-shadow:0 4px 18px #2038310d,0 1px 3px #20383108}.compose:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--pale)}#draft{display:block;width:100%;min-height:49px;padding:2px 4px;font-size:15px}.controls{gap:4px}.controls button{height:30px;font-size:13px;gap:5px}.controls .ic{color:var(--ink)}.controls .send{width:34px;height:34px;border-radius:10px;margin-left:6px}.controls .combo{padding:0 8px}.controls .ico:last-child:not(:first-child){width:13px;height:13px;color:var(--dim)}.controls .mode{color:var(--brand);background:var(--wash)}.ring{height:16px;width:16px;background:conic-gradient(var(--brand) 39%,var(--line) 39%);display:block;border-radius:50%;mask:radial-gradient(transparent 49%,black 52%)}.dockFoot{padding:9px 5px 0;gap:10px;color:var(--dim);font-size:12px}.dockFoot button{padding:1px 4px}.token{border-radius:6px;background:var(--wash);color:var(--brand);padding:5px 9px;font-size:12px;margin-bottom:8px}.token .ico{width:14px}
+
+.aside{width:var(--right);flex:none;display:flex;flex-direction:column;min-height:0;background:var(--paper);border-left:1px solid var(--line)}.aside .head{padding:0 15px 0 20px}.sideScroll{flex:1;min-height:0;overflow:auto}.section{padding:19px 20px;border-bottom:1px solid var(--line)}.board{border-radius:11px;background:#0f3c38;position:relative;color:white;padding:18px;overflow:hidden;height:118px;isolation:isolate;margin:18px 18px 1px}.board>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.board h3{font-size:19px;letter-spacing:.2px;margin-bottom:7px}.board .model{font:13px/1.3 Consolas;color:#c3e8db}.board .rev{font-size:11px;gap:8px;margin-top:11px}.rev span{padding:2px 6px;background:#b5eddb1c;border-radius:4px;color:#d3f7e9}.board .ic{color:white}.sectionTitle{font-size:14px;font-weight:600;gap:8px;margin-bottom:14px}.sectionTitle .ico{color:var(--sub)}.num{font-size:12px;color:var(--sub);font-weight:400}.sectionTitle .num b{color:var(--brand)}.taskProgress{margin:2px 0 -2px}.step{height:35px;position:relative;font-size:13px;gap:11px}.step .ico{position:relative;z-index:1;background:var(--paper);width:17px;height:17px;color:var(--dim)}.step.ok .ico{fill:var(--accent);color:var(--paper);stroke-width:2.3}.step.ok .ico circle{stroke:var(--accent);stroke-width:1}.step.wait .ico{color:var(--gold)}.step:not(:last-child):before{position:absolute;content:'';width:1px;background:var(--line);left:8px;top:25px;height:20px}.step.ok:before{background:var(--accent);opacity:.38}.step.future{color:var(--dim)}.step.wait{font-weight:600}.pending{font-size:11px;padding:2px 7px;border-radius:5px;color:#9d6108;background:#fff4df;font-weight:400}.tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:15px}.tabs button{padding:4px 0 10px;font-size:13px;color:var(--sub);border-radius:0;border-bottom:2px solid transparent}.tabs button:hover{background:none;color:var(--brand)}.tabs .sel{color:var(--brand);border-color:currentColor;font-weight:600}.file{padding:7px 6px;width:100%;justify-content:flex-start;gap:10px;font-size:13px;text-align:left}.file .ft{border-radius:5px;display:grid;place-items:center;width:26px;height:28px;color:#3274ba;background:#eaf2fe;font-weight:600;font-size:13px;flex:none}.ft.h{color:#805abc;background:#f1ecff}.ft.pdf{color:#c35c51;background:#fef0eb}.ft.xls{color:var(--brand);background:var(--pale)}.ft.foldr{background:none;color:var(--sub)}.ft .ico{width:16px}.file small{font-size:11px}.fileGroup{font-size:12px;color:var(--dim);margin:14px 4px 4px}.file:hover small{color:var(--brand)}.note{position:relative}.note textarea{font-size:13px;line-height:24px;width:100%;min-height:67px;border-radius:7px;background:var(--wash);padding:10px 12px}.note .sectionTitle{margin-bottom:9px}.asideBottom{font-size:12px;gap:7px;padding:14px 20px;color:var(--sub);border-top:1px solid var(--line)}.asideBottom .ico{color:var(--brand)}.rail{position:absolute;right:22px;top:122px;display:flex;flex-direction:column;gap:6px;padding:6px;background:var(--paper);box-shadow:0 3px 12px #0001;border:1px solid var(--line);border-radius:12px;z-index:1}.rail .ic{color:var(--ink)}.rail hr{width:18px;border:none;border-top:1px solid var(--line);margin:4px auto}
+body[data-theme=A] .top{background:var(--bg);border:0}body[data-theme=A] .sidebar{border:0;padding-top:8px}body[data-theme=A] .main,body[data-theme=A] .aside{border-radius:16px;margin:0 8px 9px 0;border:1px solid var(--line);overflow:hidden}body[data-theme=A] .main .head{border:0}body[data-theme=A] .task.now{font-weight:400}body[data-theme=A] .ai{padding:0;max-width:806px}body[data-theme=A] .author{margin-bottom:9px}body[data-theme=A] .bubble{background:#f2f3f3;border-radius:15px;padding:17px 20px 16px}body[data-theme=A] .bubble h2{font-size:17px}body[data-theme=A] .fref{background:#e3e7e6}body[data-theme=A] .ask p{border-radius:15px}body[data-theme=A] .controls .mode{background:transparent;color:#b76516}body[data-theme=A] .send{background:var(--user)!important;color:#183529!important}body[data-theme=A] .compose{padding:10px 13px;border-color:#dedede}body[data-theme=A] #draft{min-height:39px}body[data-theme=A] .timeline{display:none}body[data-theme=A] .chart{margin:12px 0}body[data-theme=A] .history{padding-top:10px}body[data-theme=A] .userName{font-size:13px}
+body[data-theme=B] .top{background:transparent;border:0}body[data-theme=B] .sidebar{border:0;padding-top:6px}body[data-theme=B] .main{background:#faf6ed;margin:1px 8px 10px 0;border:1px solid #ded6c7;border-radius:15px;overflow:hidden}body[data-theme=B] .aside:not(.preview){background:none;border:0;padding:1px 8px 9px 0;gap:8px}body[data-theme=B] .aside:not(.preview) .head,body[data-theme=B] .asideBottom{display:none}body[data-theme=B] .section{border:1px solid var(--line);margin-bottom:8px;background:var(--paper);border-radius:13px;padding:16px 18px;box-shadow:var(--shadow)}body[data-theme=B] .sideScroll{display:flex;flex-direction:column}body[data-theme=B] .section.files{flex:1}body[data-theme=B] .section.note{background:#fcf1cd;transform:rotate(-.3deg);margin:2px 2px 6px;border-color:#eee2c2}body[data-theme=B] .note textarea{padding:0;background:repeating-linear-gradient(transparent 0,transparent 25px,#aa966433 25px,#aa966433 26px);font-size:15px;line-height:26px;font-family:KaiTi,var(--font)}body[data-theme=B] .author .bot svg{width:42px;height:42px}body[data-theme=B] .ai{padding-left:0}body[data-theme=B] .compose{border-radius:11px;border-color:#d8cebb;box-shadow:0 4px 9px #7f673b11}body[data-theme=B] .fold,body[data-theme=B] .fref{background:#ede6d8;color:#726042}body[data-theme=B] .fold{padding:5px 10px;margin:0 0 14px}body[data-theme=B] .chartFoot{background:#f5f0e6}body[data-theme=B] .head{border-bottom:1px solid var(--line)}body[data-theme=B] .history{padding-top:15px;padding-bottom:7px}body[data-theme=B] .preview{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:1px 9px 10px 0}.reading{color:var(--sub);font-size:13px;line-height:1.75}.reading .row{gap:10px}.reading p{margin:8px 0 0}.reading b{color:var(--ink)}.reading .ico{color:var(--brand)}.reading .rule{height:5px;border-radius:6px;background:linear-gradient(90deg,var(--brand) 39%,var(--line) 39%);margin:12px 0 9px}body[data-theme=B] .pr.current{background:#e5dece}body[data-theme=B] .task.now{background:var(--paper)}.mascot{margin:0 0 15px;padding:12px 8px;border-bottom:1px solid #d9cfbf}.mascot .bot svg{width:56px;height:56px}.mascot b{font-size:19px}.mascot small{display:block}.pinNote{font-size:13px;justify-content:flex-start;width:100%;padding:9px 11px;color:var(--sub)}.pinNote .ico{color:#ae7f3a}
+.preview{width:min(46vw,840px);min-width:420px}.preview.wide{width:calc(100% - 34px);position:absolute;right:0;inset-block:0;z-index:5;background:var(--paper)!important;box-shadow:-20px 0 30px #0001}.docTabs{display:flex;flex:1;min-width:0;overflow:auto;gap:4px}.docTab{display:flex;align-items:center;gap:2px;padding:5px 3px 5px 9px;font-size:13px;border-radius:7px}.docTab .ic{min-width:23px;height:22px}.docTab button:hover{background:transparent}.docTab.on{background:var(--pale);color:var(--brand)}.preview .head{padding:0 12px;gap:4px}.viewBody{overflow:auto;padding:22px;flex:1}.viewBody p{margin:12px 0}.viewBody pre,.code{white-space:pre-wrap;word-break:break-word;margin:15px 0;color:var(--ink);font:14px/1.85 Consolas,"Microsoft YaHei",monospace;background:var(--wash);border:1px solid var(--line);border-radius:9px;padding:14px}.line{display:block}.minus,.plus{display:block;padding:0 8px}.minus{background:#ffe6e4;color:#9d3235}.plus{background:#dff4e8;color:#13593f}.viewBody .chartHead{flex-wrap:wrap}.blank{min-height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center}.blank h2{font-size:28px}.blank .bot svg{width:63px;height:63px}.blank p{color:var(--sub)}.blank .row{flex-wrap:wrap;justify-content:center}.blank.input{padding-top:16vh;min-height:auto}.new .scroll{flex:0 1 auto}.new .dialogue{justify-content:center}.new .blank{padding:18px 20px}.manual .ai{margin-bottom:25px}.manual{padding-top:16px}.new .dock{padding-bottom:14vh}
+#pop{position:fixed;z-index:20;width:234px;max-height:75vh;overflow:auto;border:1px solid var(--line);padding:6px;border-radius:12px;background:var(--paper);box-shadow:0 8px 25px #162a2724}#pop button,.listBtn{width:100%;padding:10px;text-align:left;justify-content:flex-start;white-space:normal;font-size:13px}#pop .label{padding:7px 10px;color:var(--dim);font-size:12px}#pop .ico{width:16px}#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);z-index:35;background:#1c3632;color:#fff;border-radius:9px;padding:11px 19px;box-shadow:0 5px 20px #0002;font-size:14px;pointer-events:none}#toast:empty{display:none}dialog{border-radius:17px;background:var(--paper);color:var(--ink);border:1px solid var(--line);min-width:380px;width:min(520px,92vw);padding:22px;box-shadow:0 20px 60px #0002;max-height:88vh}dialog::backdrop{background:#14292336;backdrop-filter:blur(3px)}dialog h3{font-size:17px}dialog p{margin:13px 0;color:var(--sub);line-height:1.8}dialog .content{margin-top:16px}dialog .searchBox{background:var(--wash);border-radius:9px;width:100%;padding:12px;margin-bottom:8px}dialog.large{width:min(1120px,90vw)}dialog .board{margin:0 0 20px;height:145px;background:linear-gradient(90deg,#0d3531,#114738)}dialog .board>svg{width:390px;left:auto}dialog .spec{border-bottom:1px solid var(--line);padding:13px 2px}dialog .sectionTitle{margin-top:14px}dialog .chart{margin-bottom:0}.empty{font-size:13px;color:var(--sub);padding:12px}.hand{cursor:pointer}.align{margin-left:auto}.capsule{padding:3px 9px;background:var(--pale);border-radius:30px;font-size:12px;color:var(--brand)}.docTitle{margin:10px 0}.tagLink{cursor:pointer}
+@media(max-width:1370px){.shell{--left:225px;--right:296px}.top .menulink{display:none}.col{width:calc(100% - 58px)}.ai{padding-left:0}.head{padding:0 15px}.chartHead{gap:8px;flex-wrap:wrap}.timeline{right:6px}.dock{width:calc(100% - 48px)}.preview{width:42vw}.controls{gap:1px}.dockFoot small{display:none}.tabs{gap:11px}}
+@media(max-height:920px){.stamp{display:none}.history{padding-top:16px}.dock{padding:6px 0 10px}.head{min-height:49px}#draft{min-height:35px;height:38px}.top{height:49px}.chart{margin:11px 0}.ask{margin-bottom:16px}.tools{margin-top:6px}}
+@media(max-width:1100px){.switcher button{padding:0 8px}.prototype,.menulink,.top .sp{display:none}.aside:not(.wide){position:fixed;right:0;top:56px;bottom:0;z-index:3;box-shadow:-12px 0 28px #19272316;background:var(--bg)!important;width:min(410px,92vw)}.aside.preview{width:74vw;min-width:0}.top{padding:0 8px}.sidebar{width:210px}.controls .combo{padding:0 4px}}
+@media(max-width:760px){.top .logo{font-size:0}.top .quiet,.hideTiny,.sidebar:not(.none),.timeline,.rail,.crumb,.head .slash,.dockFoot small{display:none}.switcher button{font-size:0;gap:0}.controls{flex-wrap:wrap}.dialogue .col,.dock{width:calc(100% - 30px)}.head{gap:4px}.row.chartHead{flex-wrap:wrap}.ai{font-size:14px}.actions{gap:4px}.button{padding:0 8px}.main{margin:0!important}.preview{width:100vw!important}dialog{min-width:0}.aside{top:50px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* B 系列同时沿用原型的图标、操作和字体。 */
+.switcher button{padding:0 13px;font-size:13px;gap:7px}.switcher b{width:auto;min-width:23px;padding:0 4px;font:600 11px/18px "Segoe UI",sans-serif}.switcher .on{color:var(--brand)}
+body[data-theme=B]:not([data-v=B]){--ink:#2f312c;--sub:#62685e;--dim:#7d8075;--brand:#22644f;--accent:#25876a;--pale:#e0ece3;--user:#e7efe5;--raw:#bc8764;--line:#e6e2d8;--paper:#fffef9;--wash:#f7f6ee;--hover:#edece3;--radius:13px;--left:257px;--right:344px;--column:868px;font-size:14px}
+body:not([data-v=B]) .top{height:58px;padding-inline:20px;z-index:6}
+body:not([data-v=B]) .head{min-height:62px;padding-inline:24px}
+body:not([data-v=B]) .head .crumb{font-size:14px;color:var(--sub)}
+body:not([data-v=B]) .main .head .ico{width:16px;height:16px}
+body:not([data-v=B]) .main .head .ide{border:1px solid var(--line);background:var(--paper);font-weight:600;padding:6px 13px}
+body:not([data-v=B]) .main .head .ide:hover{background:var(--pale)}
+body:not([data-v=B]) .ask p{font-size:15px;line-height:1.75;padding:14px 20px;border-radius:17px 17px 3px 17px}
+body:not([data-v=B]) .ask{margin-bottom:26px}
+body:not([data-v=B]) .author{margin:0 0 11px;gap:10px}
+body:not([data-v=B]) .author .bot svg{width:36px;height:36px}
+body:not([data-v=B]) .author b{font-weight:600;font-size:15px}
+body:not([data-v=B]) .fold{background:none;padding:3px 4px;color:var(--sub);margin:0 0 12px -4px;gap:7px}
+body:not([data-v=B]) .fold:hover{background:var(--wash)}
+body:not([data-v=B]) .fold .sp{margin:0 2px;height:11px}
+body:not([data-v=B]) .foldRow{line-height:1}
+body:not([data-v=B]) .ai{font-size:16px;line-height:1.78}
+body:not([data-v=B]) .bubble h2{font-size:21px;letter-spacing:0;margin-bottom:9px}
+body:not([data-v=B]) .fref{font-size:14px;color:var(--brand);background:var(--pale)}
+body:not([data-v=B]) .actions .button{font-size:14px;min-height:36px;padding:0 16px;border-radius:8px}
+body:not([data-v=B]) .actions .quiet{font-size:14px}
+body:not([data-v=B]) .chart{box-shadow:none;background:var(--paper);margin:17px 0}
+body:not([data-v=B]) .chartHead b{font-size:15px;font-weight:600}
+body:not([data-v=B]) .chartHead{padding:12px 16px 0 19px}
+body:not([data-v=B]) .chartFoot{background:transparent;padding:10px 19px}
+body:not([data-v=B]) .chartFoot .hideTiny{display:none}
+body:not([data-v=B]) .chartFoot:after{content:"单击曲线可固定读数";font-size:12px;color:var(--dim)}
+body:not([data-v=B]) .legend{font-size:13px}
+body:not([data-v=B]) .plot{padding:6px 21px}
+body:not([data-v=B]) .cursor{pointer-events:none}
+body:not([data-v=B]) .compose{border-color:#d5d9cd;border-radius:16px;padding:14px 16px 12px;background:var(--paper);box-shadow:0 5px 20px #45462a0a,0 2px 4px #504c2006}
+body:not([data-v=B]) .compose:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--pale)}
+body:not([data-v=B]) .mode{border-radius:7px;background:var(--wash)}
+body:not([data-v=B]) .dock{padding-bottom:19px}
+body:not([data-v=B]) .dockFoot{padding:10px 4px 0}
+body:not([data-v=B]) .nav{height:41px;padding-left:13px}
+body:not([data-v=B]) .pr{height:40px}
+body:not([data-v=B]) .task{min-height:36px;font-size:13.5px}
+body:not([data-v=B]) .mascot{margin:2px 0 18px;border:none}
+body:not([data-v=B]) .mascot .bot svg{width:46px;height:46px}
+body:not([data-v=B]) .mascot b{font-size:18px}
+body:not([data-v=B]) .pr.current{background:transparent}
+body:not([data-v=B]) .pr.current .folder{color:var(--brand)}
+body:not([data-v=B]) .task.now{background:var(--pale)}
+body:not([data-v=B]) .hr{margin:19px 7px}
+.still{flex:none;display:flex;align-items:end;justify-content:center;color:#8c9c81;pointer-events:none;margin:4px 0 7px}
+.still svg{width:85%;max-height:112px}
+body:not([data-v=B]) .shelf{padding:0;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;margin:0 10px 10px 0}
+body:not([data-v=B]) .shelfTitle{padding:0 16px 0 21px;min-height:62px;border-bottom:1px solid var(--line);font-size:15px;gap:5px}
+.shelfTitle>b{margin-left:4px}
+body:not([data-v=B]) .shelf .sideScroll{display:block}
+body:not([data-v=B]) .shelf .section{margin:0;border:none;background:none;box-shadow:none;border-radius:0;padding:18px 21px;border-bottom:1px solid var(--line)}
+body:not([data-v=B]) .shelf .section.note{border:none;padding:13px 20px;transform:none}
+body:not([data-v=B]) .shelf .note textarea{background:var(--wash);font:14px/1.8 var(--font);padding:10px 12px;border:1px solid var(--line);height:87px}
+body:not([data-v=B]) .shelf .fileGroup{font-size:12px;margin:9px 4px 1px}
+body:not([data-v=B]) .shelf .file{font-size:14px}
+body:not([data-v=B]) .shelf .tabs{gap:20px}
+body:not([data-v=B]) .shelf .tabs button{font-size:14px}
+body:not([data-v=B]) .shelf .step{height:35px;font-size:14px}
+body:not([data-v=B]) .shelf .sectionTitle{font-size:15px;margin-bottom:8px}
+.bottomline{border-top:1px solid var(--line);padding:12px 21px;font-size:12px;color:var(--sub)}
+.projectID{margin:16px 16px 0;padding:11px 13px 15px;background:var(--wash);border-radius:10px}
+.projectID .micro{font-size:12px;color:var(--sub);margin:4px 0 0 29px}
+.projectID b{font-size:15px}
+.projectID .ico{color:var(--brand)}
+body[data-v=B1]{--bg:#f8f5ed;--ink:#393a32;--paper:#fffef9;--brand:#426653;--line:#e9e4d8;--pale:#e4edde;--raw:#c79567;--column:892px;--left:266px}
+body[data-v=B1] .top{border-bottom:1px solid var(--line);background:#fbf9f3}
+body[data-v=B1] .main{margin:0;background:#fffdf7;border:none;border-left:1px solid var(--line);border-radius:0}
+body[data-v=B1] .aside{margin:0;border-radius:0;border:0;border-left:1px solid var(--line)}
+body[data-v=B1] .sidebar{padding-inline:17px}
+body[data-v=B1] .mascot{margin-top:10px}
+body[data-v=B1] .timeline{right:22px}
+body[data-v=B1] .ask p{background:#f4f0e6;border-radius:18px}
+body[data-v=B1] .extra{gap:5px}
+body[data-v=B1] .history{padding-top:36px}
+body[data-v=B1] .bubble h2{font-size:22px;line-height:1.55}
+body[data-v=B1] .author{margin-bottom:0}
+body[data-v=B1] .foldRow{margin:-30px 0 9px 180px}
+body[data-v=B1] .chart{border:none;border-radius:0;background:transparent;border-block:1px solid var(--line)}
+body[data-v=B1] .chartHead{padding:12px 0 0}
+body[data-v=B1] .chartFoot{padding:0 0 12px;border:none}
+body[data-v=B1] .plot{padding:5px 2px}
+body[data-v=B1] .controls .mode{background:#f5f2e9}
+body[data-v=B1] .dock{width:min(calc(100% - 68px),var(--column))}
+body[data-v=B1] .nav.add{background:transparent;border:1px solid #d3d5c5}
+body[data-v=B1] .nav.add:hover{background:var(--pale)}
+body[data-v=B1] .task.now{background:#fffdf8;box-shadow:0 1px 4px #524b3214}
+body[data-v=B2]{--bg:#f1efe5;--paper:#fffef9;--user:#e5efe6;--brand:#20624c;--accent:#228064;--raw:#b78860;--column:868px;--left:260px;--right:350px}
+body[data-v=B2] .top{background:var(--bg)}
+body[data-v=B2] .shell{padding-left:10px;gap:10px}
+body[data-v=B2] .main{margin:0 0 10px;background:#fbfaf4;border-color:#e4e1d6}
+body[data-v=B2] .history{padding-top:27px}
+body[data-v=B2] .sidebar{--ink:#f8f8ec;--sub:#cfdbcf;--dim:#aec2b6;--line:#ffffff24;--hover:#ffffff12;--pale:#ffffff1c;--brand:#fffbea;--paper:#244e42;position:relative;isolation:isolate;margin:0 0 10px;color:var(--ink);border-radius:15px;background:#153f37;overflow:hidden;padding:10px 14px 15px}
+body[data-v=B2] .mascot b{color:#fffae7}
+body[data-v=B2] .mascot small{font-size:12px;color:#bbd1c2}
+body[data-v=B2] .sidebar .nav.add{background:#f5edda;color:#193d35;font-weight:600}
+body[data-v=B2] .sidebar .nav.add:hover{background:#fffaf0}
+body[data-v=B2] .sidebar .pr .folder,body[data-v=B2] .sidebar .pr .gear{color:#bddbc9}
+body[data-v=B2] .task.now{background:#336254;color:#fff}
+body[data-v=B2] .sidebar .dot{background:#ffcb78}
+body[data-v=B2] .sidebar .dot.done{background:#95eabb}
+body[data-v=B2] .sidebar .ava{background:#b9d8c8;color:#124739}
+body[data-v=B2] .still{color:#98c4a4;position:relative;margin-bottom:12px}
+body[data-v=B2] .still:before{content:"";position:absolute;bottom:-20px;left:-15px;right:-15px;height:190px;background:repeating-radial-gradient(ellipse 200px 120px at -2% 120%,transparent 0 8px,#a7d4b31c 9px,transparent 10px);mask:linear-gradient(0deg,#000,transparent);z-index:-1}
+body[data-v=B2] .still svg{width:85%}
+body[data-v=B2] .shelf{background:#fffef9}
+body[data-v=B2] .projectID{background:#e9f0e6;color:#234e40}
+body[data-v=B2] .projectID .micro{color:#4e6c59}
+body[data-v=B2] .chartHead{padding-top:14px}
+body[data-v=B2] .chartFoot{background:#f4f6ef}
+body[data-v=B2] .shelf .note textarea{background:#faf5e2;border:1px solid #f1e9cc}
+body[data-v=B2] .shelf .files .file{padding-top:6px;padding-bottom:6px}
+body[data-v=B2] .shelf .sectionTitle .ico{color:var(--brand)}
+body[data-v=B2] .timeline{display:none}
+body[data-v=B2] .compose{border-color:#ccd6c9}
+body[data-v=B2] .preview{margin-left:0}
+body[data-v=B3]{--bg:#eeeade;--paper:#fffef8;--line:#e4dece;--wash:#f7f4eb;--ink:#343932;--sub:#666960;--dim:#7c7f75;--raw:#bc8055;--accent:#28816a;--brand:#256451;--user:#e7eee2;--left:232px}
+body[data-v=B3] .main{background:#faf7ee;margin-top:0}
+body[data-v=B3] .narrow{width:76px;padding-inline:9px;gap:13px}
+body[data-v=B3] .narrow .face{padding:0;margin:6px 0 10px}
+.narrow .face .bot svg{width:45px;height:45px}
+.narrow .ic .ico{width:20px;height:20px}
+.narrow .ic.chosen{background:#cedecf}
+.vRule{width:26px;height:1px;background:var(--line)}
+body.split .main{--column:690px}
+body.split .timeline{display:none}
+body.split .main .history{padding-top:38px}
+body.split .main .ask{margin-bottom:36px}
+body.split .main .ask p{max-width:90%}
+body.split .col{width:min(calc(100% - 64px),var(--column))}
+body.split .ai{line-height:1.88}
+body.split .bubble h2{font-size:21px;margin-bottom:14px}
+.spotHeader{font-size:13px;color:var(--sub);margin:21px 0 6px}
+.spot{width:100%;border:1px solid #dbdccc;background:var(--paper);padding:17px 19px;gap:16px;border-radius:11px;font-size:16px;font-variant-numeric:tabular-nums}
+.spot strong{font-size:20px}
+.spotPulse{background:var(--pale);color:var(--brand);display:flex;padding:8px;border-radius:10px}
+.explain{border-left:3px solid #cf9958;margin:25px 0;padding:1px 0 1px 16px;font-size:15px}
+.explain b{font-size:16px}
+.explain p{color:var(--sub)}
+.laboratory{width:51%;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);margin:0 10px 10px 2px;border-radius:15px;overflow:hidden}
+.labHead{padding:0 20px;min-height:62px;border-bottom:1px solid var(--line);gap:4px}
+.labHead button:not(.ic){border-radius:0;padding:0 12px;color:var(--sub);height:61px;border-bottom:2px solid transparent}
+.labHead button.sel{border-color:var(--brand);color:var(--brand);font-weight:600}
+.labBody{flex:1;overflow:auto}
+.labFoot{padding:14px 26px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+.working,.sampleView{padding:28px 34px;max-width:1090px;margin:0 auto}
+body[data-v=B3] .laboratory .working .files{border:0;box-shadow:none;background:none}
+.evidence h2{font-size:21px}
+body[data-v=B3] .laboratory .chart{border:0;background:none;margin:10px 0 0;border-radius:0}
+body[data-v=B3] .laboratory .chartHead{padding:9px 0}
+body[data-v=B3] .laboratory .chartHead b,body[data-v=B3] .laboratory .chartHead .mock{display:none}
+body[data-v=B3] .laboratory .chartHead .grow{order:1}
+body[data-v=B3] .laboratory .chartHead .ic{order:2}
+body[data-v=B3] .laboratory .plot{padding:4px 0 10px}
+body[data-v=B3] .laboratory .chartFoot{border:none;padding:3px 0 15px}
+.readout{background:#e8efe6;color:#2f5743;border-radius:8px;padding:9px 14px;font-variant-numeric:tabular-nums;font-size:14px}
+.readout .quiet{color:var(--brand)}
+.readout .sp{background:#bfd2c0}
+.excursions{margin:29px 0 12px;font-size:16px}
+.samples{font-size:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+.points{display:grid;width:100%;text-align:left;grid-template-columns:1fr 1fr 1fr 1fr 24px;align-items:center;min-height:43px;border-bottom:1px solid var(--line);border-radius:0;padding:0 14px}
+.points .ico{visibility:hidden;color:var(--brand)}
+.points.focusPt .ico,.points:hover .ico{visibility:visible}
+.points.focusPt{background:var(--pale);font-weight:600;color:var(--brand);border-color:transparent;border-radius:5px}
+.labels{color:var(--sub);background:var(--wash);font-size:13px;border-radius:6px 6px 0 0;min-height:40px}
+body.split .main .actions{margin-top:22px}
+body.split .main .controls .combo{padding:0 5px}
+body.fileOpen .main .timeline{display:none}
+body.fileOpen .col{width:min(calc(100% - 50px),var(--column))}
+body.fileOpen .ai{font-size:15px}
+body.fileOpen .main .extra{display:none}
+@media(max-height:975px){body:not([data-v=B]) .still svg{max-height:84px}body:not([data-v=B]) .history{padding-top:19px}body:not([data-v=B]) .head{min-height:50px}body:not([data-v=B]) .dock{padding:7px 0 12px}body:not([data-v=B]) .ask{margin-bottom:16px}}
+@media(max-width:1500px){body.split .laboratory{width:49%}body.split .controls{flex-wrap:wrap}.working,.sampleView{padding:21px 23px}.labHead{padding-inline:10px}.labHead button:not(.ic){padding-inline:6px}body[data-v=B2]{--left:225px;--right:301px}body:not([data-v=B]) .shelf .tabs{gap:12px}body:not([data-v=B]) .shelf .section{padding-inline:15px}}
+@media(max-width:1200px){body.split .shell{overflow:auto;flex-wrap:wrap}.laboratory{width:100%!important;margin:0 10px;min-height:800px}body.split .main{min-height:870px}body.split .sidebar{max-height:870px}.switcher button{padding-inline:9px}.still{display:none}}
+@media(max-width:760px){.switcher button{font-size:0;padding:0 6px}.top .logo{font-size:0}.top .prototype{display:none}.spot{gap:6px;padding:12px 6px}.spot strong{font-size:15px}.labHead button:not(.ic){font-size:12px}.working,.sampleView{padding:12px}.readout{font-size:12px;flex-wrap:wrap}.points{padding-inline:6px;font-size:12px}.chartFoot:after{display:none}body:not([data-v=B]) .main .extra{display:none}}
+
+
+.switcher button{height:30px;font-size:13px;padding:0 16px}.switcher .ico,.themeChoose .ico{width:15px;height:15px}.themeChoose,.cmp{font-weight:500;font-size:13px;padding:7px 11px;gap:8px}.themeChoose{background:var(--paper);border:1px solid var(--line)}.cmp{color:var(--brand);background:var(--pale);margin-right:6px}.cmp small{font-weight:600}
+body[data-v=B2] .shell{--left:284px}body[data-v=B2] .sidebar .nav{min-height:36px;height:36px;margin:2px 0}body[data-v=B2] .sidebar .hr{margin:12px 6px}body[data-v=B2] .still svg{height:90px}body[data-v=B2] .still{pointer-events:none;margin:0 0 2px}.sidebar .projectList{scrollbar-width:thin;scrollbar-color:var(--line) transparent}.sidebar .cap{padding:4px 8px;min-height:32px}.pr .pname{justify-content:flex-start;padding:8px 0;font-weight:550}.thread{height:33px;margin:1px 0 1px 22px;padding:0 4px 0 10px;border-radius:7px;position:relative;gap:3px}.thread .grow{font-size:13.5px;justify-content:flex-start;min-width:0;text-align:left;height:100%;gap:8px}.thread .grow:hover,.pr .pname:hover{background:none}.thread:hover{background:var(--hover)}.thread.picked{background:var(--pale);color:var(--brand);font-weight:600}.thread.child{margin-left:38px}.child .grow{font-size:13px;color:var(--sub)}.child:before{content:"";position:absolute;left:-5px;top:-10px;bottom:16px;width:9px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);border-bottom-left-radius:6px}.child .ico{width:14px;height:14px}.thread .ctx{opacity:0;width:24px;height:25px}.thread:is(:hover,:focus-within,.picked) .ctx{opacity:1}.blue{margin-left:auto;width:7px;height:7px;flex:none;border-radius:100%;background:#65adff}.tray{border-top:1px solid var(--line);padding:6px 7px;color:var(--sub);font-size:13px}.tray button.grow{padding:6px;justify-content:flex-start}.sidebar .account{padding-top:9px}.thread small{opacity:.8;font-weight:400}.mini .sidebar{padding-inline:0!important}
+.floatMenu{position:fixed;width:226px;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 34px #121a1820,0 2px 5px #231a1209;padding:6px;z-index:40;background:var(--paper);overflow:auto;max-height:calc(100vh - 16px);color:var(--ink)}.floatMenu button{display:flex;justify-content:flex-start;text-align:left;padding:8px 10px;min-height:34px;width:100%;font-size:13px;gap:10px;white-space:normal;overflow-wrap:anywhere}.floatMenu .ico{width:16px;height:16px}.floatMenu kbd{font:12px 'Segoe UI';color:var(--dim)}.floatMenu hr{margin:5px 7px;border:none;border-top:1px solid var(--line)}.floatMenu button.over,.floatMenu button:hover{background:var(--hover)}.danger,#err{color:#d54b40}.redBtn{background:#b93328!important;color:white}.foot{margin-top:21px}.inset{padding:15px 17px;border-radius:10px;background:var(--wash);line-height:1.8;overflow-wrap:anywhere;margin:12px 0}.shareText{max-height:400px;overflow:auto;white-space:pre-wrap}.forkBar{padding:10px 14px;background:var(--pale);border-radius:10px;margin-bottom:20px;font-size:13px}.divide{display:flex;align-items:center;gap:14px;color:var(--dim);font-size:12px;margin:23px auto}.divide:after,.divide:before{content:"";flex:1;height:1px;background:var(--line)}.replyText,.ask p{white-space:pre-wrap;overflow-wrap:anywhere}.ask>.ic{opacity:0;margin:auto 7px;color:var(--dim)}.ask:hover>.ic,.ask>.ic:focus{opacity:1}.branchEnd{margin:22px 0;gap:10px}.manual .replyText{font-size:15px;line-height:1.85}.manual+.manual{margin-top:22px}.compareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:15px}.proposal{padding:21px;display:flex;flex-direction:column;gap:11px;border:1px solid var(--line);border-radius:13px;background:var(--wash);overflow-wrap:anywhere}.proposal.isHere{background:var(--paper);border-color:var(--accent)}.proposal .minor{font-size:12px;color:var(--brand);height:24px}.proposal h3{font-size:18px}.proposal small{color:var(--dim)}.proposal p{flex:1;line-height:1.9;font-size:14px;margin:4px 0 16px;white-space:pre-wrap}.laboratory .compareGrid{grid-template-columns:1fr}.content label{display:block;font-size:13px;color:var(--sub)}dialog .searchBox,dialog input[type=time]{background:var(--wash);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;margin:8px 0 15px}dialog .code{white-space:pre-wrap;overflow-wrap:anywhere}.manual .tools{margin-top:6px}.top .logo{color:var(--ink)}
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:5px;background:var(--paper)}.choice.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.choice .row{padding:9px 6px 5px;font-size:13px}.choice .ico{width:16px;height:16px;color:var(--accent)}.miniature{height:94px;display:grid;grid-template-columns:28% 1fr 20%;gap:4px;padding:5px;border-radius:8px}.miniature span{display:block;border-radius:5px;overflow:hidden}.miniature svg{width:25px;margin:7px 0 0 7px}.miniature i{display:block;height:4px;background:currentColor;margin:8px 6px;opacity:.4;border-radius:8px}.miniature i:nth-last-child(2){width:50%}.miniature i:first-child{height:9px;margin:13px 6px 16px 40%;opacity:.2}.miniature svg+i{margin-top:12px}
+body[data-skin=dog][data-v]{--bg:#f4ece1;--paper:#fffdf8;--wash:#f8f2e9;--ink:#382c26;--sub:#6a574c;--dim:#856d5e;--line:#e8dbcc;--pale:#f5e5d7;--brand:#994320;--accent:#b75326;--raw:#649398;--hover:#f0e2d3;--user:#f5e7d7}
+body[data-skin=dog] .sidebar{--ink:#412c22;--sub:#6a4833;--dim:#76543c;--line:#98623536;--brand:#713411;--pale:#e7bc8c;--hover:#fff2de88;background:#f1d6ad;color:var(--ink)}body[data-skin=dog] .sidebar :is(.mascot b,.mascot small,.pr .gear,.still){color:var(--sub)}body[data-skin=dog] .sidebar .nav.add{background:#844225;color:#fffdfa}body[data-skin=dog] .sidebar .nav.add:hover{background:#70361d}
+body[data-skin=white][data-v]{--bg:#f5f5f5;--paper:white;--wash:#f6f6f6;--ink:#1b1c1e;--sub:#52545a;--dim:#707578;--line:#e3e4e5;--pale:#e8e9ea;--brand:#191b1e;--accent:#25685c;--raw:#b98955;--hover:#eee;--user:#f0f1f2}
+body[data-skin=black][data-v]{color-scheme:dark;--bg:#111214;--paper:#1c1e21;--wash:#24262a;--ink:#eef0f1;--sub:#c1c5c9;--dim:#a0a6af;--line:#34373b;--pale:#32363b;--brand:#f3f4f6;--accent:#72d3bb;--raw:#eda76d;--hover:#2c3035;--user:#2b2e33}
+body:is([data-skin=white],[data-skin=black]) .sidebar{--ink:inherit;--sub:inherit;--brand:inherit;--dim:inherit;--hover:inherit;--paper:inherit;--line:inherit;--pale:inherit;background:var(--bg);color:var(--ink)}body:is([data-skin=white],[data-skin=black]) .sidebar :is(.mascot b,.mascot small,.pr .gear,.still){color:var(--sub)}
+body:is([data-skin=white],[data-skin=black]) .sidebar .nav.add,body[data-skin=black] .primary{background:var(--ink);color:var(--bg)}body:is([data-skin=white],[data-skin=black]) .sidebar .nav.add:hover{filter:brightness(.85)}
+body:is([data-skin=white],[data-skin=black]) :is(.still,.prototype:before){visibility:hidden}
+body[data-skin]:not([data-skin=cat]) :is(.main,.laboratory,.aside,.compose,.chart,.shelf,.chartHead,.head,.labHead,.labFoot){background:var(--paper);border-color:var(--line)}
+body[data-skin]:not([data-skin=cat]) :is(.shelf .note textarea,.shelf .projectID,.chartFoot,.shelf .projectID .micro,.logs,.mock,.chart .mock,.step .ico,.ava,.labBody .spot,.inset){color:var(--sub);background:var(--wash);border-color:var(--line)}
+body[data-skin]:not([data-skin=cat]) .top{background:var(--bg)}
+body[data-skin]:not([data-skin=cat]) .logo svg rect{fill:var(--brand)}body[data-skin=black] .logo svg path:first-of-type{fill:#16181a}
+body[data-skin=black] :is(.ft,.pending,.fref,.token,.board,.labBody .mock,.spotPulse,.code,.viewBody pre,.readout,.row.logs,.working pre){background:#2a3034;color:#ccded9;border-color:#393f45}body[data-skin=black] .pending{color:#ffbf7a}body[data-skin=black] .code .plus{color:#99e3b9;background:#18362c}body[data-skin=black] .code .minus{color:#ffafa5;background:#492825}body[data-skin=black] .tag{fill:#fff}body[data-skin=black] .sidebar .ava{background:#383b3d;color:#eee}
+@media(max-width:1150px){.themeChoose{font-size:0;gap:2px}.prototype{display:none}.cmp{font-size:0}}
+body[data-skin=black] .primary{color:#15171a!important;background:#f0f1f3!important}
+body[data-skin=black] .primary:hover{filter:brightness(.9)}
+body[data-skin] .shelf .step.ok .ico{background:var(--paper);color:var(--paper)}
+body[data-skin=black] .shelf .step.wait .ico{color:#f3be7e}
+body[data-skin=black] .spot{border-color:var(--line)}
+body[data-skin] .narrow .ic.chosen{background:var(--pale);color:var(--brand)}
+body[data-skin] .switcher .on{color:var(--brand);background:var(--paper)}
+body[data-skin=black] .switcher .on{background:#41454a}
+body[data-skin=dog] .sidebar .blue{background:#23689d}
+body[data-skin] .themeChoose{min-width:105px}
+body[data-skin=black] .themeChoose .ico:first-child{color:#dfe4ec}
+body[data-skin=black] .mock,body[data-skin=black] .searchBox{color:var(--sub);background:var(--wash);border-color:var(--line)}
+body[data-skin=black] .board{color:white}
+body[data-skin] .shelf .step.future .ico{background:var(--paper);color:var(--dim)}
+body[data-skin] .thread .grow{flex:1 1 0}
+body[data-skin] .forkBar .link{max-width:55%;overflow:hidden;text-overflow:ellipsis;display:block}
+body[data-skin] .inset small{overflow-wrap:anywhere}
+body[data-skin] .token{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+body[data-skin] .main .head>.clip{min-width:20px}
+body[data-skin] .themeChoose:focus-visible,.floatMenu button:focus-visible{outline:2px solid var(--accent)}
+body[data-skin] .laboratory .labBody .proposal {min-width:0}
+body[data-skin] .floatMenu kbd{margin-left:auto}
+body[data-skin=black] .pending{color:#ffc483}
+body[data-skin] .tray small{color:var(--sub)}
+body[data-skin] .switcher button{min-width:134px}
+body[data-skin] .labBody .working .code{overflow:auto}
+body[data-skin] .themeChoose:hover{background:var(--hover)}
+body[data-skin] .miniature .bot{width:33px;height:33px}
+body[data-skin] .miniature .bot svg{width:25px;height:25px}
+body[data-skin=black] .choice.active{border-color:var(--accent)}
+@media(max-width:850px){body[data-skin] .switcher button{min-width:auto}body[data-skin] .themeChoose{min-width:0}}
+
+</style>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="iArchive"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol viewBox="0 0 24 24" id="iArchiveRestore"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h2"/><path d="M20 8v11a2 2 0 0 1-2 2h-2"/><path d="m9 15 3-3 3 3"/><path d="M12 12v9"/></symbol><symbol viewBox="0 0 24 24" id="iGitBranch"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iGitFork"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol><symbol viewBox="0 0 24 24" id="iPinOff"><path d="M12 17v5"/><path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89"/><path d="m2 2 20 20"/><path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11"/></symbol><symbol viewBox="0 0 24 24" id="iMailOpen"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></symbol><symbol viewBox="0 0 24 24" id="iMail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol><symbol viewBox="0 0 24 24" id="iFolderInput"><path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1"/><path d="M2 13h10"/><path d="m9 16 3-3-3-3"/></symbol><symbol viewBox="0 0 24 24" id="iExternalLink"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol viewBox="0 0 24 24" id="iCopyPlus"><line x1="15" x2="15" y1="12" y2="18"/><line x1="12" x2="18" y1="15" y2="15"/><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol viewBox="0 0 24 24" id="iBookPlus"><path d="M12 7v6"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M9 10h6"/></symbol><symbol viewBox="0 0 24 24" id="iFilePenLine"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></symbol><symbol viewBox="0 0 24 24" id="iFileDown"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol><symbol viewBox="0 0 24 24" id="iFileOutput"><path d="M4.226 20.925A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.127"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m5 11-3 3"/><path d="m5 17-3-3h10"/></symbol><symbol viewBox="0 0 24 24" id="iTextSelect"><path d="M14 21h1"/><path d="M14 3h1"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 14v1"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M3 9v1"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M5 3a2 2 0 0 0-2 2"/><path d="M7 12h10"/><path d="M7 16h6"/><path d="M7 8h8"/><path d="M9 21h1"/><path d="M9 3h1"/></symbol><symbol viewBox="0 0 24 24" id="iGitPullRequest"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></symbol><symbol viewBox="0 0 24 24" id="iArrowUpRightFromSquare"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></symbol><symbol viewBox="0 0 24 24" id="iLockKeyhole"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol viewBox="0 0 24 24" id="iGlobe"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol viewBox="0 0 24 24" id="iFileClock"><path d="M16 22h2a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v2.85"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 14v2.2l1.6 1"/><circle cx="8" cy="16" r="6"/></symbol><symbol viewBox="0 0 24 24" id="iFolderCog"><path d="M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3"/><path d="m14.305 19.53.923-.382"/><path d="m15.228 16.852-.923-.383"/><path d="m16.852 15.228-.383-.923"/><path d="m16.852 20.772-.383.924"/><path d="m19.148 15.228.383-.923"/><path d="m19.53 21.696-.382-.924"/><path d="m20.772 16.852.924-.383"/><path d="m20.772 19.148.924.383"/><circle cx="18" cy="18" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iStar"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol><symbol viewBox="0 0 24 24" id="iMessageSquareText"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></symbol><symbol viewBox="0 0 24 24" id="iGitMerge"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol><symbol viewBox="0 0 24 24" id="iPanelLeftDashed"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 14v1"/><path d="M9 19v2"/><path d="M9 3v2"/><path d="M9 9v1"/></symbol><symbol viewBox="0 0 24 24" id="iListPlus"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M16 19H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></symbol><symbol viewBox="0 0 24 24" id="iLayers2"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z"/><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845"/></symbol><symbol viewBox="0 0 24 24" id="iReplace"><path d="M14 4a1 1 0 0 1 1-1"/><path d="M15 10a1 1 0 0 1-1-1"/><path d="M21 4a1 1 0 0 0-1-1"/><path d="M21 9a1 1 0 0 1-1 1"/><path d="m3 7 3 3 3-3"/><path d="M6 10V5a2 2 0 0 1 2-2h2"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iChevronUp"><path d="m18 15-6-6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="iLaptop"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol><symbol viewBox="0 0 24 24" id="iBookmarkPlus"><path d="M12 7v6"/><path d="M15 10H9"/><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol><symbol viewBox="0 0 24 24" id="iFilePlus2"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M14 19h6"/><path d="M17 16v6"/></symbol><symbol viewBox="0 0 24 24" id="iArchiveX"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="m9.5 17 5-5"/><path d="m9.5 12 5 5"/></symbol><symbol viewBox="0 0 24 24" id="iPanelTopOpen"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="m15 14-3 3-3-3"/></symbol><symbol viewBox="0 0 24 24" id="iFolderKanban"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></symbol><symbol viewBox="0 0 24 24" id="iPanelLeft"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol><symbol viewBox="0 0 24 24" id="iPanelRight"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></symbol><symbol viewBox="0 0 24 24" id="iMenu"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol><symbol viewBox="0 0 24 24" id="iLayoutGrid"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iMessageSquarePlus"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M12 8v6"/><path d="M9 11h6"/></symbol><symbol viewBox="0 0 24 24" id="iSearch"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol viewBox="0 0 24 24" id="iBot"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol><symbol viewBox="0 0 24 24" id="iWrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol><symbol viewBox="0 0 24 24" id="iLibraryBig"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></symbol><symbol viewBox="0 0 24 24" id="iFolderOpen"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol viewBox="0 0 24 24" id="iFolderClosed"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/></symbol><symbol viewBox="0 0 24 24" id="iFolderPlus"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol viewBox="0 0 24 24" id="iFolder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol viewBox="0 0 24 24" id="iChevronRight"><path d="m9 18 6-6-6-6"/></symbol><symbol viewBox="0 0 24 24" id="iChevronDown"><path d="m6 9 6 6 6-6"/></symbol><symbol viewBox="0 0 24 24" id="iChevronLeft"><path d="m15 18-6-6 6-6"/></symbol><symbol viewBox="0 0 24 24" id="iChevronsUpDown"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="iCheck"><path d="M20 6 9 17l-5-5"/></symbol><symbol viewBox="0 0 24 24" id="iCircle"><circle cx="12" cy="12" r="10"/></symbol><symbol viewBox="0 0 24 24" id="iCircleCheck"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol viewBox="0 0 24 24" id="iCircleDashed"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol><symbol viewBox="0 0 24 24" id="iClock3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol viewBox="0 0 24 24" id="iListTodo"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><rect x="3" y="4" width="6" height="6" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iClipboardList"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol viewBox="0 0 24 24" id="iFiles"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol><symbol viewBox="0 0 24 24" id="iFileCode2"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m5 16-3 3 3 3"/><path d="m9 22 3-3-3-3"/></symbol><symbol viewBox="0 0 24 24" id="iFileText"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol viewBox="0 0 24 24" id="iFileSpreadsheet"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol><symbol viewBox="0 0 24 24" id="iFileChartColumn"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 18v-1"/><path d="M12 18v-6"/><path d="M16 18v-3"/></symbol><symbol viewBox="0 0 24 24" id="iFileImage"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="10" cy="12" r="2"/><path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22"/></symbol><symbol viewBox="0 0 24 24" id="iFile"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></symbol><symbol viewBox="0 0 24 24" id="iSlidersHorizontal"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol viewBox="0 0 24 24" id="iSquareTerminal"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol><symbol viewBox="0 0 24 24" id="iSettings"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iSettings2"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iUserRound"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol><symbol viewBox="0 0 24 24" id="iPlus"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol viewBox="0 0 24 24" id="iX"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol viewBox="0 0 24 24" id="iPin"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></symbol><symbol viewBox="0 0 24 24" id="iPaperclip"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol><symbol viewBox="0 0 24 24" id="iAtSign"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol><symbol viewBox="0 0 24 24" id="iArrowUp"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol><symbol viewBox="0 0 24 24" id="iCornerDownLeft"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="iArrowUpRight"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol viewBox="0 0 24 24" id="iArrowLeft"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol viewBox="0 0 24 24" id="iArrowRight"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol viewBox="0 0 24 24" id="iMoveRight"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></symbol><symbol viewBox="0 0 24 24" id="iMessageSquare"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol><symbol viewBox="0 0 24 24" id="iMessagesSquare"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol><symbol viewBox="0 0 24 24" id="iCpu"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iEllipsis"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol viewBox="0 0 24 24" id="iDownload"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol viewBox="0 0 24 24" id="iUpload"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol><symbol viewBox="0 0 24 24" id="iMaximize2"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol><symbol viewBox="0 0 24 24" id="iMinimize2"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol viewBox="0 0 24 24" id="iPencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol viewBox="0 0 24 24" id="iTrash2"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol viewBox="0 0 24 24" id="iEye"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iSquarePen"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol><symbol viewBox="0 0 24 24" id="iBookOpen"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol><symbol viewBox="0 0 24 24" id="iNotebookPen"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol><symbol viewBox="0 0 24 24" id="iCopy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol viewBox="0 0 24 24" id="iCheckCheck"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol viewBox="0 0 24 24" id="iShieldCheck"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol viewBox="0 0 24 24" id="iZap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol viewBox="0 0 24 24" id="iPlay"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol viewBox="0 0 24 24" id="iSquare"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol viewBox="0 0 24 24" id="iPause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iRotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol viewBox="0 0 24 24" id="iUndo2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol><symbol viewBox="0 0 24 24" id="iCircleHelp"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol viewBox="0 0 24 24" id="iScanSearch"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol><symbol viewBox="0 0 24 24" id="iListFilter"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol viewBox="0 0 24 24" id="iHistory"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol viewBox="0 0 24 24" id="iLayers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol viewBox="0 0 24 24" id="iLayers3"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol viewBox="0 0 24 24" id="iPanelsTopLeft"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol><symbol viewBox="0 0 24 24" id="iRows3"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></symbol><symbol viewBox="0 0 24 24" id="iPanelLeftClose"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></symbol><symbol viewBox="0 0 24 24" id="iPanelRightClose"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="iTimer"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol viewBox="0 0 24 24" id="iFolderSearch"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><path d="m21 21-1.9-1.9"/><circle cx="17" cy="17" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iFileDiff"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M9 10h6"/><path d="M12 13V7"/><path d="M9 17h6"/></symbol><symbol viewBox="0 0 24 24" id="iGitCompareArrows"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="iInfo"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol viewBox="0 0 24 24" id="iCircleAlert"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol viewBox="0 0 24 24" id="iDiff"><path d="M12 3v14"/><path d="M5 10h14"/><path d="M5 21h14"/></symbol><symbol viewBox="0 0 24 24" id="iSquareArrowOutUpRight"><path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/><path d="m21 3-9 9"/><path d="M15 3h6v6"/></symbol><symbol viewBox="0 0 24 24" id="iBraces"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol><symbol viewBox="0 0 24 24" id="iCodeXml"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol viewBox="0 0 24 24" id="iFileUp"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="iStickyNote"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/></symbol><symbol viewBox="0 0 24 24" id="iInbox"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol viewBox="0 0 24 24" id="iFlame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol><symbol viewBox="0 0 24 24" id="iSendHorizontal"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></symbol><symbol viewBox="0 0 24 24" id="iMousePointerClick"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol><symbol viewBox="0 0 24 24" id="iLightbulb"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol><symbol viewBox="0 0 24 24" id="iMessageCircle"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol><symbol viewBox="0 0 24 24" id="iPenLine"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol><symbol viewBox="0 0 24 24" id="iChartNoAxesCombined"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol viewBox="0 0 24 24" id="iChartSpline"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></symbol><symbol viewBox="0 0 24 24" id="iGauge"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol><symbol viewBox="0 0 24 24" id="iSparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol viewBox="0 0 24 24" id="iBrainCircuit"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></symbol><symbol viewBox="0 0 24 24" id="iWandSparkles"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol><symbol viewBox="0 0 24 24" id="iCalculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol><symbol viewBox="0 0 24 24" id="iBinary"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></symbol><symbol viewBox="0 0 24 24" id="iWorkflow"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol><symbol viewBox="0 0 24 24" id="iRadio"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol><symbol viewBox="0 0 24 24" id="iCircuitBoard"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3"/><circle cx="9" cy="9" r="2"/><path d="M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="15" cy="15" r="2"/></symbol><symbol viewBox="0 0 24 24" id="iCable"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></symbol><symbol viewBox="0 0 24 24" id="iThermometer"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol><symbol viewBox="0 0 24 24" id="iPanelTop"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></symbol><symbol viewBox="0 0 24 24" id="iBoxes"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></symbol><symbol viewBox="0 0 24 24" id="iQuote"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></symbol><symbol viewBox="0 0 24 24" id="iLink2"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol><symbol viewBox="0 0 24 24" id="iSave"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol><symbol viewBox="0 0 24 24" id="iActivity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol viewBox="0 0 24 24" id="iClipboardCheck"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol viewBox="0 0 24 24" id="iCalendarDays"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol><symbol viewBox="0 0 24 24" id="iList"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol><symbol viewBox="0 0 24 24" id="iListTree"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></symbol><symbol viewBox="0 0 24 24" id="iClock"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol viewBox="0 0 24 24" id="iArrowDownToLine"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol><symbol viewBox="0 0 24 24" id="iScrollText"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol viewBox="0 0 24 24" id="iLayoutPanelLeft"><rect width="7" height="18" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iColumns2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol><symbol viewBox="0 0 24 24" id="iNetwork"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol viewBox="0 0 24 24" id="iRadioTower"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></symbol><symbol viewBox="0 0 24 24" id="iFolderTree"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"/><path d="M3 5a2 2 0 0 0 2 2h3"/><path d="M3 3v13a2 2 0 0 0 2 2h3"/></symbol><symbol viewBox="0 0 24 24" id="iAlignLeft"><path d="M21 5H3"/><path d="M15 12H3"/><path d="M17 19H3"/></symbol><symbol viewBox="0 0 24 24" id="iBookMarked"><path d="M10 2v8l3-3 3 3V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></symbol><symbol viewBox="0 0 24 24" id="iShieldEllipsis"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></symbol><symbol viewBox="0 0 24 24" id="iWaves"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol viewBox="0 0 24 24" id="iSignal"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol><symbol viewBox="0 0 24 24" id="iFullscreen"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="10" height="8" x="7" y="8" rx="1"/></symbol><symbol viewBox="0 0 24 24" id="iCloud"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol><symbol viewBox="0 0 24 24" id="iWifi"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></symbol><symbol viewBox="0 0 24 24" id="iLibrary"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol><symbol viewBox="0 0 24 24" id="iAsterisk"><path d="M12 6v12"/><path d="M17.196 9 6.804 15"/><path d="m6.804 9 10.392 6"/></symbol><symbol viewBox="0 0 24 24" id="iBookmark"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol><symbol viewBox="0 0 24 24" id="iBookOpenText"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 12h2"/><path d="M6 8h2"/></symbol><symbol viewBox="0 0 24 24" id="iBriefcaseBusiness"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol viewBox="0 0 24 24" id="iPanelLeftOpen"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></symbol><symbol viewBox="0 0 24 24" id="iSun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol viewBox="0 0 24 24" id="iCirclePlus"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol viewBox="0 0 24 24" id="iListChecks"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol viewBox="0 0 24 24" id="iListRestart"><path d="M21 5H3"/><path d="M7 12H3"/><path d="M7 19H3"/><path d="M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14"/><path d="M11 10v4h4"/></symbol><symbol viewBox="0 0 24 24" id="iChevronsLeft"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol><symbol viewBox="0 0 24 24" id="iEllipsisVertical"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol><symbol viewBox="0 0 24 24" id="iNotepadText"><path d="M8 2v4"/><path d="M12 2v4"/><path d="M16 2v4"/><rect width="16" height="18" x="4" y="4" rx="2"/><path d="M8 10h6"/><path d="M8 14h8"/><path d="M8 18h5"/></symbol><symbol viewBox="0 0 24 24" id="iChartLine"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol><symbol viewBox="0 0 24 24" id="iArrowDown"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol><symbol viewBox="0 0 24 24" id="iFocus"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol><symbol viewBox="0 0 24 24" id="iLocateFixed"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iPlusCircle"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol><symbol viewBox="0 0 24 24" id="iMapPin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol viewBox="0 0 24 24" id="iFileCheck2"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14 20 2 2 4-4"/></symbol><symbol viewBox="0 0 24 24" id="iDatabase"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol viewBox="0 0 24 24" id="iShare2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol><!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--></svg>
+<div id="app"></div><div id="pop" hidden></div><dialog id="modal"></dialog><div id="toast" role="status"></div><input hidden id="upload" type="file" multiple>
+<script>
+
+const $=q=>document.querySelector(q), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const I=(n,size)=>n?`<svg class="ico" aria-hidden="true" ${size?'style="width:'+size+'px;height:'+size+'px"':''}><use href="#i${n}"/></svg>`:''
+const btn=(key,icon,label='',cls='',title='')=>`<button data-k="${esc(key)}" class="${cls}" ${title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${I(icon)}${label}</button>`
+const ib=(key,icon,title,cls='')=>btn(key,icon,'','ic '+cls,title),sp='<i class="sp"></i>',right='<span class="grow"></span>'
+const logo=`<svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0b3933"/><path d="M5 27 16.8 7H23L11.2 27Z" fill="#fff"/><path d="M15.5 24 22.1 12.5 31 27H25L22.3 22l-1.2 2Z" fill="#66ddba"/></svg>`
+const oldBot=()=>`<span class="bot">${theme=='B'?`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#e4dcbe"/><g stroke="#58483a" stroke-width="2" stroke-linejoin="round"><path d="M13 54Q12 39 29 38T51 55Q33 69 13 54" fill="#75aa97"/><path d="M10 24Q9 13 15 7Q22 9 27 16Q31 14 37 16L51 7Q56 14 54 27Q60 46 33 47Q6 46 10 24" fill="#fff9e8"/><path d="M26 16Q18 31 10 28Q8 18 15 7Q22 9 26 16" fill="#d39b61"/><path d="M34 15Q39 27 54 28L51 7L37 16" fill="#b3a598"/><path d="M22 29v4M42 29v4M28 35Q31 39 32 35Q34 39 37 35" stroke-linecap="round" fill="none"/><path d="M16 46Q32 52 49 45L44 54H22Z" fill="#317659"/><circle cx="32" cy="51" r="4" fill="#efcd6b"/></g><path d="M13 36h6m25 0h6" stroke="#f3bb98" stroke-width="3"/></svg>`:`<svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#d8f4ea"/><path d="M18 12V7" stroke="#085748" stroke-width="2"/><circle cx="18" cy="7" r="2.3" fill="#099a72"/><rect x="5" y="16" width="26" height="7" rx="3" fill="#17a77e"/><rect x="7.2" y="11.3" width="21.6" height="16" rx="6" fill="#113d39"/><path d="M14 17v4m8-4v4" stroke="#c1ffe8" stroke-width="3.1" stroke-linecap="round"/></svg>`}</span>`
+function circuit(){
+let wires='',pads=''
+for(let k=0;k<13;k++){
+let y=3+k*10,x=104+k*9
+wires+=`<path d="M${x-48} ${y-31}h20l31 31h151l20 -20h80M${x-31} ${136-y}h22l30 -30h119l34 34h70"/><circle cx="${x-9}" cy="${136-y}" r="1.4" fill="#84e4b0"/>`
+let a=k*6-36
+pads+=`<path d="M${a} -41v-11M${a} 41v11M41 ${a}h11M-41 ${a}h-11" stroke="url(#metal)" stroke-width="3.3"/>`
+}
+return `<svg viewBox="0 0 320 118" preserveAspectRatio="xMaxYMid slice"><defs>
+<linearGradient id="pcb"><stop stop-color="#103631"/><stop offset="1" stop-color="#0a5449"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#42736e"/><stop offset=".58" stop-color="#143b3b"/><stop offset="1" stop-color="#051d1d"/></linearGradient>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="-55" y1="-35" x2="47" y2="41"><stop stop-color="#92b2aa"/><stop offset=".6" stop-color="#e3f9cf"/><stop offset="1" stop-color="#6da394"/></linearGradient>
+<linearGradient id="shade"><stop offset=".26" stop-color="#103631"/><stop offset=".66" stop-color="#103631" stop-opacity="0"/></linearGradient>
+</defs><rect width="320" height="118" fill="url(#pcb)"/><g stroke="#6ce0b2" stroke-width=".6" opacity=".29" fill="none">${wires}</g>
+<path d="M110 62h48l21 -21h31m31 30h29l19 19h32m-75-50h30l20 -20h25M150 10h38l40 40" stroke="#95ebbc" stroke-width="1" fill="none" opacity=".8"/><g fill="#9bfad0"><circle cx="158" cy="62" r="2"/><circle cx="289" cy="90" r="2"/><circle cx="296" cy="20" r="2"/></g>
+<rect width="320" height="118" fill="url(#shade)"/><g transform="translate(232 58) scale(.94 .66) rotate(34)"><rect x="-40" y="-36" width="89" height="90" rx="6" fill="#02241f" opacity=".65"/>${pads}<rect x="-42" y="-40" width="86" height="87" rx="5" fill="#061f20" stroke="#547d77"/><rect x="-43" y="-44" width="86" height="86" rx="5" fill="url(#chip)" stroke="#75aba1"/><rect x="-39" y="-40" width="78" height="78" rx="3" fill="none" stroke="#9ac7bf" opacity=".26"/><circle cx="-31" cy="-31" r="3.2" fill="#081f20"/><path d="M-16 6 -3 -17H4L-9 6Zm13 -4 7-12 10 16H7L4 0 3 2Z" fill="#90ebc9"/><text y="20" text-anchor="middle" font-size="8" font-family="Consolas" fill="#b9dfd3">AT32F423</text></g></svg>`}
+const projects=[['4545','PDU 测温','AT32F423CCT7','T101',['温度采样滤波优化','核对 Modbus 地址表','分析 Flash 分区']],['4660','AMB500','AT32F423RCT7','V100',['APP 与 IAP 联合编译','检查三相电流采样']],['4361','AMC100','FM33A066','T102',['开关量异常排查','第五模块协议核对']],['4542','AMB300M','AT32F423CCT7','T100',['查看历史修改记录']]]
+const options=['B','B1','B2','B3'],names=['原版','素笺','松墨','研读'];const fromHash=()=>options.includes(location.hash.slice(1))?location.hash.slice(1):'B2';let variant=fromHash(),theme='B',sides={B:true,B1:false,B2:true,B3:true},compact={B:false,B1:false,B2:false,B3:true},tiny=compact[variant]
+,project=0,task=0,opened=[true,true,false,false],tab=0,log=false,applied=false,mode='完全开放',model='DeepSeek Flash',depth='高',messages={},drafts={},notes={},refs={},preview='',tabs=[],wide=false,folds={},saved=false,lines=[true,true],queued=false
+const key=()=>project+'_'+task,main=()=>!!current()?.demo,P=()=>projects[project],taskName=()=>esc(current()?.name||'新建任务'),title=()=>project===-1?'全局 A宝':P()[0]+' · '+P()[1]
+let desk='curve',sample=35,mark=35
+const isSplit=()=>variant==='B3'&&main()&&sides[variant]&&!preview
+
+function workCat(){if(skin()==="dog")return dogArt();return `<div class="still"><svg aria-hidden="true" viewBox="0 0 256 134" fill="none" stroke="#423d30" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="currentColor" fill="none" stroke-width="1.2"><path d="M13 115h230 M36 119h106m64 0h18" opacity=".58"/><path d="M61 77Q48 54 51 30M54 50Q37 49 29 30Q46 29 54 50ZM57 64Q58 44 74 41Q76 54 57 64ZM51 35Q41 20 52 9Q61 20 51 35ZM57 66Q34 69 25 54Q39 50 57 66Z" fill="currentColor" fill-opacity=".14"/>
+<path d="M91 23h8l-8 9h9m7-21h6l-6 7h7M209 43h10m-5-5v10m9-18h5m-2-2v4"/></g>
+<path d="M37 74h33l-5 39H42Z" fill="#cca679"/><rect x="35" y="70" width="38" height="8" rx="2" fill="#f2d6af"/><path d="M48 85l1 21m8-21v21" stroke="#99734c"/>
+<path d="M86 73C99 43 153 34 186 58S196 90 170 91H98" fill="#f0ba7a"/>
+<rect x="75" y="101" width="125" height="13" rx="3" fill="#86b4a4"/><path d="M87 104h113v7H87" fill="#fff8e6"/><rect x="65" y="88" width="142" height="13" rx="3" fill="#d3916a"/><path d="M74 91h133v7H74" fill="#fff8e6"/>
+<path d="M156 65Q185 67 176 92Q172 109 183 109Q192 109 192 97C191 83 212 77 192 60Q180 51 166 55" fill="#eab375"/>
+<path d="M186 80l9 1m-16 9 10 3m-11 6 10 2m-38-49 4 9m8-10 3 7" stroke="#99582e" stroke-width="4"/>
+<path d="M84 56L88 32 107 44Q119 40 132 43L150 31 153 59C164 89 140 90 116 88S73 83 84 56Z" fill="#fff3da"/>
+<path d="M84 56L88 32 107 44Q105 66 82 71Q80 62 84 56Z" fill="#e8aa66"/><path d="M132 43L150 31 153 59Q134 57 132 43Z" fill="#a09683"/>
+<path d="M89 45l2-7 7 6m42 0 7-7 2 12" fill="#d28b73" stroke="none"/><path d="M94 63q5 6 11 0m23 0q6 6 11 0M111 71q3 4 6 0 4 4 7 0m-9-3h4l-2 3Z"/>
+<path d="M87 70l-15-2m14 7-13 3m74-7 13-3m-12 7 11 4"/>
+<path d="M91 80q-10-1-12 6c1 7 9 7 14 5 9 1 9-8 4-9m34-1q-8 5-2 9 14 4 16-2 2-7-8-8" fill="#fff4dd"/>
+<rect x="199" y="76" width="34" height="37" rx="6" fill="#708c7b"/><path d="M233 83q17-3 12 10-2 6-12 7" stroke-width="4" stroke="#708c7b"/>
+<path d="M204 96h6l2-6 5 13 3-9 2 2h6" stroke="#fff0cb"/>
+<path d="M208 71c6-5-7-10 1-16m11 15c-6-6 8-9 2-15" stroke="currentColor" opacity=".65"/></svg></div>`}
+function miniRail(){return `<aside class="sidebar narrow">${btn('tiny','',bot(),'face','展开项目列表')+ib('new','SquarePen','新建任务')+ib('search','Search','搜索项目与任务')+ib('global','Bot','全局 A宝')+ib('projects','FolderTree','选择项目','chosen')+ib('resources','LibraryBig','资源中心')+ib('tools','Wrench','通用工具')}<div class="vRule"></div>${ib('note','NotebookPen','任务便笺')+ib('context','Gauge','会话用量')+right+ib('settings','Settings','偏好设置')+btn('account','','<span class="ava">A</span>','','个人账号')}</aside>`}
+function quick(){
+ if(variant==='B1'&&main()&&!preview)return `<div class="row extra">${btn('progress','ListChecks',applied?'5 / 5':'3 / 5','quiet','查看任务进度')+ib('note','NotebookPen','任务便笺')+ib('files','Files','任务文件')+sp}</div>`
+ return ''
+}
+function panel(){
+ if(preview)return basePanel()
+ if(!sides[variant])return ''
+ if(isSplit())return rightDesk();if(variant==='B3')return textDesk()
+ const base=basePanel(),from=base.indexOf('<div class="sideScroll">'),end=base.lastIndexOf('<div class="row asideBottom">')
+ const area=base.slice(from,end)
+ return `<aside class="aside shelf">
+ <div class="row shelfTitle">${I('PanelsTopLeft',17)}<b>${variant==='B2'&&project>=0?'项目工作区':'任务工作区'}</b>${right}${ib('context','Gauge','会话用量')+ib('side','X','收起工作区')}</div>
+ ${area.replace('<div class="sideScroll">','<div class="sideScroll">'+(project>=0?`<div class="projectID"><div class="row">${I('Cpu',20)}<b>${title()}</b>${right}${ib('manage'+project,'SlidersHorizontal','项目管理','i14')}</div><div class="row micro">${P()[2]} ${sp} APP ${P()[3]}</div></div>`:'')).replace(/<section class="section reading">[\s\S]*?<\/section>/,'')}
+ <div class="row bottomline">${I('Cable',15)}未连接设备${right}<span>Keil AC5</span></div></aside>`
+}
+function calc(i){return (series[i].toFixed(1)-smooth[i].toFixed(1)).toFixed(1)}
+const peaks=[12,23,35,48,58,72]
+function rightDesk(){
+ let current=desk==='code'?`<div class="working"><div class="row"><h3>App_Temp.c</h3>${right}<span class="mock">拟议修改</span></div>${docBody(7).replace('<h3>App_Temp.c</h3>','')}</div>`:desk==='browse'?`<div class="working">${filePanel()}</div>`:`<div class="sampleView"><div class="row evidence"><h2>温度回放</h2><span class="mock">81 个样本</span>${right}${btn('doc3','FileSpreadsheet','查看原始数据','quiet')}</div>
+ ${chart()}
+ <div class="readout row"></div>
+ <div class="row excursions"><b>尖峰记录</b> <span class="small">绝对偏差 ≥ 1.0 °C</span>${right}<small>点击任意行定位波形</small></div>
+ <div class="samples"><div class="points labels"><span>采样时间</span><span>原始值</span><span>滤波值</span><span>偏差</span><span></span></div>
+ ${peaks.map(i=>btn('point'+i,'',`<span>${i*.5} s</span><span>${series[i].toFixed(1)} °C</span><span>${smooth[i].toFixed(1)} °C</span><span>${calc(i)>0?'+':''}${calc(i)} °C</span>${I('LocateFixed',15)}`,'points '+(mark===i?'focusPt':''))).join('')}</div></div>`
+ return `<aside class="laboratory"><div class="row labHead">${[['curve','ChartLine','波形对照'],['code','FileDiff','代码差异'],['browse','FolderOpen','任务文件']].map(([k,icon,t])=>btn('desk'+k,icon,t,desk===k?'sel':'')).join('')}${right}${ib('note','NotebookPen','打开便笺')+ib('side','PanelRightClose','收起对照区')}</div><div class="labBody">${current}</div><div class="row labFoot">${I('Cpu')}${P()[2]}${sp}APP ${P()[3]}${right}${I('Cable',15)}未连接设备</div></aside>`
+}
+function answerSpot(){
+return `<button class="spot row" data-k="gotoPoint"><span class="spotPulse">${I('Activity',22)}</span><span>${(mark*.5).toFixed(1)} s</span>${sp}<strong>${series[mark].toFixed(1)} °C</strong>${I('MoveRight',21)}<strong class="em">${smooth[mark].toFixed(1)} °C</strong>${right}${I('ArrowUpRight',16)}</button>`
+}
+function initial(){
+ if(variant==='B')return baseInitial()
+ const split=isSplit()
+ return `<div class="ask" id="question"><p>帮我看看温度曲线里偶尔出现的尖峰，怎么滤掉毛刺，又不改变采样周期？</p></div>
+ <div id="reply">${author()}<div class="ai"><div class="foldRow">${btn('log','ListChecks','已完成 3 项分析'+sp+'耗时 12 秒'+I(log?'ChevronDown':'ChevronRight',14),'fold')}</div>
+ ${log?`<div class="logs">${['核对采样周期与传感器配置','查看 81 条回放样本','比较原始采样与 3 点中值滤波'].map(t=>'<div class="row">'+I('Check',14)+t+'</div>').join('')}</div>`:''}
+ <div class="bubble"><h2>建议用 3 点中值滤波，保留 500 ms 采样周期</h2>
+ <p>40 秒内有 6 次短暂跳变，都只持续一次采样。取最近 3 次读数的中间值，就能滤掉这类毛刺。</p>
+ ${split?`<div class="spotHeader row">${I('LocateFixed',15)} 选中的采样点${right}${btn('deskcurve','','查看波形','link')}</div><div class="spotWrap">${answerSpot()}</div><div class="explain"><b>需要注意报警延迟</b><p>持续升温时，报警可能晚 500 ms。建议先对照回放数据，再上板验证。</p></div>`:chart()}
+ <div id="suggestion"><p>${split?'建议修改':'只改'} ${btn('doc0','FileCode2','App_Temp.c','fref i14')} 的采样处理逻辑${split?'，前两次保留原始读数。':'。持续升温时，报警可能晚一个采样周期，建议上板复核。'}</p>
+ ${applied?`<div class="actions">${I('Check')}已模拟采纳并完成软件回放。${btn('doc8','FileCheck2','查看报告','button')+btn('adopt','Undo2','撤销采纳','quiet')}</div>`:`<div class="actions">${btn('adopt','Check','采纳建议','button primary')+btn(split?'deskcode':'doc7','FileDiff','查看差异','button')+btn('idea','PenLine','补充想法','quiet')}</div>`}</div></div>
+ <div class="row tools i14">${ib('copy','Copy','复制回复')+ib('remember',saved?'CheckCheck':'Bookmark',saved?'已收藏，点击撤销':'认可并记住')+ib('quote','Quote','引用回复')+ib('more','Ellipsis','更多操作')}</div></div></div>`
+}
+function setMark(n){
+ mark=sample=n
+ document.querySelectorAll('.cursor').forEach(el=>el.innerHTML=cursor(n))
+ if($('.spotWrap'))$('.spotWrap').innerHTML=answerSpot()
+ if($('.readout'))$('.readout').innerHTML=I('LocateFixed',15)+'<b>'+ (n*.5).toFixed(1)+' s</b>'+sp+'原始 '+series[n].toFixed(1)+' °C　滤波后 '+smooth[n].toFixed(1)+' °C'+right+btn('mentionPoint','Quote','引用到对话','quiet i14')
+ document.querySelectorAll('.points[data-k]').forEach(el=>el.classList.toggle('focusPt',el.dataset.k==='point'+n))
+}
+function actions(k,el){
+ if(k.startsWith('skin')){
+  variant=k.slice(4);tiny=compact[variant];history.replaceState(null,'','#'+variant)
+  render();return true
+ }
+ if(k.startsWith('desk')){desk=k.slice(4);render();return true}
+ if(k.startsWith('point')){setMark(+k.slice(5));return true}
+ if(k==='mentionPoint'){ref((mark*.5).toFixed(1)+' s 温度 '+series[mark].toFixed(1)+' → '+smooth[mark].toFixed(1)+' °C');return true}
+ if(k==='gotoPoint'){desk='curve';render();$('.plot')?.scrollIntoView({block:'center'});return true}
+ return false
+}
+
+
+
+
+function board(i=project){if(i<0)return '';let p=projects[i];return `<div class="board">${circuit()}<h3>${p[0]} · ${p[1]}</h3><div class="model">${p[2]}</div><div class="rev row"><span>APP ${p[3]}</span><span>Keil AC5</span></div></div>`}
+const series=Array.from({length:81},(_,i)=>+(32.2+i*.008+Math.sin(i*.14)*.29+Math.cos(i*1.89)*.14+Math.sin(i*2.71)*.18+Math.sin(i*.57)*.11+({12:1.58,23:-1.54,35:2.65,48:-1.62,58:1.56,72:-1.44}[i]||0)).toFixed(2))
+const smooth=series.map((t,i)=>i<2?t:[t,series[i-1],series[i-2]].sort((a,b)=>a-b)[1])
+function chart(big=false){
+const x=i=>48+i*9.2,y=v=>170-(v-30)*24.6
+const shape=data=>data.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ')
+return `<div class="chart"><div class="row chartHead"><b>温度采样对比</b><span class="mock">模拟数据</span>${right}${btn('raw','','原始采样','legend raw '+(lines[0]?'':'off'))+btn('smooth','','中值滤波','legend '+(lines[1]?'':'off'))}${big?'':ib('zoom','Maximize2','放大查看','i14')}</div><div class="plot"><svg viewBox="0 0 808 204" role="img" aria-label="40 秒模拟温度波形，移动鼠标查看温度值">
+${[30,31,32,33,34,35,36].map(v=>`<path d="M48 ${y(v)}H784" stroke="var(--line)" stroke-dasharray="3 4"/><text x="36" text-anchor="end" y="${y(v)+4}">${v}°</text>`).join('')}
+${Array.from({length:9},(_,i)=>`<text x="${x(i*10)}" y="193" text-anchor="middle">${i*5}s</text>`).join('')}
+${variant==="B"||!lines[1]?"":`<defs><linearGradient id="tint${big}" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".19"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".01"/></linearGradient></defs><path fill="url(#tint${big})" d="${shape(smooth)}L784 170H48Z"/>`}<path d="${shape(series)}" stroke="var(--raw)" fill="none" stroke-linejoin="round" stroke-width="1.7" opacity="${lines[0]?'.91':'0'}"/>
+<path d="${shape(smooth)}" stroke="var(--accent)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" opacity="${lines[1]?'1':'0'}"/>
+<g class="cursor">${cursor(sample)}</g></svg></div>
+<div class="chartFoot row">${I('Activity',16)}<span>采样周期 <b>500 ms</b></span>${sp}<span>滤波窗口 <b>3 点</b></span>${right}<span class="hideTiny">保留原采样周期</span></div></div>`
+}
+function cursor(i){const x=48+i*9.2,y=v=>170-(v-30)*24.6;return `<path d="M${x} 17 V170" stroke="var(--dim)" stroke-dasharray="3 3" opacity=".72"/>${[series,smooth].map((d,j)=>!lines[j]?'':`<circle cx="${x}" cy="${y(d[i])}" r="4.4" stroke="var(--paper)" stroke-width="1.8" fill="var(--${j?'accent':'raw'})"/>`).join('')}<g transform="translate(${x>545?x-202:x+12} 11)"><rect width="190" height="26" rx="5" fill="#283938"/><text class="tag" x="10" y="17" style="fill:#fff">${(i*.5).toFixed(1)}s　${lines[0]?series[i].toFixed(1)+' °C':''} ${lines.every(Boolean)?'→':''} ${lines[1]?smooth[i].toFixed(1)+' °C':''}</text></g>`}
+
+const docNames=['App_Temp.c','App_Temp.h','温度采样需求.pdf','温度回放.csv','main.c','Version.h','App_Modbus.c','代码变更','采样验证报告.md','Iap/main.c']
+function file(i,detail=''){
+const n=docNames[i],type=i===7?'Diff':n.endsWith('.pdf')?'FileText':n.endsWith('.csv')?'FileSpreadsheet':n.endsWith('.md')?'ClipboardCheck':''
+return btn('doc'+i,'',`<span class="ft ${type?(i===2?'pdf':'xls'):(i===1||i===5?'h':'')}">${type?I(type):n.endsWith('.h')?'H':'C'}</span><span class="clip grow">${n}</span><small>${detail}</small>`,'file')
+}
+function filePanel(){
+return `<div class="section files"><div class="tabs">${['本次任务',project<0?'工作目录':'工程文件','代码变更'].map((t,i)=>btn('tab'+i,'',t,(tab===i?'sel':''))).join('')}</div>
+${tab===1?(project<0?'<div class="empty">当前没有打开项目。</div>':['App','Iap','项目资料'].map((name,i)=>`<div>${btn('dir'+i,folds[i]?'ChevronRight':'ChevronDown',I('FolderOpen')+name,'file')}${folds[i]?'':`<div style="padding-left:23px">${(i===0?(project===0?[4,0,1,5,6]:[4,5,6]):i===1?[9]:project===0?[2,3]:[]).map(j=>file(j)).join('')}</div>`}</div>`).join('')):!main()?'<p class="empty">本任务暂时没有关联文件。</p>':tab===2?`<div class="fileGroup">${applied?'已采纳':'建议修改'} · 1 个文件</div>${file(7,'+8  −1')}${btn('doc7','FileDiff','对比 App_Temp.c','link')}`:`<div class="fileGroup">${applied?'已修改':'建议修改'} · 1</div>${file(0,'+8  −1')}<div class="fileGroup">引用文件 · 3</div>${file(1,'头文件')+file(2,'2 页')+file(3,'81 条')}${applied?'<div class="fileGroup">生成文件 · 1</div>'+file(8):''}`}</div>`
+}
+function basePanel(){
+if(preview)return previewPanel()
+if(!sides[variant])return theme==='A'?`<div class="rail">${ib('progress','ListTodo','任务进度')+ib('files','Files','本次任务')+ib('diff','FileDiff','代码变更')}<hr>${ib('note','NotebookPen','任务便笺')+ib('railMore','Ellipsis','更多操作')}</div>`:''
+let q=applied?5:3
+return `<aside class="aside"><div class="head row">${I('PanelsTopLeft')}<strong>任务工作区</strong>${right+ib('note','NotebookPen','打开便笺')+ib('side','X','收起工作区')}</div><div class="sideScroll">
+${theme==='C'?board():''}
+${main()?`<section class="section"><div class="row sectionTitle">${I('ListChecks')}任务进度${right}<span class="num"><b>${q}</b> / 5</span></div><div class="taskProgress">
+${['读取工程源码','分析采样波形','生成滤波方案','确认并应用修改','编译与软件回放'].map((s,i)=>`<div class="row step ${i<q?'ok':i===q?'wait':'future'}">${I(i<q?'CircleCheck':i===q?'Clock3':'Circle')}${s}${right}${i===q?'<span class="pending">待确认</span>':i<q?'<small>'+['10:24','10:24','10:25','10:25','10:26'][i]+'</small>':''}</div>`).join('')}</div></section>`:''}
+${filePanel()}${theme==="B"&&main()?`<section class="section reading"><div class="row">${I("Gauge")}<b>会话用量</b>${right}${btn("context","","查看详情","link")}</div><div class="rule"></div><div class="row"><span>上下文已用 39%</span>${right}<small>49.9k / 128k</small></div><div class="row" style="margin-top:7px"><span>本次费用估算</span>${right}<b>¥0.18</b></div></section>`:""}<section class="section note"><div class="row sectionTitle">${I('NotebookPen')}任务便笺${right+ib('note','Maximize2','放大便笺','i14')}</div><textarea id="note" rows="3" placeholder="记下临时想法…" aria-label="任务便笺">${esc(notes[key()]??(main()?'保持 500 ms 采样周期。\n上板后复核连续升温时的报警延迟。':''))}</textarea></section></div>
+<div class="row asideBottom">${I('Cpu',15)}${project<0?'全局 A宝':'Keil AC5'}${right}${I('Cable',15)}未连接设备</div></aside>`
+}
+const diffText=`<div class="code">App_Temp.c  ·  第 42 行<br><span class="plus">+ static int16_t Median3(int16_t a, int16_t b, int16_t c)
++ {
++     if (a > b) { int16_t t = a; a = b; b = t; }
++     if (b > c) b = c;
++     if (a > b) return a;
++     return b;
++ }</span><span class="minus">- current = sample;</span><span class="plus">+ current = Median3(prev2, prev1, sample);</span></div>`
+function docBody(i){
+const docs=[`<pre>/* APP 温度采样 · 片段 */
+#include "App_Temp.h"
+
+void Temp_Update(int16_t sample)
+{
+    static int16_t prev1, prev2;
+    static uint8_t count;
+    if (count &lt; 2) {
+        current = sample;
+        count++;
+    } else {
+        current = ${applied&&project===0?'Median3(prev2, prev1, sample)':'sample'};
+    }
+    prev2 = prev1;
+    prev1 = sample;
+}</pre>`+btn('doc7','FileDiff','查看滤波方案','button'),'<pre>#define TEMP_PERIOD_MS  500U\nvoid Temp_Update(int16_t sample);</pre>','<h3>温度采样需求</h3><p>1．保持现有采样周期 500 ms，减少偶发单点尖峰引发的误报。</p><p>2．保留原有 Modbus 寄存器映射，验证真实升温过程中的报警延迟。</p><hr><p>第 2 页　验证项目</p><p>稳定温度回放、单点干扰、持续升温、探头断开。</p>',chart()+'<pre>时间(s)     原始温度(°C)  滤波温度(°C)\n'+series.map((s,j)=>(j*.5).toFixed(1).padEnd(12)+s.toFixed(2).padEnd(14)+smooth[j].toFixed(2)).join('\n')+'</pre>','<pre>int main(void)\n{\n    Board_Init();\n    while (1) {\n        App_Task();\n    }\n}</pre>',`<pre>#define SOFTWARE_CODE     ${P()?.[0]}\n#define SOFTWARE_VERSION  0x${((P()?.[3].startsWith('T')?32768:0)+Number(P()?.[3].slice(1))).toString(16).padStart(4,'0')}</pre>`,'<pre>/* 协议处理 · 片段 */\nvoid Modbus_Task(void)\n{\n    Modbus_Poll();\n}</pre>',`<h3>App_Temp.c</h3><p>取最近三次采样的中间值，前两次沿用原始读数。采样周期不变。</p>${diffText}<p>代码仅作界面演示。持续升温时可能增加一个采样周期的延迟，实物测试前不能确认报警时序。</p>${btn('adopt',applied?'Undo2':'Check',applied?'撤销采纳':'采纳建议','button primary')}`,'<h3>温度采样验证</h3><p>模拟编译通过，已回放 81 条样本。尚未验证真实传感器和报警时序。</p>'+chart(),'<pre>/* IAP */\nint main(void)\n{\n    Boot_Init();\n    Boot_Task();\n}</pre>']
+return docs[i]
+}
+function previewPanel(){return `<aside class="aside preview ${wide?'wide':''}"><div class="head row">${ib('back','ArrowLeft','返回工作区')}<div class="docTabs">${tabs.map(i=>`<div class="docTab ${preview==i?'on':''}">${btn('doc'+i,'',docNames[i])+ib('closeTab'+i,'X','关闭标签','i14')}</div>`).join('')}</div>${ib('wide',wide?'Minimize2':'Maximize2','切换预览宽度')+ib('closepreview','X','关闭预览')}</div><div class="viewBody"><div class="row"><span class="mock">只读示例</span><span class="small">${title()}</span>${right+btn('ref'+preview,'AtSign','引用到对话','quiet')}</div><h2 class="docTitle">${docNames[preview]}</h2>${docBody(+preview)}</div></aside>`}
+function author(){return `<div class="row author">${bot()}<b>${project<0?'A宝':'项目专属 A宝'}</b><span class="time">10:25</span></div>`}
+function baseInitial(){
+return `<div class="stamp">今天　10:24</div><div class="ask" id="question"><p>帮我看看温度曲线里偶尔出现的尖峰，怎么滤掉毛刺，又不改变采样周期？</p></div>
+<div id="reply">${author()}<div class="ai">
+${btn('log','CircleCheck','已完成 3 项分析　·　耗时 12 秒 '+I(log?'ChevronDown':'ChevronRight',14),'fold')}
+${log?`<div class="logs">${['读取 App_Temp.c 和 App_Temp.h','对照温度采样需求，检查 81 条回放样本','比较原始值和 3 点中值滤波结果'].map(t=>'<div class="row">'+I('Check',13)+t+'</div>').join('')}</div>`:''}
+<div class="bubble"><h2>建议用 3 点中值滤波，保留 500 ms 采样周期</h2>
+<p>曲线里的尖峰大多只持续一次采样。每次取最近 3 个读数的中间值，就能压掉这类毛刺。<br>以 <b>17.5 秒</b> 处为例，温度从 ${series[35].toFixed(1)} °C 修正到 <span class="em">${smooth[35].toFixed(1)} °C</span>，更接近前后的读数。</p>
+${chart()}
+<div id="suggestion"><p>只需调整 ${btn('doc0','FileCode2','App_Temp.c','fref i14')} 的采样处理逻辑。持续升温时，报警可能晚一个采样周期，建议上板复核。</p>
+${applied?`<div class="actions">${I('Check')}已模拟采纳并完成软件回放。${btn('doc8','FileCheck2','查看报告','button')+btn('adopt','Undo2','撤销采纳','quiet')}</div>`:`<div class="actions">${btn('adopt','Check','采纳建议','button primary')+btn('doc7','FileDiff','查看差异','button')+btn('idea','PenLine','补充想法','quiet')}</div>`}</div></div>
+<div class="row tools i14">${ib('copy','Copy','复制回复')+ib('remember',saved?'CheckCheck':'Bookmark',saved?'已记住，点击撤销':'认可并记住')+ib('quote','Quote','引用回复')+ib('more','Ellipsis','更多操作')}</div>
+</div></div>`
+}
+function dock(){const r=refs[key()]||[]
+return `<div class="dock"><div class="compose">${r.map((s,i)=>btn('unref'+i,'Paperclip',esc(s)+I('X',13),'token')).join(' ')}<textarea id="draft" rows="2" placeholder="${main()?'继续提问，或输入你的修改意见…':'想做什么，直接告诉 A宝…'}" aria-label="发送给 A宝 的内容">${esc(drafts[key()]||'')}</textarea>
+<div class="row controls">${ib('add','Plus','添加附件和上下文')+ib('mention','AtSign','引用文件')+ib('skills','', '命令和技能').replace('></button>','>/</button>')+sp+btn('mode','ShieldCheck',mode+I('ChevronDown'),'combo mode')+right+btn('context','','<i class="ring"></i>','ic','上下文已使用 39%')+btn('model','',model+I('ChevronDown'),'combo')+btn('depth','',depth+I('ChevronDown'),'combo')+ib('send','ArrowUp','发送 · Enter','send primary')}</div></div>
+<div class="row dockFoot">${btn('projects','FolderOpen',title()+I('ChevronDown',13),'i14')+ (project>=0?sp+' APP + IAP':'')+right}<small>Enter 发送　 Shift + Enter 换行</small></div></div>`
+}
+function render(scroll=false){
+dismiss();syncMode();let prev=$('.scroll')?.scrollTop||0,y=$('.sideScroll')?.scrollTop||0,sy=$('.projectList')?.scrollTop||0
+document.body.dataset.theme=theme;document.body.dataset.v=variant;document.body.classList.toggle("split",isSplit());document.body.classList.toggle("fileOpen",!!preview);$('#pop').hidden=true
+let msgs=current().items,empty=!main()&&!msgs.length
+$('#app').innerHTML=header()+`<div class="shell ${tiny?'mini':''}">${sidebar()}<main class="main ${empty?'new':''}"><div class="head row">${btn('projects',project>=0?'FolderOpen':'Bot',title(),'crumb')}<span class="slash">/</span><strong class="clip">${taskName()}</strong>${ib('taskmenu','Ellipsis','任务操作')+right}${compareButton()}${project>=0?btn('ide','','IDE '+I('ArrowUpRight',15),'ide','预览 IDE 入口'):''}${sp+ib('side','PanelRight',sides[variant]||preview?'收起工作区':'展开工作区',sides[variant]||preview?'chosen':'')}</div>
+<div class="dialogue"><div class="scroll"><div class="col history">${main()?initial():empty?`<div class="blank">${bot()}<h2>${task<0?'有什么想法？':project<0?'你好，我是 A宝':taskName()}</h2><p>${project<0?'全局对话 · 未绑定项目':title()+'　'+P()[2]+'　'+P()[3]}</p><div class="row">${btn('home','ChartSpline','体验温度滤波分析','button')+btn('projects','FolderOpen','切换项目','button')}</div></div>`:''}
+${flow()}
+</div></div>
+${main()?`<div class="timeline">${['提问','分析过程','滤波对比','修改建议','最新消息'].map((t,i)=>btn('jump'+i,'','','tick '+(i===2?'active':''),t)).join('')}</div>`:''}${dock()}</div></main>${panel()}</div>`
+$('.scroll').scrollTop=scroll?$('.scroll').scrollHeight:prev;if($('.sideScroll'))$('.sideScroll').scrollTop=y;if($('.projectList'))$('.projectList').scrollTop=sy;setMark(mark);decorate();$('.docTab.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+
+let timer
+function toast(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',2300)}
+const modal=$('#modal'),pop=$('#pop')
+function show(label,html,big=false){pop.hidden=true;modal.className=big?'large':'';modal.innerHTML=`<h3 class="row">${label}${right+ib('cancel','X','关闭')}</h3><div class="content">${html}</div>`;if(!modal.open)modal.showModal()}
+function menu(el,items,label=''){
+ const r=el.getBoundingClientRect();pop.hidden=false;pop.innerHTML=(label?'<div class="label">'+label+'</div>':'')+items.map(([k,i,t])=>btn(k,i,t)).join('')
+ pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-10,r.left))+'px';pop.style.top=Math.max(8,r.bottom+pop.offsetHeight>innerHeight-12?r.top-6-pop.offsetHeight:r.bottom+6)+'px'
+}
+function openDoc(i){modal.close();tabs=[...new Set([...tabs,Number(i)])];preview=String(i);render()}
+
+function ref(s){if(!s)return;refs[key()]=[...new Set([...(refs[key()]||[]),s])];modal.close();render();$('#draft').focus()}
+function put(s){modal.close();$('#draft').value=s;drafts[key()]=s;$('#draft').focus()}
+
+function click(k,el){
+ const M=(items,title)=>menu(el,items,title),idx=Number(k.match(/\d+$/)?.[0]);pop.hidden=true
+ if(studio(k,el)||actions(k,el))return
+ if(/^task\d/.test(k))return openTask(...k.slice(4).split('_').map(Number))
+ if(/^pr\d/.test(k))return openTask(idx)
+ if(/^manage\d/.test(k)||k==='ide'){
+ let i=k==='ide'?project:idx,p=projects[i]
+ return show(k==='ide'?'在 IDE 中打开':'项目管理',board(i)+[['芯片型号',p[2]],['固件组成','APP '+p[3]+'　/　IAP'],['编译器','Keil AC5 · 5.06u7'],['硬件调试','J-Link · 未连接']].map(([a,b])=>`<div class="row spec">${a}${right}<b>${b}</b></div>`).join('')+'<p>当前为 Agent 界面原型，仅展示工程摘要，不会启动程序或操作硬件。</p>'+btn('pr'+i,'MessagesSquare','进入项目对话','button primary'))
+ }
+ if(/^fold\d/.test(k)){opened[idx]=!opened[idx];return render()}
+ if(/^dir\d/.test(k)){folds[idx]=!folds[idx];return render()}
+ if(/^tab\d/.test(k)){tab=idx;return render()}
+ if(/^doc\d/.test(k))return openDoc(idx)
+ if(/^closeTab/.test(k)){tabs=tabs.filter(i=>i!==idx);if(preview==idx)preview=tabs.length?String(tabs.at(-1)):'';if(!preview){wide=false;sides[variant]=true};return render()}
+ if(/^ref\d/.test(k))return ref(docNames[idx])
+ if(/^unref/.test(k)){refs[key()].splice(idx,1);return render()}
+ if(/^jump/.test(k)){let target=['#question','#reply','.chart','#suggestion','.manual:last-child'][idx];if(idx===4)$('.scroll').scrollTop=$('.scroll').scrollHeight;else $(target)?.scrollIntoView({block:'center'});document.querySelectorAll('.tick').forEach((e,i)=>e.classList.toggle('active',i===idx));let e=$(target);if(e)e.animate([{opacity:.4},{opacity:1}],{duration:550});return}
+ if(k.startsWith('choose')){const [a,b]=k.slice(6).split('_');if(a==='mode')mode=b;if(a==='model')model=b;if(a==='depth')depth=b;return render()}
+ if(k.startsWith('insert'))return put([drafts[key()],k.slice(6)].filter(Boolean).join('\n'))
+ switch(k){
+ case 'cancel':return modal.close()
+ case 'home':return openTask(0)
+ case 'reset':return show('重置演示','<p>恢复初始任务，清空本页模拟消息、草稿和便笺改动。</p>'+btn('resetAll','RotateCcw','重置演示','button primary'))
+ case 'resetAll':location.reload();break
+ case 'help':show('暖纸工作台 · 交互说明','<p>Alt + 1 / 2 / 3 切换三套优化方案，Alt + 0 回看原版。切换时保留对话、草稿、便笺和采纳状态。</p><p>B1 素笺　专注对话，按需打开工作区。<br>B2 松墨　对照工程、进度和文件。<br>B3 研读　左侧问答，右侧对照波形与代码。</p><p>在曲线上移动看读数，单击固定选点。试试「查看差异」「采纳建议」和撤销。</p><p>Ctrl + I 新建任务，Ctrl + K 搜索，Ctrl + Alt + B 切换工作区。纯本地模拟，刷新清空改动。附件只显示名称。</p>'+btn('cancel','Check','知道了','button primary'));break
+case 'menu0':M([['new','SquarePen','新建任务'],['projects','FolderOpen','打开项目'],['search','Search','搜索任务']]);break
+ case 'menu1':M([['idea','Pencil','编辑对话草稿'],['note','NotebookPen','编辑任务便笺'],['copy','Copy','复制回复']]);break
+ case 'menu2':M([['tiny','PanelLeft','切换左侧导航'],['side','PanelRight','切换任务工作区'],...options.map((v,j)=>['skin'+v,'',v+' '+names[j]])]);break
+ case 'menu3':case 'settings':M([['themes','Sun','外观主题'],['help','CircleHelp','原型说明与快捷键'],['menu2','PanelsTopLeft','切换布局'],['reset','RotateCcw','重置演示']]);break
+ case 'account':M([['model','Sparkles','模型选择'],['settings','Settings','偏好设置']],'admin · 演示账号');break
+ case 'new':openTask(project,-1);$('#draft').focus();break
+ case 'global':openTask(-1,0);break
+ case 'tiny':tiny=!tiny;compact[variant]=tiny;render();break
+ case 'projects':show('选择项目',projects.map(([id,n,c],i)=>btn('pr'+i,'FolderOpen',id+' · '+n+right+'<small>'+c+'</small>','listBtn')).join('')+btn('global','Bot','不选项目，和 A宝 对话','listBtn'));break
+ case 'search':show('搜索项目与任务','<input class="searchBox" placeholder="输入项目编号、芯片或任务名称" aria-label="搜索" id="filter"><div id="matches">'+filterTasks()+'</div>');$('#filter').focus();break
+ case 'sort':M([['expand','FolderOpen','展开所有项目'],['collapse','FolderClosed','收起所有项目'],['projects','FolderTree','切换项目']]);break
+ case 'expand':case 'collapse':opened.fill(k==='expand');render();break
+ case 'resources':show('资源中心', '<p>公共资料可供所有项目使用。选择一份资料，将示例名称加入当前对话。</p>'+['AT32F423 芯片参考手册.pdf','温度传感器选型指南.pdf','Modbus 协议模板.xlsx'].map((v,i)=>btn('resource'+i,'BookOpen',v+right+I('Plus'),'listBtn')).join(''));break
+ case 'resource0':case 'resource1':case 'resource2':ref(el.innerText.trim());break
+ case 'tools':case 'railMore':M([['zoom','ChartLine','温度波形回放'],['files','Files','任务文件'],['search','Search','搜索会话'],['note','StickyNote','任务便笺']],'演示工具');break
+ case 'taskmenu':case 'more':M([['note','NotebookPen','打开任务便笺'],['copy','Copy','复制回复'],['search','Search','查找会话']]);break
+ case 'side':if(preview){preview='';wide=false;sides[variant]=false}else sides[variant]=!sides[variant];render();break
+ case 'log':log=!log;render();break
+ case 'raw':case 'smooth':{let i=k==='raw'?0:1;if(!lines[1-i]&&lines[i])return toast('至少保留一条曲线');lines[i]=!lines[i];document.querySelectorAll('.chart').forEach(a=>a.outerHTML=chart(!!a.closest('dialog')));break}
+ case 'zoom':show('4545 · 温度采样回放',chart(true),true);break
+ case 'wide':wide=!wide;render();break
+ case 'back':case 'closepreview':wide=false;preview='';sides[variant]=true;render();break
+ case 'progress':case 'files':case 'diff':desk=k==='progress'?'curve':'browse';sides[variant]=true;preview='';wide=false;tab=k==='diff'?2:0;render();break
+ case 'note':show('任务便笺','<textarea rows="6" class="searchBox" aria-label="编辑便笺" id="editNote">'+esc(notes[key()]??(main()?'保持 500 ms 采样周期。\n上板后复核连续升温时的报警延迟。':''))+'</textarea><div class="row end">'+btn('useNote','AtSign','加入对话','button')+btn('saveNote','Check','保存便笺','button primary')+'</div>');$('#editNote').focus();break
+ case 'saveNote':case 'useNote':notes[key()]=$('#editNote').value;modal.close();render();if(k==='useNote')put([drafts[key()],notes[key()]].filter(Boolean).join('\n'));else toast('已保存在当前预览中');break
+ case 'adopt':applyChange();break
+ case 'idea':$('#draft').focus();$('#draft').placeholder='例如，保持原有报警时序，先比较两种方案…';break
+ case 'remember':saved=!saved;render();toast(saved?'已在本次预览中收藏这条经验':'已取消收藏');break
+ case 'copy':{let s=$('.bubble')?.innerText||$('.manual:last-child .ai')?.innerText;if(!s)return toast('暂无可复制的回复');navigator.clipboard.writeText(s).then(()=>toast('已复制回复')).catch(()=>toast('浏览器未允许访问剪贴板'));break}
+ case 'quote':ref('3 点中值滤波建议');break
+ case 'add':M([['upload','Paperclip','添加附件'],['mention','AtSign','引用工程文件'],['note','NotebookPen','任务便笺'],['resources','Library','公共资料']]);break
+ case 'upload':$('#upload').click();break
+ case 'mention':M(project<0?[['projects','FolderOpen','选择项目']]:(project===0?[0,1,2,3,4,5,6]:[4,5,6]).map(i=>['ref'+i,'File',docNames[i]]),'引用到对话');break
+ case 'skills':M(['分析报警延迟','查看代码差异','列出测试步骤'].map(t=>['insert'+t,'WandSparkles',t]),'常用指令');break
+ case 'mode':case 'model':case 'depth':{let list=k==='mode'?['完全开放','计划模式']:k==='model'?['DeepSeek Flash','DeepSeek Pro','GPT-6.2-sol']:['默认','高','最高'];M(list.map(t=>['choose'+k+'_'+t,[mode,model,depth].includes(t)?'Check':'',t]),k==='mode'?'执行模式':k==='model'?'演示模型':'思考深度');break}
+ case 'context':show('上下文使用情况','<h2>39%　<small>49,920 / 128,000 Token · 模拟</small></h2><p>工程源码　22%<br>历史对话　10%<br>工具结果　5%<br>知识与规则　2%</p>'+btn('files','Files','查看引用文件','button'));break
+ case 'send':send();break
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-k]')
+ if(!el){pop.hidden=true;if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}return}
+ if(el.closest('dialog')&&el.dataset.k==='files')modal.close()
+ click(el.dataset.k,el)
+})
+document.addEventListener('input',e=>{if(e.target.id==='draft')drafts[key()]=e.target.value;if(e.target.id==='note')notes[key()]=e.target.value;if(e.target.id==='filter')$('#matches').innerHTML=filterTasks(e.target.value)})
+$('#upload').onchange=e=>{for(const f of e.target.files)ref(f.name);e.target.value='';toast('已引用文件名，未读取附件内容')}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||modal.open)return
+ if(e.altKey&&['1','2'].includes(e.key)){e.preventDefault();click(e.key==='1'?'normal':'splitView');return}
+ if(e.ctrlKey&&['KeyI','KeyK'].includes(e.code)){e.preventDefault();click(e.code==='KeyI'?'new':'search');return}
+ if(e.ctrlKey&&e.altKey&&e.code==='KeyB'){e.preventDefault();click('side')}
+ if(e.key==='Escape'){if(!pop.hidden)pop.hidden=true;else if(preview)click('back')}
+ if(e.target.id==='draft'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+})
+function sampleAt(e,svg){const r=svg.getBoundingClientRect();return Math.max(0,Math.min(80,Math.round(((e.clientX-r.left)*808/r.width-48)/9.2)))}
+document.addEventListener('pointermove',e=>{const svg=e.target.closest('.plot svg');if(!svg)return;svg.querySelector('.cursor').innerHTML=cursor(sampleAt(e,svg))})
+document.addEventListener('pointerout',e=>{const svg=e.target.closest('.plot svg');if(svg&&!svg.contains(e.relatedTarget))svg.querySelector('.cursor').innerHTML=cursor(mark)})
+document.addEventListener('click',e=>{const svg=e.target.closest('.plot svg');if(!svg)return;setMark(sampleAt(e,svg))})
+window.onhashchange=()=>route();
+
+const palettes={cat:['松墨猫猫','#153f37','#fbfaf4','#eeeade','#20624c'],dog:['暖杏狗狗','#f1d6ad','#fffdf8','#f4ece1','#994320'],white:['极简白','#f1f1f1','#fff','#e9e9e9','#242629'],black:['极简黑','#25272b','#191a1c','#101113','#f2f3f4']}
+function avatar(s){if(s==='cat')return oldBot()
+ return '<span class="bot">'+(s==='dog'?`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffe6ba"/><g stroke="#593624" stroke-width="2.1" stroke-linejoin="round"><path d="M14 55Q17 34 32 34T50 55Q32 69 14 55" fill="#c16c3e"/><path d="M11 26Q12 8 32 9T53 26Q58 52 32 51T11 26" fill="#eaa054"/><path d="M17 13Q5 11 3 30Q6 43 13 35L21 14ZM47 13Q59 11 61 30Q58 43 51 35L43 14Z" fill="#935430"/><path d="M30 12Q27 30 20 32C8 37 16 50 32 50S55 36 44 32Q36 29 34 12" fill="#fff5db" stroke="none"/><path d="M22 27v3m20-3v3" stroke-width="3.6" stroke-linecap="round"/><path d="M27 39l1 5q4 8 8 0l1-5" fill="#ee8681"/><path d="M24 37q4 6 8 0 4 6 8 0" fill="#fff5db"/><path d="M28 34q4-3 8 0l-4 3Z" fill="#432b20"/><circle cx="32" cy="54" r="3" fill="#ffd677"/></g></svg>`:`<svg viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="${palettes[s][4]}"/><g stroke="${palettes[s][2]}" stroke-width="3.4" stroke-linecap="round"><path d="M12 26v-4m6 10V16m6 21V11m6 19V18m6 8v-4"/></g></svg>`)+'</span>'
+}
+function dogArt(){return `<div class="still"><svg viewBox="0 0 256 134" stroke="#623a25" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 116h239m-216 5h82m76 0h29" opacity=".45"/><path d="M55 94Q24 88 38 59Q20 62 23 83T56 108" fill="#bc743b"/><rect x="43" y="50" width="127" height="61" rx="30" fill="#e49a52"/><path d="M80 88c-45 3-39 31 1 24h22q12-2-2-12H78" fill="#fff0cd"/><path d="M96 94h84q25 22-4 20H91Z" fill="#fff1d7"/><path d="M85 73c4-47 87-56 99-3 14 35-10 37-45 37s-61-4-54-34Z" fill="#e49a52"/><path d="M93 49Q52 72 82 98Q98 111 103 51ZM166 47Q205 51 194 86Q185 112 175 85Z" fill="#99542d"/><path d="M133 43c-4 28-8 35-21 39s-4 25 26 25 40-21 22-26-17-18-19-38" fill="#fff2d6" stroke="none"/><path d="M108 73q6 8 14 0m25 0q7 8 13 0m-36 17q5 7 13-1 6 8 12 1"/><path d="M130 84q7-5 14 0l-7 6Z" fill="#53321e"/><circle cx="214" cy="98" r="17" fill="#95ae99"/><path d="M198 93q17 10 14 21m5-32q-5 14 13 18" stroke="#fff2cb" stroke-width="4"/><path d="M67 27h12L67 39h12m9-27h8l-8 8h8m112 24v12m-6-6h12m-170 3h6m-3-3v6"/></svg></div>`}
+function themes(){show('外观主题','<div class="palette">'+Object.entries(palettes).map(([k,[n,side,paper,bg,ink]])=>btn('paint:'+k,'',`<div class="miniature" style="background:${bg};color:${ink}"><span style="background:${side}">${avatar(k)}<i></i><i></i></span><span style="background:${paper}"><i></i><i></i><i></i><i></i></span><span style="background:${paper}"><i></i><i></i><i></i></span></div><div class="row">${n}${right}${skin()===k?I('CircleCheck'):''}</div>`,'choice '+(skin()===k?'active':''))).join('')+'</div><p>日常和分屏使用同一主题，保留当前会话和工作区。</p>')}
+const skin=()=>db.skin||'cat',bot=()=>avatar(skin())
+
+const STORE='ambai.prototype.bstudio.54.v1',models=['DeepSeek Flash','DeepSeek Pro','GPT-6.2-sol']
+const prompt0='帮我看看温度曲线里偶尔出现的尖峰，怎么滤掉毛刺，又不改变采样周期？',result0='建议用 3 点中值滤波，保留 500 ms 采样周期。前两次保留原始读数，持续升温时报警可能晚一个采样周期，建议上板复核。'
+const intro=[['你',prompt0],['A宝',result0]]
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6)
+function record(p,t,name,extra={}){return {id:p+'_'+t,p,t,name,items:[],model:models[0],...extra}}
+function init(){
+ const all=projects.flatMap((p,i)=>p[4].map((t,j)=>record(i,j,t)))
+ all[0].demo=true
+ all[1].unread=true
+ all.push(record(-1,0,'全局对话'),record(0,3,'滑动平均方案',{items:[...intro,['你','如果改为滑动平均呢？'],['A宝','用 3 点滑动平均可减小随机波动，但单个尖峰会影响连续 3 次输出。适合轻微波动，建议对比报警误触发次数。']],model:models[1],parent:'0_0',origin:2}),record(0,4,'限幅滤波方案',{items:[...intro,['你','试试按相邻温差限幅。'],['A宝','在采样周期不变的前提下限制单次变化幅度。需先核对允许的真实升温速度，否则可能压低有效报警信号。']],model:models[2],parent:'0_0',origin:2}),record(1,3,'串口异常复盘',{arch:true,items:[['你','保留这次串口复盘记录。']]}))
+ return {all,groups:['待复核','技术调研'],entries:[],picks:{},drafts:{},notes:{},refs:{}}
+}
+let local=true
+function readDB(){try{return JSON.parse(localStorage.getItem(STORE))}catch{local=false;return null}}
+let db=readDB()||init()
+const by=id=>db.all.find(x=>x.id===id),current=()=>by(key()),scope=r=>r.p<0?'全局':projects[r.p][0],full=r=>r.p<0?'全局 A宝':projects[r.p].slice(0,2).join(' · '),loc=r=>r.p<0?'':'D:\\AmbAI-Demo\\'+projects[r.p][0],historyOf=r=>r.demo?[...intro,...r.items]:r.items,latest=r=>historyOf(r).at(-1)?.[1]||'尚未开始对话'
+function attach(){drafts=db.drafts;notes=db.notes;refs=db.refs}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(db))}catch{local=false;toast('存储不可用，改动仅在本窗口保留')}}
+function syncMode(){document.body.dataset.skin=skin();model=current().model;depth=current().depth||'高';mode=current().mode||'完全开放';applied=db.picks[project]===key();saved=!!current().saved;document.title=current().name+' · AmbAI 原型'}
+function family(r){while(by(r.parent))r=by(r.parent);return db.all.filter(x=>{if(x.arch)return false;while(by(x.parent))x=by(x.parent);return x===r})}
+function create(p,name,extra){const r=record(p,uid(),name,extra);db.all.push(r);save();return r}
+function first(p){return db.all.find(r=>!r.arch&&(p==null||r.p===p))}
+function route(){let r=by(location.hash.slice(1));if(r?.arch||!r){if(location.hash)toast('会话不存在或已归档');r=first()||create(-1,'新建任务')}visit(r,false)}
+function openTask(i,j){let r=j==null?first(i):by(i+'_'+j);if(!r||r.arch)r=first(i)||create(i,'新建任务');visit(r)}
+function visit(r,seen=true){
+ if(!r||r.arch)return
+ if(seen&&r.unread){r.unread=false;save()}
+ project=r.p;task=r.t;opened[project]=true;tab=0;preview='';tabs=[];wide=false;desk='curve';log=false;modal.close();mark=35
+ history.replaceState(null,'','#'+r.id)
+ render();$('.scroll').scrollTop=0;if($('.sideScroll'))$('.sideScroll').scrollTop=0
+ $('.projectList .picked')?.scrollIntoView({block:'nearest'})
+}
+function goNext(){visit(first(project)||first()||create(-1,'新建任务'),false)}
+function redraw(){modal.close();save();if(!current()||current().arch)goNext();else render()}
+function header(){return `<div class="top"><div class="row">${btn('home','',logo+'AmbAI','logo','返回项目')+sp+['文件','编辑','视图','帮助'].map((t,i)=>btn('menu'+i,'',t,'quiet menulink')).join('')}</div>
+<nav class="switcher" aria-label="切换工作台">${btn('normal','PanelsTopLeft','日常工作台',variant==='B2'?'on':'','日常工作台 · Alt + 1')+btn('splitView','Columns2','分屏研读',variant==='B3'?'on':'','分屏研读 · Alt + 2')}</nav>
+<div class="row end"><span class="prototype">本地交互原型</span>${sp+btn('themes','Sun',palettes[skin()][0]+I('ChevronDown',12),'themeChoose','切换主题')+ib('library','BookMarked','知识与开发记录')+ib('reset','RotateCcw','重置演示')+ib('help','CircleHelp','操作说明')}</div></div>`}
+function thread(r,sub=false,tag=false){
+ return `<div class="thread row ${sub?'child':''} ${r===current()?'picked':''}" data-thread="${r.id}">${btn('visit:'+r.id,sub?'GitBranch':r.pin?'Pin':'',`<span class="clip">${esc(r.name)}</span>${tag?'<small>'+scope(r)+'</small>':''}${r.unread?'<i class="blue" title="未读"></i>':''}${db.picks[r.p]===r.id?I('Check',15):''}`,'grow',r.name)+ib('ctx:'+r.id,'Ellipsis','会话操作 · '+r.name,'ctx i14')}</div>`
+}
+function sidebar(){
+ if(tiny)return miniRail()
+ const live=db.all.filter(r=>!r.arch),pin=live.filter(r=>r.pin),pool=live.filter(r=>!r.pin&&!r.group),inbox=pool.filter(r=>r.p<0),group=(t,list)=>list.length?'<div class="cap row">'+esc(t)+right+'<small>'+list.length+'</small></div>'+list.map(r=>thread(r,false,true)).join(''):''
+ function rows(r,child=false){return thread(r,child)+pool.filter(x=>x.parent===r.id).map(x=>rows(x,true)).join('')}
+ return `<aside class="sidebar"><div class="row mascot">${bot()}<div class="grow"><b>A宝</b><small>你的研发助手</small></div>${ib('tiny','PanelLeft','收起侧栏')}</div>
+ <div>${btn('new','SquarePen','新建任务<kbd>Ctrl I</kbd>','nav add')+btn('search','Search','搜索会话','nav')+btn('global','Bot','全局对话','nav')+btn('resources','LibraryBig','资源中心','nav')+btn('tools','Wrench','通用工具','nav')}</div>
+ <div class="hr"></div><div class="projectList">${group('置顶',pin)+db.groups.map(g=>group(g,live.filter(r=>!r.pin&&r.group===g))).join('')+group('全局会话',inbox.filter(r=>r.t!==0||r.p===project))}
+ <div class="cap row">项目${right+ib('sort','ListFilter','管理列表','i14')+ib('projects','FolderPlus','打开项目','i14')}</div>
+ ${projects.map(([id,n],i)=>`<div class="row pr ${i===project?'current':''}" data-project="${i}">${ib('fold'+i,opened[i]?'ChevronDown':'ChevronRight',opened[i]?'收起项目':'展开项目','i14')+btn('pr'+i,opened[i]?'FolderOpen':'FolderClosed',id+' · '+n,'pname grow')+ib('pm:'+i,'Ellipsis','项目操作 · '+id,'gear i14')}</div>${opened[i]?pool.filter(r=>r.p===i&&!pool.includes(by(r.parent))).map(r=>rows(r)).join(''):''}`).join('')}</div>
+ ${workCat()}<div class="row tray">${btn('archiveList','Archive','已归档'+right+'<small>'+db.all.filter(r=>r.arch).length+'</small>','grow')+ib('library','BookMarked','知识与开发记录')}</div>
+ <div class="row account">${btn('account','','<span class="ava">A</span> <b>admin</b> <small>内网</small>','grow')+ib('settings','Settings','偏好设置')}</div></aside>`
+}
+function compareButton(){let n=family(current()).length;return n>1?btn('compare','GitCompareArrows','对比方案 <small>'+n+'</small>','cmp'):ib('branch','GitBranch','创建聊天分支')}
+function flow(){
+ const r=current(),off=r.demo?2:0
+ return (r.parent?`<div class="forkBar row">${I('GitBranch')}分支来自 ${btn('visit:'+r.parent,'',esc(by(r.parent)?.name||'原会话'),'link')}${right}<small>继承 ${r.origin} 条消息</small></div>`:'')+r.items.map(([who,s],j)=>{
+ const i=j+off,k='msg:'+i
+ return (j===r.origin?'<div class="divide">以下为分支对话</div>':'')+`<div class="manual" data-msg="${i}">${who==='你'?`<div class="ask">${ib(k,'Ellipsis','消息操作')}<p>${esc(s)}</p></div>`:author()+`<div class="ai"><p class="replyText">${esc(s)}</p><div class="row tools">${ib('cpmsg:'+i,'Copy','复制')+ib('from:'+i,'GitBranch','从此处创建分支')+ib('qmsg:'+i,'Quote','引用')+ib(k,'Ellipsis','消息操作')}</div></div>`}</div>`
+ }).join('')+(r.parent?'<div class="row branchEnd">'+btn('compare','GitCompareArrows','对比方案','button')+btn('adopt',applied?'Undo2':'Check',applied?'撤销采纳':'采纳此方案','button primary')+'</div>':'')
+}
+function decorate(){
+ if(main()){$('#question').dataset.msg=0;$('#question').insertAdjacentHTML('afterbegin',ib('msg:0','Ellipsis','消息操作'));$('#reply').dataset.msg=1;$('#reply .tools').insertAdjacentHTML('beforeend',ib('from:1','GitBranch','从此处创建分支'))}
+ if(variant==='B3'&&main()&&!preview&&sides.B3)$('.evidence h2')?.insertAdjacentHTML('afterend','<span class="mock">演示数据</span>')
+}
+function textDesk(){const r=current();return `<aside class="laboratory"><div class="row labHead">${btn('deskcurve','GitCompareArrows','方案对照',desk==='curve'?'sel':'')+btn('deskbrowse','FolderOpen','任务文件',desk==='browse'?'sel':'')+right+ib('normal','X','返回日常工作台')}</div><div class="labBody working">${desk==='browse'?filePanel():cards(r)}</div></aside>`}
+function filterTasks(q=''){return db.all.filter(r=>!r.arch&&(r.name+full(r)+(projects[r.p]?.[2]||'')+(r.group||'')).toLowerCase().includes(q.toLowerCase())).map(r=>btn('visit:'+r.id,r.parent?'GitBranch':'MessageSquare',esc(r.name)+right+'<small>'+full(r)+'</small>','listBtn')).join('')||'<p>没有匹配的会话。</p>'}
+function send(){
+ let r=current(),k=key(),q=[...(refs[k]||[]).map(f=>'@'+f),drafts[k]||''].join(' ').trim();if(!q)return $('#draft').focus()
+ if(!r.items.length&&r.name==='新建任务')r.name=q.slice(0,18)
+ r.items.push(['你',q],['A宝',main()?'建议先对照回放曲线，再验证持续升温时的报警延迟。此回复为本地演示。':'已在「'+r.name+'」中记录这条想法。当前使用 '+model+' 演示对话，未调用真实模型。'])
+ drafts[k]='';refs[k]=[];save();render(true)
+}
+const panelMenu=document.createElement('div'),subMenu=document.createElement('div')
+let focusId='',pending={},subs={},anchor=null
+for(const m of [panelMenu,subMenu]){document.body.append(m);m.className='floatMenu';m.hidden=true;m.setAttribute('role','menu')}
+function dismiss(){panelMenu.hidden=subMenu.hidden=true;anchor=null}
+const target=()=>by(focusId)
+function linesMenu(rows){return rows.map(row=>{if(!row)return '<hr>';let [v,i,t,acc]=row;return btn(v,i,esc(t)+right+(subs[v]?I('ChevronRight',13):acc?'<kbd>'+acc+'</kbd>':''),v==='erase'?'danger':'')}).join('')}
+function position(m,x,y){m.hidden=false;m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,x))+'px';m.style.top=Math.max(8,Math.min(innerHeight-m.offsetHeight-8,y))+'px'}
+function fly(b){panelMenu.querySelector('.over')?.classList.remove('over');subMenu.hidden=true
+ if(!subs[b?.dataset.k])return
+ b.classList.add('over');subMenu.innerHTML=linesMenu(subs[b.dataset.k]);const a=b.getBoundingClientRect();position(subMenu,a.right+235>innerWidth?a.left-225:a.right+3,a.top-6)
+}
+panelMenu.addEventListener('pointerover',e=>{let b=e.target.closest('button');if(b&&!b.classList.contains('over'))fly(b)})
+function menuAt(el,rows,e){dismiss();anchor=el;pop.hidden=true;let a=el.getBoundingClientRect();panelMenu.innerHTML=linesMenu(rows);position(panelMenu,e?.clientX??a.left,e?.clientY??a.bottom+3)}
+function ctx(r,el,e){
+ focusId=r.id
+ subs={moveMenu:[['move:-1','Folder','原项目分组'],...db.groups.map((g,i)=>['move:'+i,r.group===g?'Check':'FolderInput',g]),null,['newGroup','Plus','新建分区']],
+ forkMenu:[['branch','GitBranch','从当前进度创建'],['which','TextSelect','从指定消息创建'],['compare','GitCompareArrows','对比与采纳方案']],
+ shareMenu:[['share','Share2','预览分享文件'],['html','FileOutput','导出 HTML'],['md','FileDown','导出 Markdown'],['pdf','FileText','打印 / 另存为 PDF']],
+ copyMenu:[['deep','Link2','复制深度链接','L'],['markdown','Copy','复制为 Markdown','M'],...(r.p<0?[]:[['path','Folder','复制工作目录','D']])],
+ moreMenu:[...(r.p<0?[]:[['projectKB','BookPlus','提炼为项目知识']]),['publicKB','Library','提炼为公共知识'],...(r.p<0?[]:[['devlog','ScrollText','生成开发日志'],['related','FileDiff','查看关联变更'],['svn','History','查看 SVN 历史快照']]),['learn','BrainCircuit','添加到后台学习'],null,['library','BookMarked','查看已保存记录']]}
+ menuAt(el,[['rename','Pencil','重命名','R'],['pin',r.pin?'PinOff':'Pin',r.pin?'取消置顶':'置顶','P'],['read',r.unread?'MailOpen':'Eye',r.unread?'标记为已读':'标记为未读','U'],['window','ExternalLink','在新窗口中打开','W'],['moveMenu','ListTree','移至分区'],null,['forkMenu','GitBranch','创建聊天分支'],['moreMenu','Layers','研发工具'],null,['shareMenu','Share2','分享'],['copyMenu','Copy','复制'],null,['archive','Archive','归档','A'],['erase','Trash2','永久删除']],e)
+}
+function pm(i,el,e){subs={};menuAt(el,[['manage'+i,'SlidersHorizontal','项目管理'],['pr'+i,'MessagesSquare','打开项目对话'],['fresh:'+i,'SquarePen','在此项目新建任务'],['fold'+i,'FolderTree',opened[i]?'收起项目':'展开项目']],e)}
+function msg(i,el,e){focusId=key();subs={};menuAt(el,[['cpmsg:'+i,'Copy','复制消息'],['qmsg:'+i,'Quote','添加到对话'],['from:'+i,'GitBranch','从此处创建分支'],null,['saveMsg:'+i,'BookMarked','提炼为知识']],e)}
+document.addEventListener('contextmenu',e=>{
+ const row=e.target.closest('[data-thread],[data-project],[data-msg]');if(!row)return
+ if(window.getSelection().toString())return
+ e.preventDefault();if(row.dataset.thread)ctx(by(row.dataset.thread),row,e);else if(row.dataset.project)pm(+row.dataset.project,row,e);else msg(+row.dataset.msg,row,e)
+})
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.floatMenu'))dismiss()},true)
+document.addEventListener('scroll',e=>{if(e.target.closest&&!e.target.closest('.floatMenu'))dismiss()},true)
+window.onresize=()=>{pop.hidden=true;dismiss()}
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return
+ if(modal.open&&e.key==='Enter'&&e.target.id==='field'){e.preventDefault();$('#okField').click();return}
+ if(panelMenu.hidden)return
+ const m=subMenu.hidden?panelMenu:subMenu,bs=[...m.querySelectorAll('button')],i=bs.indexOf(document.activeElement)
+ if(e.key==='Escape')dismiss()
+ else if(['ArrowUp','ArrowDown'].includes(e.key))bs[i<0?0:(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()
+ else if(e.key==='ArrowRight'&&m===panelMenu){fly(bs[i]);if(!subMenu.hidden)subMenu.querySelector('button').focus()}
+ else if(e.key==='ArrowLeft'){subMenu.hidden=true;panelMenu.querySelector('.over')?.focus()}
+ else if(e.key==='Enter'&&i>=0)bs[i].click()
+ else if(e.key.length===1&&!e.ctrlKey&&!e.altKey){[...panelMenu.querySelectorAll('kbd'),...(!subMenu.hidden?subMenu.querySelectorAll('kbd'):[])].find(b=>b.innerText===e.key.toUpperCase())?.closest('button').click()}
+ else return
+ e.preventDefault();e.stopImmediatePropagation()
+},true)
+const foot=(k,t,d=false)=>'<div class="row end foot">'+btn('cancel','','取消','button')+btn(k,'',t,'button '+(d?'redBtn':'primary'))+'</div>'
+function edit(r,type,at){
+ let fork=type==='fork',g=type==='newGroup',a=historyOf(r);pending={r,type,at}
+ const name=g?'':fork?'分支 · '+r.name:r.name
+ show(g?'新建分区':fork?'创建聊天分支':'重命名会话',`<p>${full(r)}　/　${esc(r.name)}</p><label>${g?'分区名':fork?'分支名':'会话名'}<input class="searchBox" id="field" maxlength="64" value="${esc(name)}"></label>
+ ${fork?`<label>分支使用的模型<select class="searchBox" id="forkModel">${models.map(m=>'<option '+(m===r.model?'selected':'')+'>'+m+'</option>').join('')}</select></label><div class="inset">${at?'继承前 '+at+' 条消息，截止于「'+esc(a[at-1][1].slice(0,45))+'」':'这是空白分支。'}<br>后续消息独立保存。${r.p>=0?'共用工程，同一时间仅采纳一份方案。':''}</div>`:g?'<p>分区用来整理会话，项目归属保持不变。</p>':btn('autoName','Sparkles','AI 生成标题 · 模拟','link')}
+ <small id="err"></small>${foot('okField',fork?'创建分支':g?'创建并移入':'保存').replace('data-k="okField"','id="okField" data-k="okField"')}`)
+ $('#field').select()
+}
+function commitEdit(){
+ const {r,type,at}=pending,name=$('#field').value.trim()
+ if(!name)return $('#err').textContent='请输入名称'
+ if(type==='newGroup'){if(db.groups.includes(name))return $('#err').textContent='该分区已存在';db.groups.push(name);r.group=name;r.pin=false}
+ if(type==='rename')r.name=name
+ if(type==='fork'){let b=create(r.p,name,{model:$('#forkModel').value,parent:r.id,origin:at,items:historyOf(r).slice(0,at),group:r.group});visit(b);toast('已创建分支，可独立选择模型');return}
+ redraw()
+}
+function cards(r){return '<div class="compareGrid">'+family(r).map(x=>`<article class="proposal ${x===r?'isHere':''}"><div class="row minor">${I(x.parent?'GitBranch':'MessageSquare',15)}${x.parent?'聊天分支':'原会话'}${right}${x===current()?'<span class="mock">当前</span>':''}</div><h3>${esc(x.name)}</h3><small>${x.model} · ${historyOf(x).length} 条消息</small><p>${esc(latest(x))}</p><div class="row">${btn('visit:'+x.id,'','查看对话','link')+right+(historyOf(x).length?btn('take:'+x.id,db.picks[x.p]===x.id?'Undo2':'Check',db.picks[x.p]===x.id?'撤销采纳':'采纳方案','button '+(db.picks[x.p]===x.id?'':'primary')):'')}</div></article>`).join('')+'</div>'}
+function compare(r){show('对比方案',`<p>${full(r)}　·　${family(r).length} 个方案　　${r.p<0?'仅记录模拟选择。':'所有分支共用同一个工程，采纳只影响原型状态。'}</p>${cards(r)}<div class="row end foot">${btn('branch','GitBranch','再建一个分支','button')}</div>`,true);focusId=r.id}
+function take(r,yes=false){
+ let last=by(db.picks[r.p])
+ if(last&&last!==r&&!yes){show('切换采纳方案','<p>已采纳「'+esc(last.name)+'」。改用「'+esc(r.name)+'」后，原方案仍可查看。此操作只在原型中模拟。</p>'+foot('replace:'+r.id,'切换方案'));return}
+ if(last===r)delete db.picks[r.p];else db.picks[r.p]=r.id
+ save();if(current()!==r)visit(r);else redraw()
+ toast(last===r?'已撤销模拟采纳':'已模拟采纳，未写入工程')
+}
+function applyChange(){take(current())}
+function archives(){show('已归档的会话',db.all.filter(r=>r.arch).map(r=>`<div class="row spec"><span class="clip grow">${esc(r.name)}<br><small>${full(r)}</small></span>${btn('restore:'+r.id,'ArchiveRestore','恢复','button')+ib('del:'+r.id,'Trash2','永久删除','danger')}</div>`).join('')||'<p>暂时没有归档的会话。</p>')}
+function confirmErase(r){focusId=r.id;show('永久删除会话？','<p>将删除「'+esc(r.name)+'」的模拟消息、草稿和便笺。独立分支、已保存的知识和工程文件均保留。</p>'+foot('destroy','永久删除',true))}
+function erase(r){for(const x of db.all)if(x.parent===r.id)x.parent=r.parent;db.all=db.all.filter(x=>x!==r);for(const f of [drafts,notes,refs])delete f[r.id];if(db.picks[r.p]===r.id)delete db.picks[r.p];redraw();toast('已删除原型中的会话')}
+function markdown(r){return '# '+r.name+'\n\n'+full(r)+' · '+r.model+' · AmbAI 交互演示\n\n'+historyOf(r).map(([who,s])=>'### '+who+'\n\n'+s).join('\n\n')}
+function exportPage(r){return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>'+esc(r.name)+'</title><style>body{max-width:760px;margin:60px auto;padding:20px;font:16px/1.9 "Microsoft YaHei UI",sans-serif;color:#243832}section{padding:18px 0;border-top:1px solid #dee2db;white-space:pre-wrap;overflow-wrap:anywhere}b{color:#28715b}</style><h1>'+esc(r.name)+'</h1><p>'+full(r)+' · '+r.model+' · AmbAI 交互演示</p>'+historyOf(r).map(([who,s])=>'<section><b>'+who+'</b><br>'+esc(s)+'</section>').join('')+'</html>'}
+function out(r,k){
+ if(k==='pdf'){let w=window.open('','_blank');if(!w)return toast('请允许弹出窗口后再打印');w.document.write(exportPage(r));w.document.close();w.focus();w.print();return}
+ let a=document.createElement('a');a.download=r.name.replace(/[\\/:*?"<>|]/g,'-')+'.'+k;a.href=URL.createObjectURL(new Blob([k==='html'?exportPage(r):markdown(r)],{type:k==='html'?'text/html;charset=utf-8':'text/markdown;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function copyIt(s,t){try{await navigator.clipboard.writeText(s);toast(t)}catch{show('复制内容','<textarea class="searchBox" rows="6" readonly id="clipData">'+esc(s)+'</textarea><p>浏览器未允许自动复制，请按 Ctrl + C。</p>');$('#clipData').select()}}
+function deep(r){return location.href.split('#')[0]+'#'+r.id}
+function changes(r){
+ if(r.demo||r.parent&&r.p===0&&family(r).some(x=>x.demo))return r.demo?diffText:'<p>'+esc(latest(r))+'</p><p>此分支只有分析建议，尚未生成代码差异。</p>'
+ return '<p>此会话暂无关联的源码变更。</p>'
+}
+const kinds={projectKB:'项目知识',publicKB:'公共知识',devlog:'开发日志',learn:'后台学习'}
+function entry(r,k,s){
+ pending={r,k};const log=k==='devlog',learning=k==='learn'
+ const v=log?'/*------ 软件编号：'+scope(r)+' 软件版本：'+projects[r.p][3]+'------*/\n'+(r.demo?'*App_Temp.c\n1.新增 3 点中值滤波，保留 500 ms 采样周期。':'*待核对文件\n1.'+latest(r)):s||latest(r)
+ show(log?'生成开发日志':learning?'添加到后台学习':'提炼为'+kinds[k],
+ '<p>'+esc(r.name)+'　·　'+(k==='publicKB'?'所有项目可用':full(r))+'</p><textarea id="entryText" class="searchBox" rows="6">'+esc(v)+'</textarea>'+
+ (learning?'<label>个人 API 模型<select class="searchBox" id="learnModel"><option>DeepSeek Flash · 个人 API</option><option>DeepSeek Pro · 个人 API</option></select></label><label>执行时段<div class="row"><input type="time" id="begin" value="00:30">至<input type="time" id="finish" value="06:30"></div></label><p>禁用公司模型。仅预览排队状态，不会发出请求或消耗额度。</p>':log?'<p>这是演示草稿，请核实文件和变更后保存。不会提交 SVN。</p>':'<p>确认内容后保存到原型的知识与开发记录。</p>')+'<small id="err"></small>'+foot('storeEntry',learning?'加入模拟队列':'保存'+kinds[k]))
+}
+function library(){show('知识与开发记录', '<p>公共知识跨项目可见，其余记录按当前项目显示。内容仅保存在本地原型中。</p>'+ (db.entries.filter(x=>x.k==='publicKB'||x.p===project).map(x=>`<section class="inset"><div class="row"><b>${kinds[x.k]}</b>${right}<small>${esc(x.name)}</small>${ib('removeEntry:'+x.id,'Trash2','移除记录')}</div><p class="replyText">${esc(x.text)}</p>${x.plan?'<small>模拟排队　'+esc(x.plan)+'</small>':btn('useEntry:'+x.id,'Quote','添加到对话','link')}</section>`).join('')||'<div class="inset">在会话菜单的「研发工具」中提炼知识、生成日志或添加学习任务。</div>'))}
+function snapshots(r,j=0){const p=projects[r.p],v=[['r128','更新 '+p[3]+' 版本信息','App/user/Version.h','#define SOFTWARE_CODE '+p[0]+'\n/* '+p[3]+' */'],['r127','整理启动流程','App/main.c','int main(void) {\n    Board_Init();\n    while (1) { }\n}']];focusId=r.id
+ show('SVN 历史快照','<p>'+full(r)+'　·　本地只读演示，未连接 SVN。</p>'+v.map(([n,t],i)=>btn('snap:'+i,i===j?'Check':'History',n+'　'+t,'listBtn')).join('')+'<h4>'+v[j][2]+'</h4><pre class="inset">'+esc(v[j][3])+'</pre>')}
+function studio(k,el){
+ if(subs[k]&&el?.closest('.floatMenu')){fly(el);return true}
+ const from=el?.closest('.floatMenu,dialog'),[act,id]=k.split(':')
+ const r=from&&target()?target():current()
+ dismiss()
+ const resolved=id&&by(id)
+ switch(act){
+ case 'themes':themes();break;case 'paint':db.skin=id;redraw();break;case 'normal':case 'splitView':variant=k==='normal'?'B2':'B3';tiny=compact[variant];preview='';wide=false;sides[variant]=true;render();break
+ case 'menu2':menu(el,[['normal','PanelsTopLeft','日常工作台'],['splitView','Columns2','分屏研读'],['tiny','PanelLeft','切换左侧导航'],['side','PanelRight','切换工作区'],['archiveList','Archive','已归档的会话']]);break
+ case 'help':show('松墨工作台 · 交互说明','<p>右键会话，或点击会话旁的 ···。悬停带箭头的菜单展开下一级。菜单打开时按 R 重命名、P 置顶、U 切换已读、W 新窗口、A 归档。</p><p>在任意一条消息上右键创建分支。点击顶部「对比方案」并采纳其中一个。用 Alt + 1 回日常工作台，Alt + 2 分屏研读。</p><p>原型使用演示数据。'+(local?'会话保存在此浏览器本地。':'浏览器存储不可用，仅在当前窗口保留。')+'深度链接依赖相同文件和本地数据。复制的工作目录为示例路径。模型、学习任务、SVN、编译及工程修改均为模拟。</p>'+btn('cancel','Check','知道了','button primary'));break
+ case 'reset':show('重置本地原型','<p>清空本原型在此浏览器保存的对话、分支、便笺和知识记录，恢复初始示例。其他打开的演示窗口也会同步。</p>'+foot('resetAll','重置演示',true));break
+ case 'resetAll':db=init();attach();save();variant='B2';tiny=false;sides.B2=true;compact.B2=false;opened=[true,true,false,false];lines=[true,true];visit(first());break
+ case 'pm':pm(+id,el);break
+ case 'ctx':ctx(resolved,el);break
+ case 'taskmenu':ctx(current(),el);break
+ case 'msg':case 'more':msg(id==null?1:+id,el);break
+ case 'cpmsg':copyIt(historyOf(current())[+id][1],'已复制消息');break
+ case 'qmsg':ref(historyOf(current())[+id][1]);break
+ case 'saveMsg':entry(current(),project<0?'publicKB':'projectKB',historyOf(current())[+id][1]);break
+ case 'visit':if(resolved?.arch){modal.close();archives()}else if(resolved)visit(resolved);else toast('会话已删除');break
+ case 'new':case 'fresh':visit(create(id==null?project:+id,'新建任务'));$('#draft').focus();break
+ case 'rename':case 'newGroup':edit(r,k);break
+ case 'autoName':{let x=pending.r;$('#field').value=x.demo?'温度尖峰抑制与报警延迟验证':(historyOf(x).find(a=>a[0]==='你')?.[1]||full(x)+' 工作记录').replace(/[。？！，]/g,'').slice(0,20);break}
+ case 'okField':commitEdit();break
+ case 'pin':r.pin=!r.pin;redraw();break
+ case 'read':r.unread=!r.unread;redraw();break
+ case 'move':r.group=db.groups[+id]||'';r.pin=false;redraw();toast('已移至'+(r.group||'原项目分组'));break
+ case 'window':save();if(!window.open(deep(r),'_blank','popup=yes,resizable=yes'))show('浏览器阻止了新窗口','<p>可以在独立标签页继续查看此会话。</p><a href="'+esc(deep(r))+'" target="_blank">打开会话</a>');break
+ case 'branch':edit(r,'fork',historyOf(r).length);break
+ case 'which':focusId=r.id;show('选择分支起点',historyOf(r).map(([who,s],i)=>btn('from:'+i,'GitBranch',who+'　'+esc(s.slice(0,66)),'listBtn')).join('')||'<p>暂无消息，可从当前进度创建空分支。</p>');break
+ case 'from':edit(r,'fork',+id+1);break
+ case 'compare':compare(r);break
+ case 'take':case 'replace':take(resolved,act==='replace');break
+ case 'share':focusId=r.id;show('分享会话','<p>仅导出对话文字，不包含工程文件、便笺及其他分支。</p><pre class="inset shareText">'+esc(markdown(r))+'</pre><div class="row end foot">'+btn('md','FileDown','Markdown','button')+btn('pdf','FileText','打印 / PDF','button')+btn('html','Download','导出 HTML','button primary')+'</div>');break
+ case 'md':case 'pdf':case 'html':out(r,k);break
+ case 'deep':copyIt(deep(r),'已复制本地会话链接');break
+ case 'markdown':copyIt(markdown(r),'已复制 Markdown');break
+ case 'path':copyIt(loc(r),'已复制示例工作目录');break
+ case 'archive':r.arch=true;redraw();toast('已归档，可从左下角「已归档」恢复');break
+ case 'archiveList':archives();break
+ case 'restore':resolved.arch=false;save();visit(resolved);break
+ case 'del':confirmErase(resolved);break
+ case 'erase':confirmErase(r);break
+ case 'destroy':erase(r);break
+ case 'library':library();break
+ case 'removeEntry':db.entries=db.entries.filter(x=>x.id!==id);save();library();break
+ case 'useEntry':ref(db.entries.find(x=>x.id===id).text);break
+ case 'projectKB':case 'publicKB':case 'devlog':case 'learn':entry(r,k);break
+ case 'storeEntry':{
+ const {r,k}=pending,text=$('#entryText').value.trim()
+ if(!text){$('#err').textContent='请填写内容';break}
+ if(k==='learn'&&(!$('#begin').value||!$('#finish').value||$('#begin').value===$('#finish').value)){$('#err').textContent='请设置有效的起止时间';break}
+ db.entries.unshift({id:uid(),k,p:r.p,name:r.name,text,plan:k==='learn'?$('#learnModel').value+'　'+$('#begin').value+' – '+$('#finish').value:''});save();if(project!==r.p)visit(r);library();break}
+ case 'related':show('关联变更','<p>'+esc(r.name)+' · '+(db.picks[r.p]===r.id?'已模拟采纳':'尚未采纳')+'</p>'+changes(r));break
+ case 'svn':case 'snap':snapshots(r,+id||0);break
+ case 'choosemodel_DeepSeek Flash':case 'choosemodel_DeepSeek Pro':case 'choosemodel_GPT-6.2-sol':
+ default:if(k.startsWith('choose')){let [a,b]=k.slice(6).split('_');current()[a]=b;save();render()}else if(k==='remember'){current().saved=!saved;save();return false}else if(k==='global'){openTask(-1,0)}else return false
+ }
+ return true
+}
+attach()
+document.addEventListener('input',e=>{if(['draft','note'].includes(e.target.id))save()})
+document.addEventListener('click',e=>{if(e.target.closest('[data-k]')&&!e.target.closest('.floatMenu'))save()})
+window.addEventListener('storage',e=>{
+ if(e.key!==STORE||!e.newValue)return
+ const a=document.activeElement,id=a?.id,pos=a?.selectionStart,prior=JSON.stringify(current())
+ db=JSON.parse(e.newValue);attach();dismiss()
+ if(!current()||current().arch){goNext();return}
+ if(modal.open&&prior!==JSON.stringify(current()))modal.close()
+ render()
+ if(['draft','note'].includes(id)&&$('#'+id)){$('#'+id).focus();$('#'+id).setSelectionRange(pos,pos)}
+})
+route();save()
+
+</script></html>

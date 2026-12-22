@@ -1,0 +1,204 @@
+{
+  "build": "AmbAI Next P4 目标选项版",
+  "date": "2026-12-14",
+  "reference": "Keil 5.35 / CM3 Simulator",
+  "hardwareConnected": false,
+  "physicalSerial": false,
+  "flashDownloaded": false,
+  "previousVersionInputsVerified": 164,
+  "currentInputs": 166,
+  "originalIconsMatched": 70,
+  "vitest": 21,
+  "pytest": 25,
+  "views": [
+    {
+      "sample": "CM3 Simulator",
+      "mode": "light",
+      "scale": "1",
+      "screen": [
+        1440,
+        900,
+        1
+      ],
+      "size": [
+        626,
+        465
+      ],
+      "pages": 10,
+      "help": true,
+      "horizontalOverflow": false,
+      "verticalScroll": [],
+      "checks": [
+        "PASS stable positions, no horizontal scroll",
+        "PASS 10 pages, field values, contextual F1 + Esc, Ctrl+Tab/Shift+Tab, arrows, Home/End and wrap",
+        "PASS untouched source and working copy 8"
+      ],
+      "unchangedFixtureFiles": 8
+    },
+    {
+      "sample": "CM3 Simulator",
+      "mode": "dark",
+      "scale": "1",
+      "screen": [
+        1440,
+        900,
+        1
+      ],
+      "size": [
+        626,
+        465
+      ],
+      "pages": 10,
+      "help": true,
+      "horizontalOverflow": false,
+      "verticalScroll": [],
+      "checks": [
+        "PASS stable positions, no horizontal scroll",
+        "PASS 10 pages, field values, contextual F1 + Esc, Ctrl+Tab/Shift+Tab, arrows, Home/End and wrap",
+        "PASS untouched source and working copy 8"
+      ],
+      "unchangedFixtureFiles": 8
+    },
+    {
+      "sample": "demo",
+      "mode": "light",
+      "scale": "1",
+      "screen": [
+        1440,
+        900,
+        1
+      ],
+      "size": [
+        626,
+        465
+      ],
+      "pages": 10,
+      "help": true,
+      "horizontalOverflow": false,
+      "verticalScroll": [],
+      "checks": [
+        "PASS stable positions, no horizontal scroll",
+        "PASS 10 pages, field values, contextual F1 + Esc, Ctrl+Tab/Shift+Tab, arrows, Home/End and wrap"
+      ],
+      "unchangedFixtureFiles": 0
+    },
+    {
+      "sample": "CM3 Simulator",
+      "mode": "light",
+      "scale": "1.25",
+      "screen": [
+        1024,
+        682,
+        1.25
+      ],
+      "size": [
+        626,
+        465
+      ],
+      "pages": 10,
+      "help": true,
+      "horizontalOverflow": false,
+      "verticalScroll": [],
+      "checks": [
+        "PASS stable positions, no horizontal scroll",
+        "PASS 10 pages, field values, contextual F1 + Esc, Ctrl+Tab/Shift+Tab, arrows, Home/End and wrap",
+        "PASS untouched source and working copy 8"
+      ],
+      "unchangedFixtureFiles": 8
+    },
+    {
+      "sample": "CM3 Simulator",
+      "mode": "size18",
+      "scale": "1.5",
+      "screen": [
+        781,
+        569,
+        1.5
+      ],
+      "size": [
+        769.33,
+        557.33
+      ],
+      "pages": 10,
+      "help": true,
+      "horizontalOverflow": false,
+      "verticalScroll": [
+        "tab1",
+        "tab0",
+        "tab2",
+        "tab3",
+        "tab4",
+        "tab5",
+        "tab6",
+        "tab7",
+        "tab8",
+        "tab9",
+        "help"
+      ],
+      "checks": [
+        "PASS stable positions, no horizontal scroll",
+        "PASS 10 pages, field values, contextual F1 + Esc, Ctrl+Tab/Shift+Tab, arrows, Home/End and wrap",
+        "PASS untouched source and working copy 8"
+      ],
+      "unchangedFixtureFiles": 8
+    }
+  ],
+  "tests": {
+    "project-final": [
+      "ARMCM3 零地址、目标 RAM 覆盖器件容量、十行存储区、十页选项和 Ctrl+Tab",
+      "导入目标、组和文件右键首项，单击、双击、Enter 和 Alt+F7；原引用哈希不变",
+      "新建独立工程，配置组宏，取消未写入，文件排除生效",
+      "目标复制与切换，本机离线 SDK 独立解析，未连接探针",
+      "真实 GCC 构建、MAP 与日志，右击编译 main.c 保留 port.c 编辑位置",
+      "重启前增加两个未入组文件，旧工程快照不能启动调试",
+      "关闭重开和重启保留工程与启动偏好，无 UV4、AI 或 J-Link 工具时可运行本地 Renode",
+      "两个同名文件产生相同诊断，F4、Shift+F4、双击日志均按相对路径准确跳转",
+      "Ctrl+I 聚焦增量查找，Shift+Enter 返回编辑器，未更改源码"
+    ],
+    "smoke": [
+      "desktop 1346",
+      "F7 GCC true",
+      "Ctrl+F7 GCC true",
+      "protocol 8",
+      "failing case + retest history true",
+      "J-Link default blocked without serial true",
+      "Renode MI · run, stop, steps, breakpoints, layout true",
+      "Keil AC6 via menu true",
+      "AC6 via toolbar true",
+      "themes, auto hide, floating and reset true",
+      "AI panel true",
+      "options and guarded flash UI true"
+    ],
+    "chinese": [
+      "本地 SVN 和视图菜单，保留 Alt+V",
+      "键盘横向切换菜单和关闭",
+      "编辑器右键菜单",
+      "编辑器查找框",
+      "F1 中文键盘快捷键和书签提示"
+    ],
+    "local-icons": [
+      "70 个原图文件与主进程提供的内容一致，编辑模式 41 个工具按钮全部显示对应 PNG",
+      "矢量预览和取消，恢复原图",
+      "深色默认用矢量，显式选择可强制使用原图，保存偏好",
+      "重启后仍为所选矢量样式，再切换至 Keil 原图并应用"
+    ],
+    "memory-checks": [
+      "all ten target slots, IROM2 startup, IRAM2 NoInit, disabled IRAM1",
+      "missing selections stay unknown, no fabricated RAM/ROM slots, zero preserved",
+      "GCC ownership, zero-valued metadata and 48 KiB of RAM in demo.ld"
+    ],
+    "guide": [
+      "十页、三组截图、原图尺寸和链接，拖动叠图、键盘、窄屏",
+      "索引 70 项逐一核对名称、尺寸、资源编号和文件链接；分组、搜索与离线窄屏通过"
+    ]
+  },
+  "desktop": {
+    "entry": "AmbAI Next P4 目标选项版.lnk",
+    "preset": "demo",
+    "script": "demo.ld",
+    "launch": "Alt+F7 / 目标选项…",
+    "IRAM1Size": "0xC000",
+    "sampleFilesMatched": 7,
+    "image": "screenshots/desktop-gcc.png"
+  }
+}

@@ -1,0 +1,5 @@
+pyserial==3.5
+pypdf==6.21.4
+Pillow==13.0.0
+pyelftools==0.33
+unicorn==2.1.4

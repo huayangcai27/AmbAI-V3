@@ -1,0 +1,68 @@
+.agent-workbench.assistant-view .aw-canvas {
+  background:var(--desk); padding: 5px 8px 8px 0;
+}
+.assistant-view .aw-work {gap:5px}
+.assistant-view .aw-work :is(.ab-chat,.aw-tools.td-desk) {
+  border-radius:16px; background:var(--surface); margin:0;
+  border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+}
+.assistant-view .ab-chat {overflow:clip}
+.assistant-view .aw-work .td-desk>header {border-radius:16px 16px 0 0;padding:0 8px;min-height:47px}
+.assistant-view .td-desk>header .td-home {border:1px solid transparent;max-width:44%;gap:6px}
+.assistant-view .td-desk>header .td-home[aria-pressed=true] {background:var(--desk);border-color:var(--line)}
+.assistant-view .td-desk>header .td-tabs {flex:0 1 auto}
+.assistant-view .td-desk>header button[title="选择任务"] {margin-right:auto;flex:none}
+.agent-workbench.assistant-view .ab-chat .ab-toolbar {
+  height:74px; padding:0 12px; background:transparent; gap:2px; z-index:3;
+}
+.ab-identity .ab-portrait {position:relative;display:flex;flex:none}
+.ab-portrait>svg+svg {position:absolute;right:-3px;bottom:-2px;fill:#f6c454;color:#7d591a}
+.ab-toolbar .ab-identity>div {min-width:0}
+.ab-identity b,.ab-identity small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:19px}
+.ab-identity b {font-size:13px;font-weight:600}
+.ab-identity small {color:var(--soft);font-size:12px}
+.ab-identity small svg {vertical-align:-2px;margin-right:4px}
+.ab-toolbar :is(.mb-return,[title="目标与计划"]) {max-width:110px;white-space:nowrap;overflow:hidden}
+.ab-toolbar .ab-busy {overflow:hidden;white-space:nowrap;max-width:12%;text-overflow:ellipsis}
+.agent-workbench .aw-toolbar.ab-toolbar .ws-manage span {display:none}
+.ab-toolbar .ab-identity {display:flex;align-items:center;justify-content:center;gap:10px;
+  position:absolute;left:50%;transform:translateX(-50%);min-width:198px;max-width:38%;
+  border:1px solid color-mix(in srgb,var(--line) 68%,transparent);border-radius:40px;
+  padding:6px 20px;background:var(--surface);box-shadow:0 5px 23px #151e2510}
+.ab-welcome {flex:1;min-height:0;overflow:auto;padding:8px clamp(16px,4cqw,40px)}
+.ab-welcome>div {max-width:800px;margin:auto}
+.ab-welcome p {margin:0 0 6px;padding:12px 16px;line-height:1.65;width:fit-content;max-width:88%;overflow-wrap:anywhere;
+  font-size:var(--gs-size,14px);background:color-mix(in srgb,var(--ink) 7%,var(--surface));border-radius:16px}
+.agent-workbench .ab-chat .aw-prompt {padding:10px clamp(14px,4cqw,40px) 16px}
+.agent-workbench .ab-chat .aw-prompt .ac-compose {max-width:800px;margin:auto}
+.agent-workbench .aw-talk.ab-chat .ac-compose textarea {min-height:24px; font-size:var(--gs-size,14px)}
+.agent-workbench .ab-chat .aw-prompt .ac-card {border-radius:15px;box-shadow:0 3px 14px #162e2310}
+.agent-workbench .ab-chat .aw-prompt .ac-card:has(textarea:placeholder-shown):not(:has(.ac-chip,.ac-warning,.round-locked,.ac-stop)) {
+  padding:10px;display:flex;align-items:center;gap:5px;
+  .ac-controls {display:contents}
+  textarea {order:1;min-width:30px;flex:1}
+  .ac-controls>:not([aria-label="添加附件"]) {order:2}
+  .ac-controls .ac-space {display:none}
+  .ac-controls .ac-review {width:29px;padding:0;overflow:hidden;font-size:0;gap:0}
+  .ac-review svg+svg {display:none}
+  .ac-controls .ac-model {max-width:105px}
+  .ac-controls .ac-provider {display:none}
+}
+@container agenttalk (width < 700px) {
+  .agent-workbench .ab-chat .aw-prompt .ac-card:has(textarea:placeholder-shown) .ac-controls :is(.ac-model,.ac-effort) {max-width:26px;gap:0;padding:0;justify-content:center}
+  .ab-chat .ac-card:has(textarea:placeholder-shown) :is(.ac-model,.ac-effort) span {display:none}
+  .ab-chat .ac-card:has(textarea:placeholder-shown) .ac-model:before {content:"AI";font-weight:600}
+  .ab-chat .ac-card:has(textarea:placeholder-shown) .ac-effort:before {content:"深"}
+  .ab-chat .ac-card:has(textarea:placeholder-shown) :is(.ac-model,.ac-effort) svg {display:none}
+}
+@container agenttalk (width < 760px) {
+  .agent-workbench.assistant-view .ab-chat .ab-toolbar {height:99px;padding:0 8px 57px}
+  .ab-toolbar .ab-identity {bottom:2px;max-width:85%}
+  .ab-toolbar .ab-busy {display:none}
+  .agent-workbench .ab-toolbar :is(.mb-return,[title="目标与计划"]) {font-size:0;gap:0}
+  .agent-workbench .ab-toolbar button[data-agent-action=transfer] {font-size:12px;padding:0 3px}
+}
+@media (max-width:820px) {
+  .agent-workbench.assistant-view .aw-canvas {padding-left:8px}
+  .assistant-view .aw-canvas.has-tool .ab-chat {display:none}
+}
