@@ -67,20 +67,16 @@ class UVClient:
             raise DriverError("INVALID_PARAM", "仅允许连接本机 Keil", risk="read_only")
         try:
             sock = socket.create_connection((self.host, self.port), timeout=self.connect_timeout)
-        except ConnectionRefusedError as exc:
+        except (ConnectionRefusedError, socket.timeout, TimeoutError) as exc:
+            refused = isinstance(exc, ConnectionRefusedError)
+            reason = "端口未监听" if refused else "连接超时"
+            # 授权前的目标核对只传递错误正文，保留设置路径，避免误判成板卡故障。
             raise DriverError(
-                "PORT_CLOSED",
-                f"无法连接 UVSOCK（{self.host}:{self.port}）：端口未监听",
+                "PORT_CLOSED" if refused else "UVSOCK_DISABLED",
+                f"无法连接 UVSOCK（{self.host}:{self.port}），{reason}。请用 Keil 打开当前工程，"
+                f"在 Edit → Configuration → Other 核对 UVSOCK Enabled 和端口 {self.port}，修改后重启 Keil。",
                 risk="debug_control",
-                next_actions=[action("enable_uvsock", "在 Keil 开启 UVSOCK 并重启 Keil")],
-                state="disconnected",
-            ) from exc
-        except (socket.timeout, TimeoutError) as exc:
-            raise DriverError(
-                "UVSOCK_DISABLED",
-                f"连接 UVSOCK（{self.host}:{self.port}）超时：Keil 可能未开启 UVSOCK 或未启动",
-                risk="debug_control",
-                next_actions=[action("enable_uvsock", "Edit → Configuration → Other：勾选 UVSOCK Enabled，端口 4823，重启 Keil")],
+                next_actions=[action("enable_uvsock", "核对 Keil 调试服务和当前工程")],
                 state="disconnected",
             ) from exc
         except OSError as exc:

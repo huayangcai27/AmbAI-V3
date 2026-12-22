@@ -164,7 +164,8 @@ export function KeilBar() {
       <div className="keil-bar-main">
         <button type="button" className="keil-toggle" data-keil-action="toggle" aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}>Keil 操作 <span aria-hidden="true">{expanded ? "▴" : "▾"}</span></button>
-        <span className="keil-light" data-state={state} data-substate={substate || ""} title={displayState} />
+        <span className="keil-light" data-state={state} data-substate={substate || ""}
+          data-working={!!busy || (transitional && state !== "debugging" && !!status?.ok)} title={displayState} />
         <b data-keil-status="state" aria-live="polite">{busy ? ({
           build: "编译中", rebuild: "重建中", clean: "清理中", flash: "请求烧录", enter: "请求调试", exit: "退出调试中"
         } as Record<string, string>)[busy] : displayState}</b>

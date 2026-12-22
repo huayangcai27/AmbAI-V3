@@ -26,7 +26,7 @@ const slash = (file: string) => file.replaceAll("\\", "/")
 const same = (a: string, b: string) => path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase()
 type OutputTarget = Pick<Target, "backend" | "stem" | "binaryDir" | "listingDir">
 const allTargets = (p: Project) => [...p.targets, ...(p.hiddenTargets ?? [])]
-const ac5Version = "V5.06 update 7 (build 960)"
+export const ac5Version = "V5.06 update 7 (build 960)"
 const armcc = (uv4: string) =>
   needed(path.resolve(path.dirname(uv4), "../ARM/ARMCC/bin/armcc.exe"), ac5Version)
 function artifactName(t: OutputTarget) {

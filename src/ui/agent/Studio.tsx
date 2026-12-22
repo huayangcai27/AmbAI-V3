@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import type { AgentTask } from "../../shared/agent"
 import { readLocal,put,invoke } from "../store"
 import { current, openTool, useAgent, openTask, perform, update } from "./session"
@@ -8,13 +8,60 @@ import "./studio.css"
 import {useSkin,skins,choose,type Skin} from "../skin"
 import {usePersonal} from "./personal"
 export {useSkin}
+
+export function AssistantPortrait({skin,size,children}:{skin:Skin;size:number;children?:ReactNode}) {
+  const ref=useRef<HTMLSpanElement>(null)
+  const motion=usePersonal(s=>s.value.motion)
+  useEffect(()=>{
+    const portrait=ref.current!
+    const panel=portrait.closest<HTMLElement>(".ab-page,.aw-talk")
+    if(!motion||!panel) return
+    const reduce=window.matchMedia("(prefers-reduced-motion: reduce)")
+    let frame=0
+    let pointer:PointerEvent|undefined
+    function update(){
+      frame=0
+      const field=document.activeElement
+      // 仅响应本页输入区，分屏或其他会话的焦点不影响头像。
+      const input=field&&panel!.contains(field)&&field.matches(".ab-profile input,.ac-compose textarea")
+      if(reduce.matches||(!input&&!pointer)){
+        portrait.style.removeProperty("--ab-look")
+        return
+      }
+      const box=portrait.getBoundingClientRect()
+      const target=input?field.getBoundingClientRect():undefined
+      const dx=(target?target.left+target.width/2:pointer!.clientX)-box.left-box.width/2
+      const dy=(target?target.top+target.height/2:pointer!.clientY)-box.top-box.height/2
+      const offset=(d:number)=>Math.abs(d)<8?0:Math.max(-4,Math.min(4,Math.round(d/12)/2))
+      portrait.style.setProperty("--ab-look",`translate(${offset(dx)}%,${offset(dy)}%)`)
+    }
+    function schedule(event:Event){
+      pointer=event.type==="pointermove"?event as PointerEvent:undefined
+      if(!frame) frame=requestAnimationFrame(update)
+    }
+    for(const name of ["pointermove","pointerleave","focusin","focusout"]) panel.addEventListener(name,schedule)
+    reduce.addEventListener("change",schedule)
+    update()
+    return ()=>{
+      for(const name of ["pointermove","pointerleave","focusin","focusout"]) panel.removeEventListener(name,schedule)
+      reduce.removeEventListener("change",schedule)
+      cancelAnimationFrame(frame)
+      portrait.style.removeProperty("--ab-look")
+    }
+  },[motion])
+  return <span className="ab-portrait" ref={ref} data-motion={motion}>
+    <StudioAvatar skin={skin} size={size}/>{children}
+  </span>
+}
+
 export function StudioAvatar({skin,size=38,preview=false}:{skin:Skin;size?:number;preview?:boolean}){
   const image=usePersonal(s=>s.value.botAvatar)
   const pet=usePersonal(s=>s.value.pet)
   if(!preview&&pet!=="主题")skin=pet==="狗狗"?"dog":"cat"
   if(image&&!preview)return <img src={image} width={size} height={size} style={{borderRadius:"50%"}} alt=""/>
   if(skin==="white"||skin==="black")return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40">
-    <rect width="40" height="40" rx="12" fill="#183f36"/><path fill="white" d="M6 30 18 9h7L13 30Z"/><path fill="#8ee4bd" d="m19 26 7-11 8 15h-7l-2-4Z"/>
+    <rect width="40" height="40" rx="12" fill="#183f36"/>
+    <g className="ab-mark"><path fill="white" d="M6 30 18 9h7L13 30Z"/><path fill="#8ee4bd" d="m19 26 7-11 8 15h-7l-2-4Z"/></g>
   </svg>
   const dog=skin==="dog"
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 48 48">
@@ -24,8 +71,11 @@ export function StudioAvatar({skin,size=38,preview=false}:{skin:Skin;size?:numbe
       <path d={dog?"M8 23C8 1 40 1 40 23Q42 36 24 36T8 23Z":"M8 24 9 6Q14 6 20 13Q23 12 28 13Q34 7 39 6L40 24Q41 36 24 36T8 24Z"} fill="#fff6de"/>
       {dog?<path d="M15 10Q10 6 5 17T11 27Q15 25 15 10ZM33 10Q40 6 44 18T37 27Q34 23 33 10Z" fill="#a86c41"/>:
         <path d="M9 6Q15 7 19 13Q12 25 8 19ZM39 6Q33 8 29 13Q35 24 40 19Z" fill="#c6955c"/>}
-      <path d="M16 22v2m16-2v2M21 27q3 3 6 0" fill="none"/>
-      <path d="m22 24 2 2 2-2Z" fill="#513e32"/><circle cx="24" cy="39" r="2.6" fill="#efc36a"/>
+      <g className="ab-mark">
+        <path d="M16 22v2m16-2v2M21 27q3 3 6 0" fill="none"/>
+        <path d="m22 24 2 2 2-2Z" fill="#513e32"/>
+      </g>
+      <circle cx="24" cy="39" r="2.6" fill="#efc36a"/>
     </g>
   </svg>
 }

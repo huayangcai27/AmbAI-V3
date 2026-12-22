@@ -34,17 +34,18 @@ try {
       },
       "/api/user/self": user,
       "/api/token/": {
-        total: 1,
+        total: 2,
         items: [
           {
             id: 31,
             user_id: 81,
-            name: "AmbAI",
+            name: "Office",
             status: 1,
             expired_time: -1,
             unlimited_quota: true,
             remain_quota: 0
-          }
+          },
+          {id:32,user_id:81,name:"Office B",status:1,expired_time:-1,unlimited_quota:true,remain_quota:0}
         ]
       },
       "/api/token/31/key": { key: "fake-internal-secret" },
@@ -77,6 +78,9 @@ try {
       return req
     }
   })
+  await page.locator('[data-onboarding="next"]').click()
+  await page.getByRole("button", {name:"跳过检查", exact:true}).click()
+  await page.locator('[data-onboarding="login"]').click()
   await button("welcome").waitFor()
   await a.screenshot("login-welcome")
   for (const [step, name] of [
@@ -89,6 +93,9 @@ try {
     await button("back").click()
   }
   await button("skip").click()
+  await page.locator('[data-onboarding="next"]').click()
+  await page.locator('[data-onboarding="next"]').click()
+  await page.getByRole("button",{name:"打开已有工程",exact:true}).click()
   await page.locator(".aw-projects").waitFor()
   await a.screenshot("project-picker")
   await openTestFolder(a)
@@ -168,8 +175,13 @@ try {
   await button("menu-switch").waitFor()
   await a.screenshot("account-menu")
   await button("settings").click()
+  await settings("account").click()
   await section("account").filter({ hasText: "demo" }).waitFor()
-  assert.equal(await field.isVisible(), false)
+  // 单窗口设置覆盖在工作台上，输入框保留布局，但不能接收指针输入。
+  assert.ok(await field.evaluate(el => {
+    const r = el.getBoundingClientRect()
+    return !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+  }))
   await a.screenshot("account-settings")
   await page.keyboard.press("Control+f")
   assert.ok(await settings("search").evaluate((input) => input === document.activeElement))
@@ -180,6 +192,7 @@ try {
   await settings("back").click()
   await verify(office)
   await page.keyboard.press("Control+Comma")
+  await settings("account").click()
   await section("account").waitFor()
   await settings("paths").click()
   await section("paths").waitFor()
@@ -206,6 +219,7 @@ try {
   await button("open").filter({ hasText: "models.example.com" }).waitFor()
   await a.screenshot("account-external-model")
   await page.keyboard.press("Control+Comma")
+  await settings("account").click()
   await section("account").filter({ hasText: "models.example.com" }).waitFor()
   await settings("logout").click()
   await button("cancel").click()

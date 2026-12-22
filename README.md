@@ -1,4 +1,14 @@
-# AmbAI V3 · qa-49
+# AmbAI V3 · qa-50
+
+**开发环境分阶段检查（2026-12-22）**
+
+- 首次引导和设置中的开发环境检查只看本机通用工具。编译器按所配置 µVision 目录中的 AC5、AC6 可执行文件列出，不代表可构建。无需启动 Keil 或连接设备。
+- 打开工程后，`projectDependencies.ts` 按实际目标核对芯片、编译器及已声明的 Pack 版本，异常可从工作台进入「平台与依赖」复核。未声明 Pack 不猜测。新建预检采用模板或所选描述文件的声明。当前构建仍要求 Keil AC5 V5.06 update 7 (build 960)，不改变只读目标的权限。
+- 调试和烧录沿用驱动的连接、目标身份、探针与硬件授权检查。UVSOCK 连接失败时根据实际端口提示。用 `pnpm build` 后依次运行 `node tests/onboarding.mjs` 和 `node tests/staged-environment.mjs` 验证前两阶段，驱动离线测试不代表板级验收。
+
+**首次使用引导**　首次启动可跟随 A宝 设置工作偏好、检查本机环境和选择模型服务，也可直接打开本地工程。在「设置 → 通用 → 打开欢迎页」重看。入口为 `src/ui/agent/App.tsx` 的 `WelcomeFlow`，`Onboarding.tsx` 复用主题、个人资料和账号对话框，`FirstUseTips.tsx` 负责工程与工具场景提示。运行 `pnpm build` 后用 `node tests/onboarding.mjs` 验证。
+
+工作台的输入、执行和完成反馈沿用个人动效设置。公司账号自动选择令牌，空清单时自动创建，详见[模型登录](Docs/ModelLogin.md)。安装和构建方法见[分发说明](Docs/Distribution.md)。
 
 **2026-12-22 本地软件验证版**　解压完整绿色目录，在可写目录启动 `AmbAI.exe`。单窗口 Electron + React 工作台保留 Keil AC5 路径。点顶部“任务中心”查执行记录和证据，出现“结果未知”时先检查驱动和实际现场。请先读[使用说明](Docs/Installed.html)、[验收记录](Docs/KeilDriverRefactor/qa49.md)和[独立构建](Docs/Distribution.md)。
 

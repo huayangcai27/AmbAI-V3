@@ -34,8 +34,24 @@
 .ac-rail button span { position:absolute; left:15px; top:50%; transform:translateY(-50%) translateX(-4px); opacity:0; pointer-events:none; width:230px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--paper); box-shadow:0 8px 24px #0002; font-size:12px; line-height:1.45; color:var(--ink); text-align:left; transition:opacity .18s ease, transform .18s ease; z-index:3; }
 .ac-rail button:hover span, .ac-rail button:focus-visible span { opacity:1; transform:translateY(-50%) translateX(0); }
 @container (max-width: 760px) { .ac-rail { display:none; } }
-.ac-message-actions { display:flex; gap:3px; margin-top:4px; opacity:0; transition:opacity .16s ease; }
-.ac-message:hover .ac-message-actions, .ac-message:focus-within .ac-message-actions { opacity:1; }
+.ac-message-actions { display:flex; gap:3px; margin-top:4px; }
+@media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)) {
+  .ac-message-actions, .ac-code > .ac-line > button {
+    opacity:0;
+    pointer-events:none;
+    transition:opacity var(--ac-fade, 0ms) ease 300ms;
+  }
+  .ac-message:is(:hover,:has(:focus-visible)) .ac-message-actions,
+  .ac-code:is(:hover,:has(:focus-visible)) > .ac-line > button,
+  .ac-message-actions[data-notice=true], .ac-code > .ac-line > button[data-notice=true] {
+    opacity:1;
+    pointer-events:auto;
+    transition-delay:0ms;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .ac-message-actions[data-motion=true], .ac-code > .ac-line > button[data-motion=true] { --ac-fade:120ms; }
+  }
+}
 .ac-message-actions button { border:0; background:transparent; color:var(--subtle); padding:3px 5px; border-radius:5px; cursor:pointer; }
 .ac-message-actions button:hover, .ac-message-actions button:focus-visible { color:var(--brand); background:var(--wash); }
 .ac-quote-action { font-size:12px; }
@@ -271,7 +287,9 @@
 }
 .ac-thinking[data-live=true] i { border-right-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {
-  .ac-thinking[data-live=true] i { animation: ac-spin 1.2s linear infinite; }
+  .ac-thinking[data-live=true][data-motion=true] i { animation: ac-spin 1.2s linear infinite; }
+  .ac-thread [data-status="running"] .ac-status[data-motion=true] i { animation: ac-breathe 1.6s ease-in-out infinite; }
+  @keyframes ac-breathe { 50% { opacity:.6; transform:scale(.84); } }
 }
 @keyframes ac-spin { to { transform: rotate(360deg); } }
 .ac-thinking > div {

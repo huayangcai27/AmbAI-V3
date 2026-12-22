@@ -44,6 +44,8 @@ def components(root):
 
 def plan(a):
     chip, code = a['chip'], a['code']
+    if chip in CHIPS and a.get('stamp'):
+        raise ValueError('内置模板不能使用外部器件描述，请重新选择芯片。')
     profile = None if chip in CHIPS else pack_catalog.resolve(a)
     capacity = profile['flash'] if profile else 0x40000
     ram = profile['ram'] if profile else 0xC000
@@ -249,7 +251,7 @@ unsigned short AmbCrc16(const unsigned char *data, unsigned int count)
         '继承文件须单独检查客户信息、依赖与接口。构建后再评估板级调试、时基和存储分区。\n')
     data = {k: b.encode() if isinstance(b, str) else b for k, b in files.items()}
     digest = hashlib.sha256(encode({k: hashlib.sha256(data[k]).hexdigest() for k in sorted(data)}).encode()).hexdigest()
-    return data, dict(folder=folder, files=sorted(data), digest=digest, package=package,
+    return data, dict(folder=folder, files=sorted(data), digest=digest, package=package, pack=pack,
                       partitions=[f'{k.upper()}  0x{layout[k][0]:08X} · {layout[k][1]//1024} KiB' for k in roles])
 
 

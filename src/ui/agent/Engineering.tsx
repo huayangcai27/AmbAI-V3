@@ -1,6 +1,6 @@
 import {useEffect,useState} from "react"
 import type {CreationPlan, NewProduct, Diagram, Delivery, FieldResult} from "../../shared/product"
-import {get,invoke} from "../store"
+import {get,invoke,useIDE} from "../store"
 import {checkStandard} from "./standardScan"
 import {perform,selectProject,update} from "./session"
 import "./engineering.css"
@@ -109,7 +109,7 @@ export function ProductWizard(){
         <h3>{plan.folder}</h3>
         {plan.issues?.length?<p className="eng-warning">{plan.issues.join(" · ")}。可先创建，补齐工具后再编译。</p>:<p>已核对所选工具版本，尚未编译。</p>}
         {plan.partitions.map(s=><div key={s}>{s}</div>)}
-        <p>{plan.files.length} 个输入文件 · {plan.package} · 创建后需实际构建</p>
+        <p>{plan.files.length} 个输入文件 · {plan.package} · {plan.pack} · 创建后需实际构建</p>
         <section className="eng-list">{plan.files.map(s=><div key={s}>{s}</div>)}</section>
         <p>{plan.entry||"下一步选择父目录。同名目录将保留，创建会停止。"}</p>
       </>}
@@ -175,13 +175,19 @@ function PackagePins({data,search}:{data:Diagram;search:(q:string)=>void}){
 }
 
 export function PlatformView(){
+  const uv4=useIDE(s=>s.host?.tools.uv4)
+  const python=useIDE(s=>s.host?.tools.python)
+  const token=useIDE(s=>s.p?.token)
+  return <PlatformReport key={JSON.stringify([token,uv4,python])}/>
+}
+function PlatformReport(){
   const [data,show]=useState<import("../../shared/product").PlatformStatus>()
   const {run,busy,status}=useAction()
   function scan(){return run(async()=>{show(undefined);show(await invoke("platform",{}))})}
   useEffect(()=>{void scan()},[])
   return <div className="eng scroll"><fieldset disabled={busy}>
     <h3>平台适配与依赖</h3>
-    <p>可直接打开厂商例程，再在 IDE 中按目标构建。本页只读取现有资料和构建证据。未知芯片不会自动套用分区。</p>
+    <p>按工程目标核对芯片、器件包和编译器。未声明器件包时不推测型号或版本。这里只检查本机依赖与构建记录，不连接设备。</p>
     <button onClick={scan}>重新核对</button>
     {status}
     {data&&<>

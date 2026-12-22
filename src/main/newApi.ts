@@ -59,6 +59,7 @@ type Session = z.infer<typeof persisted>["session"]
 type Method = "GET" | "POST"
 
 class Temporary extends Error {}
+class RateLimited extends Temporary {}
 class Expired extends Error {
   constructor() {
     super("公司账号登录已失效，请重新登录。")
@@ -104,7 +105,7 @@ async function request(
     if (error instanceof Expired) throw error
     throw new Temporary("公司网关连接失败或响应异常，请检查内网连接。")
   }
-  if (response.status === 429) throw new Temporary("公司网关请求过于频繁，请稍后重试。")
+  if (response.status === 429) throw new RateLimited("公司网关请求过于频繁，请稍后重试。")
   if (response.status >= 500 || response.status === 408)
     throw new Temporary("公司网关暂时不可用，请稍后重试。")
   if (path === "/api/user/auth/refresh" && (!response.ok || json?.success === false)) throw new Expired()
@@ -144,7 +145,7 @@ async function tokensFor(headers: Record<string, string>, id: number) {
       if (!token.unlimited_quota && token.remain_quota <= 0) continue
       tokens.push({ id: token.id, name: token.name || "令牌 " + token.id })
     }
-    if (seen.size === total) return tokens
+    if (seen.size === total) return { tokens, empty: total === 0 }
     if (!items?.length || seen.size > total) break
   }
   throw Error("令牌清单不完整，请刷新后重新选择。")
@@ -159,6 +160,7 @@ export class NewApi {
   private revision = 0
   private pendingRenewal?: Promise<void>
   private selectedToken?: number
+  private creating?: Promise<unknown>
 
   // 只交给主进程加密保存，不包含登录密码、推理令牌或任何模型返回。
   snapshot(): object | undefined {
@@ -248,6 +250,7 @@ export class NewApi {
     this.credential = undefined
     this.pendingRenewal = undefined
     this.selectedToken = undefined
+    this.creating = undefined
     this.settings = undefined
     this.flow = undefined
     this.apiKey = ""
@@ -352,17 +355,38 @@ export class NewApi {
       const account: Account = { userId: user.id, name: user.username, quota, tokens: [], models: [] }
       let key = ""
       try {
-        const tokens = (account.tokens = await tokensFor(headers, user.id))
+        let list = await tokensFor(headers, user.id)
         this.check(rev)
-        const preferred = tokens.filter((t) => t.name.trim().toLowerCase() === "ambai")
-        const chosen =
-          tokenId ??
-          previous ??
-          (preferred.length === 1 ? preferred[0].id : tokens.length === 1 ? tokens[0].id : undefined)
-        if (!tokens.length) account.warning = "没有有效令牌。请在公司网关创建或启用令牌后刷新。"
-        else if (!chosen) account.warning = "请选择本次使用的公司令牌。"
-        else if (!tokens.some((t) => t.id === chosen))
-          account.warning = "此前选择的令牌已不可用，请重新选择。"
+        // 只在完整清单确实为空时创建。并发刷新共用请求，写入结果不明时只重查清单。
+        if (list.empty) {
+          this.creating ??= request("/api/token/", "POST", "无法自动创建 AmbAI 令牌，请核对网关权限后刷新。", headers, {
+            name: "AmbAI", expired_time: -1, unlimited_quota: true, remain_quota: 0, group: ""
+          })
+          try {
+            await this.creating
+          } catch (error) {
+            this.check(rev)
+            if (error instanceof RateLimited) {
+              this.creating = undefined
+              throw Error("创建令牌请求过于频繁，请稍后刷新重试。")
+            }
+            if (error instanceof Temporary) throw Error("令牌创建结果尚未确认，请刷新查看网关记录。若仍为空，请在公司网关核实后重新登录。")
+            this.creating = undefined
+            throw error
+          }
+          this.check(rev)
+          list = await tokensFor(headers, user.id)
+          this.check(rev)
+        }
+        if (!list.empty) this.creating = undefined
+        const tokens = account.tokens = list.tokens
+        const chosen = tokens.find(t => t.id === tokenId)?.id
+          ?? tokens.find(t => t.id === previous)?.id
+          ?? tokens.find(t => t.name.trim().toLowerCase() === "ambai")?.id
+          ?? tokens[0]?.id
+        if (!chosen) account.warning = list.empty
+          ? "暂未查到新建的 AmbAI 令牌，请稍后刷新。"
+          : "已有令牌均已停用、过期或额度不足，请在公司网关处理后刷新。"
         else {
           account.tokenId = chosen
           if (previous === chosen && saved) key = saved

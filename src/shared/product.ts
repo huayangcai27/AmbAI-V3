@@ -102,6 +102,7 @@ export interface NewProduct {
   origin:string; files:string[]; sourceKey?:string; digest?:string
 }
 export interface CreationPlan {
+  pack:string
   issues?:string[]
   folder:string; files:string[]; package:string; partitions:string[]; digest:string; entry?:string
 }
@@ -171,6 +172,7 @@ export type ProductRequest = {
   migrationCheck: [{ entry: string }, MigrationCheck[]]
   copyRecover: [{ id: string; name: string }, { destination: string; files: number }]
   platform:[{},PlatformStatus]
+  projectDependencies:[{},string[]]
   fieldChange: [FieldInput,FieldResult]
   productSource: [{origin:string}, {sourceKey:string;files:string[];name:string}|null]
   projectCreate: [NewProduct,CreationPlan|null]

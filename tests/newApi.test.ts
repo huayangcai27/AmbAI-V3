@@ -186,23 +186,26 @@ describe("公司网关 · 隔离请求", () => {
     expect(account.key()).toBe("")
     expect(account.account()).toBeUndefined()
   })
-  it("过滤禁用、耗尽和过期的令牌，多枚有效令牌必须选择，已失效的选择不自动替换", async () => {
+  it("自动选首枚有效令牌，保留手动选择，失效后切回可用令牌", async () => {
     login()
     const valid = [token, { ...token, id: 38, name: "C" }]
     tokens([
-      ...valid,
       { ...token, id: 41, status: 2 },
       { ...token, id: 42, expired_time: 1 },
-      { ...token, id: 43, unlimited_quota: false }
+      { ...token, id: 43, unlimited_quota: false },
+      ...valid
     ])
+    success({ key: "first" })
+    models()
     expect(await account.login(credentials)).toMatchObject({
       tokens: [
         { id: 31, name: "ABC" },
         { id: 38, name: "C" }
       ],
-      models: []
+      tokenId: 31,
+      models: ["gpt-test"]
     })
-    expect(send).toHaveBeenCalledTimes(4)
+    expect(account.key()).toBe("sk-first")
     success(profile)
     tokens(valid)
     success({ key: "sk-test" })
@@ -210,16 +213,118 @@ describe("公司网关 · 隔离请求", () => {
     expect((await account.refresh(38)).tokenId).toBe(38)
     expect(account.key()).toBe("sk-test")
     success(profile)
+    tokens(valid)
+    models()
+    expect((await account.refresh()).tokenId).toBe(38)
+    expect(account.key()).toBe("sk-test")
+    success(profile)
     tokens([token])
-    expect((await account.refresh()).warning).toMatch(/不可用/)
+    success({ key: "fallback" })
+    models()
+    expect(await account.refresh()).toMatchObject({ tokenId: 31, models: ["gpt-test"] })
+    expect(account.key()).toBe("sk-fallback")
+  })
+  it("完整清单为空时创建 AmbAI，重读清单后获取密钥和模型", async () => {
+    login()
+    tokens([])
+    success({})
+    tokens([{ ...token, name: "AmbAI" }])
+    success({ key: "created" })
+    models()
+    const info = await account.login(credentials)
+    expect(info).toMatchObject({ tokenId: 31, models: ["gpt-test"] })
+    expect(send.mock.calls[4][0]).toBe(gatewayUrl + "/api/token/")
+    expect(args(4).method).toBe("POST")
+    expect(JSON.parse(String(args(4).body))).toMatchObject({ name: "AmbAI" })
+    expect(headers(4).get("Authorization")).toBe("Bearer dashboard-token")
+    expect(headers(4).has("Cookie")).toBe(false)
+    expect(args(5).method).toBe("GET")
+    expect(send.mock.calls[6][0]).toBe(gatewayUrl + "/api/token/31/key")
+    expect(headers(7).get("Authorization")).toBe("Bearer sk-created")
+    expect(JSON.stringify(info)).not.toMatch(/created|dashboard-token/)
+  })
+  it("创建后网关暂未返回新记录，刷新不重复提交", async () => {
+    login()
+    tokens([])
+    success({})
+    tokens([])
+    expect(await account.login(credentials)).toMatchObject({warning:expect.stringMatching(/刷新/)})
+    success(profile)
+    tokens([])
+    tokens([])
+    expect((await account.refresh()).warning).toMatch(/刷新/)
+    expect(send.mock.calls.filter(([url,init])=>url===gatewayUrl+"/api/token/" && init?.method==="POST")).toHaveLength(1)
+  })
+  it("创建超时后先重查，发现新令牌直接加载模型", async () => {
+    login()
+    tokens([])
+    send.mockRejectedValueOnce(Error("timeout"))
+    expect(await account.login(credentials)).toMatchObject({warning:expect.stringMatching(/尚未确认/)})
+    success(profile)
+    tokens([token])
+    success({key:"resolved"})
+    models()
+    expect(await account.refresh()).toMatchObject({tokenId:31,models:["gpt-test"]})
+    expect(send).toHaveBeenCalledTimes(9)
+  })
+  it("创建被限流后刷新可重新申请", async () => {
+    login()
+    tokens([])
+    send.mockResolvedValueOnce(new Response(null,{status:429}))
+    expect(await account.login(credentials)).toMatchObject({warning:expect.stringMatching(/频繁/)})
+    success(profile)
+    tokens([])
+    success({})
+    tokens([token])
+    success({key:"resolved"})
+    models()
+    expect(await account.refresh()).toMatchObject({tokenId:31,models:["gpt-test"]})
+  })
+  it("并发刷新共用正在提交的创建请求，旧请求不能覆盖新选择", async () => {
+    login()
+    tokens([])
+    let finish!: (response:Response)=>void
+    send.mockReturnValueOnce(new Promise<Response>(resolve=>{finish=resolve}))
+    const first=expect(account.login(credentials)).rejects.toThrow(/已取消/)
+    await vi.waitFor(()=>expect(send).toHaveBeenCalledTimes(5))
+    success(profile)
+    tokens([])
+    tokens([token])
+    success({key:"shared"})
+    models()
+    const second=account.refresh()
+    await vi.waitFor(()=>expect(send).toHaveBeenCalledTimes(7))
+    finish(Response.json({success:true}))
+    await first
+    expect(await second).toMatchObject({tokenId:31,models:["gpt-test"]})
+    expect(account.key()).toBe("sk-shared")
+  })
+  it("清单不完整时不创建令牌", async () => {
+    login()
+    success({ total: 1, items: [] })
+    expect(await account.login(credentials)).toMatchObject({warning:expect.stringMatching(/不完整/)})
+    expect(send).toHaveBeenCalledTimes(4)
     expect(account.key()).toBe("")
   })
-  it("不创建令牌，续期只发送刷新 Cookie，同一用户的会话失效会清空", async () => {
+  it("创建被拒绝时保留账号并显示警告，不泄露网关原文", async () => {
+    login()
+    tokens([])
+    send.mockResolvedValueOnce(Response.json({ success: false, message: "internal-secret" }))
+    const info = await account.login(credentials)
+    if(info==="2fa") throw Error("意外的二次验证")
+    expect(info.warning).toBeTruthy()
+    expect(info.tokenId).toBeUndefined()
+    expect(info.models).toEqual([])
+    expect(JSON.stringify(info)).not.toMatch(/internal-secret/)
+    expect(account.key()).toBe("")
+    expect(send).toHaveBeenCalledTimes(5)
+  })
+  it("禁用或耗尽时不新建，续期只发送刷新 Cookie，同一用户的会话失效会清空", async () => {
     success(settings)
     success({ ...bundle, access_expires_at: 1 }, "first")
     success(bundle, "rotated")
     success(profile)
-    tokens([])
+    tokens([{ ...token, status: 2 }, { ...token, id: 43, unlimited_quota: false }])
     expect(await account.login(credentials)).toMatchObject({ tokens: [], models: [] })
     expect(send.mock.calls[2][0]).toBe(gatewayUrl + "/api/user/auth/refresh")
     expect(headers(2).get("Cookie")).toBe("new_api_refresh=first")

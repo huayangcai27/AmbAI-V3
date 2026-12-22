@@ -1,5 +1,9 @@
 # AmbAI 离线试装、升级及回退
 
+## qa-50 Windows x64 安装版 · 2026-12-22
+
+版本 0.1.0-qa.50，沿用下方 qa-49 构建依赖。完成构建后使用 `python -B -X utf8 scripts/distribution.py --build qa-50 --embed build-resources/python-3.12.10-embed-amd64.zip --output out/AmbAI-qa-50-Setup.exe`。使用独立目录按本文的安装和检查命令复核。首次引导仅检查本机工具，打开工程后按实际目标核对依赖。
+
 ## qa-49 本地绿色版 · 2026-12-22
 
 Windows x64，沿用 qa-48 依赖，增加支持 Rust 2024 和标准库文件锁的 Rust MSVC 工具链以及 MSVC 链接环境。Node 22.12+，pnpm 11.25.0，Python 3.12 x64，.NET Framework 4.8。需要 pnpm 和 Cargo 的锁定依赖或本机缓存。用户运行绿色版无需单独配置 Rust 或 Python。

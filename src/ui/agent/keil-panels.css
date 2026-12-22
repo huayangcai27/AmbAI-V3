@@ -44,6 +44,14 @@
 .keil-light[data-state="exiting"],
 .keil-light[data-state="debugging"] { background: #2563eb; }
 .keil-light[data-state="error"] { background: #dc2626; }
+@media (prefers-reduced-motion:no-preference) {
+  .keil-light[data-working=true]::after {
+    content:""; display:block; box-sizing:border-box; margin:-3px; width:16px; height:16px;
+    border:2px solid transparent; border-top-color:var(--brand); border-radius:50%;
+    animation:keil-progress 1s linear infinite;
+  }
+}
+@keyframes keil-progress { to { transform:rotate(1turn) } }
 .keil-bar-target {
   display: inline-flex;
   align-items: center;

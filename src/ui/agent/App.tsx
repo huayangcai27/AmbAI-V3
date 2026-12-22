@@ -1,4 +1,6 @@
-import {keyIds,personal,usePersonal} from "./personal"
+import {keyIds,personal,setPersonal,usePersonal} from "./personal"
+import { Onboarding } from "./Onboarding"
+import { FirstUseTips } from "./FirstUseTips"
 import {chord} from "./SettingsControls"
 import { MailEntry, MailWatcher, MailReturn } from "./Inbox"
 import { Fragment, useEffect, useRef, useState } from "react"
@@ -39,6 +41,7 @@ import {
   inform,
   manageProject,
   openAssistant,
+  openAccount,
   assistantIndex,
   returnToChat,
   newChat,
@@ -201,7 +204,7 @@ function Sidebar({ collapse, search, toggleSearch }: SidebarProps) {
           <Mark id="search" size={17} />
         </button>
       </div>
-      {tour&&personal().guide!=="精简引导"&&!search&&!projects.length&&!index.tasks.length&&<div className="studio-intro"><button onClick={()=>{chooseProject();put("intro.v1",true);guide(false)}}>首次使用指南</button>
+      {tour&&!readLocal("intro.v1",false)&&personal().guide!=="精简引导"&&!search&&!projects.length&&!index.tasks.length&&<div className="studio-intro"><button onClick={()=>useAgent.setState({welcome:true,accountOpen:true})}>首次使用指南</button>
         <button aria-label="跳过首次使用指南" onClick={()=>{put("intro.v1",true);guide(false)}}>跳过</button></div>}
       {search && (
         <input
@@ -647,6 +650,30 @@ function QuickFind({close}:{close:()=>void}){
  return <section className="gs-find"><div><input autoFocus type="search" maxLength={512} placeholder="在当前页面查找文字" value={term} onChange={e=>type(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing)search()}}/><button onClick={search}>下一个</button><button onClick={close}>关闭</button></div>
  {empty&&<p>没有找到匹配的文字。</p>}</section>
 }
+function DependencyNotice({token}: {token:string}) {
+  const [issues, show] = useState<string[]>([])
+  const onPlatform = useAgent(s => s.page === "platform")
+  const uv4 = useIDE(s => s.host?.tools.uv4)
+  const python = useIDE(s => s.host?.tools.python)
+  useEffect(() => {
+    // 详情页自行核对。切换工程或工具后丢弃迟到的旧报告。
+    show([])
+    if (onPlatform) return
+    let live = true
+    const accept = (rows:string[]) => {
+      if (live && get().p?.token === token) show(rows)
+    }
+    void invoke("projectDependencies", {}, token).then(accept, e => accept(["工程依赖检查失败：" + String(e)]))
+    return () => { live = false }
+  }, [token, uv4, python, onPlatform])
+  if (onPlatform || !issues.length) return null
+  return <div className="aw-error" role="status" data-project-dependencies>
+    <span>{issues[0]}{issues.length > 1 && "（共 " + issues.length + " 项待核对）"}</span>
+    <button onClick={() => openTool("platform")}>平台与依赖</button>
+    <button aria-label="收起依赖提示" onClick={() => show([])}><Glyph icon="close" /></button>
+  </div>
+}
+
 function App() {
   const s = useAgent()
   const {value:prefs,notice,undo}=usePersonal()
@@ -821,6 +848,8 @@ function App() {
             </div>
           )}
           {p && !s.page && <KeilBar />}
+          {p && <DependencyNotice key={p.token} token={p.token} />}
+          <FirstUseTips />
           <div className="aw-work">
             {s.page ? <CenterPage key={s.page + (p?.token || "")}/> : <>
             <div className={"aw-talk" + (s.assistant ? " ab-chat" : !task?" fresh":"")} hidden={s.maximized}>
@@ -882,8 +911,23 @@ function App() {
         />
       )}
       <Dialogs />
-      {s.accountOpen && <AccountDialog />}
+      {s.accountOpen && (s.welcome ? <WelcomeFlow /> : <AccountDialog />)}
     </div>
   )
+}
+function WelcomeFlow() {
+  const [account, showAccount] = useState(false)
+  return <>
+    <Onboarding login={() => showAccount(true)} finish={action => {
+      put("intro.v1", true)
+      put("localFirst", 1)
+      if (action === "skip") setPersonal({guide:"精简引导"}, "已跳过引导")
+      openAccount(false)
+      if (action === "project") chooseProject()
+      if (action === "create") openTool("wizard")
+      if (action === "chat") perform(() => openAssistant("globalAssistant"))
+    }} />
+    {account && <AccountDialog returnToGuide={() => showAccount(false)} />}
+  </>
 }
 createRoot(document.getElementById("root")!).render(<App />)

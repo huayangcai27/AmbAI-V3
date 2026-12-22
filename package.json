@@ -1,7 +1,7 @@
 {
   "name": "ambai-next-p4-target",
   "productName": "AmbAI Next P4 目标选项版",
-  "version": "0.1.0-dev",
+  "version": "0.1.0-qa.50",
   "private": true,
   "type": "module",
   "main": "out/main.cjs",

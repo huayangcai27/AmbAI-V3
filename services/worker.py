@@ -58,6 +58,22 @@ def emit_pending(row):
 def dispatch(request):
     if request.get("version") != 1:
         raise ValueError("分析接口版本不匹配")
+    if request["op"] == "projectPackDevices":
+        from svd import xml
+        file = Path(request["args"]["file"])
+        if not file.is_absolute() or file.suffix.lower() != ".pdsc":
+            raise ValueError("需要已安装的 Pack 描述文件")
+        doc = xml(file)
+        # 这里核对工程已有器件，不能按新建工程所支持的内核和内存布局过滤。
+        devices = doc.find("devices")
+        if devices is None:
+            raise ValueError("Pack 描述缺少 devices")
+        names = {node.get(attr, "").lstrip("-") for node in devices.iter()
+                 if node.tag in ("device", "variant") for attr in ("Dname", "Dvariant")}
+        release = doc.find("releases/release")
+        pack = ".".join([doc.findtext("vendor", "").strip(), doc.findtext("name", "").strip(),
+                         release.get("version", "") if release is not None else ""])
+        return {"pack": pack, "devices": sorted(names - {""})}
     if request["op"] == "environment":
         import importlib
         issues = [] if sys.version_info >= (3, 12) else ["需要 Python 3.12 或更高版本"]

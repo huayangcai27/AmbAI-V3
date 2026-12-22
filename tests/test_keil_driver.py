@@ -20,6 +20,27 @@ from keil_driver.errors import DriverError  # noqa: E402
 from keil_driver.main import KeilDriver, METHOD_RISK, serve  # noqa: E402
 
 
+@pytest.mark.parametrize("failure,code", [(ConnectionRefusedError, "PORT_CLOSED"), (socket.timeout, "UVSOCK_DISABLED")])
+def test_uvsock_only_at_connection(monkeypatch, failure, code):
+    calls = []
+
+    def unavailable(address, timeout):
+        calls.append(address)
+        raise failure()
+
+    monkeypatch.setattr(socket, "create_connection", unavailable)
+    monkeypatch.setattr(builder, "list_uvision_instances", lambda: [])
+    driver = KeilDriver()
+    assert driver.dispatch("status", {})["ok"]
+    assert not calls
+    result = driver.dispatch("connect", {})
+    contract.validate_envelope(result)
+    assert calls == [("127.0.0.1", 4823)]
+    assert result["error_code"] == code
+    assert "UVSOCK Enabled" in result["message"] and "4823" in result["message"]
+    assert result["state"] == "disconnected"
+
+
 # ---------- UVSOCK 帧 ----------
 
 

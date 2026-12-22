@@ -38,11 +38,23 @@ function boot(root) {
   }
   globalThis.loginRequests = []
   globalThis.offline = process.argv.includes("--mock-offline")
-  globalThis.fetch = async (input) => {
+  let empty=false
+  globalThis.createdTokens=0
+  globalThis.fetch = async (input,init) => {
     const url = new URL(input)
+    if(url.pathname==="/api/user/login") empty=true
     globalThis.loginRequests.push(url.pathname)
     if (url.origin !== "http://192.168.46.26:3000" || !Object.hasOwn(mock, url.pathname))
       throw Error("unexpected request")
+    if(url.pathname==="/api/token/"){
+      if(init.method==="POST"){
+        globalThis.createdTokens++
+        if(!empty||JSON.parse(init.body).name!=="AmbAI") throw Error("unexpected token creation")
+        empty=false
+        return Response.json({success:true})
+      }
+      if(empty)return Response.json({success:true,data:{total:0,items:[]}})
+    }
     return Response.json(
       { success: true, data: mock[url.pathname] },
       { headers: { "Set-Cookie": "new_api_refresh=test-cookie; HttpOnly; Path=/api/user/auth" } }
@@ -107,7 +119,16 @@ async function run(before, after, offline = false) {
     if (before) {
       await button("open").locator("small").filter({ hasNotText: /^登录$/ }).waitFor()
       assert.equal(await page.locator("dialog[data-account]").count(), 0)
-    } else await button("welcome").waitFor()
+    } else if (after) {
+      const next = page.locator('[data-onboarding="next"]')
+      await next.click()
+      await page.getByRole("button", {name:"跳过检查", exact:true}).click()
+      await page.locator('[data-onboarding="login"]').click()
+      await button("welcome").waitFor()
+    } else {
+      assert.equal(await page.locator("dialog[open]").count(), 0)
+      assert.equal(await page.evaluate(() => localStorage.getItem("next.localFirst")), "1")
+    }
     if (offline) {
       const pending = await page.evaluate(() => window.ambai.call("agentCatalog", {}, ""))
       assert.equal(pending.retryLogin, true)
@@ -123,6 +144,7 @@ async function run(before, after, offline = false) {
     }
     await verify(before)
     const requests = await a.app.evaluate(() => globalThis.loginRequests)
+    assert.equal(await a.app.evaluate(()=>globalThis.createdTokens),0)
     assert.ok(!requests.includes("/api/user/login"), "不得自动重发密码")
     if (!before) assert.deepEqual(requests, [])
     if (offline) assert.deepEqual(requests, ["external", "external"])
@@ -145,6 +167,11 @@ async function run(before, after, offline = false) {
     await button(after ? "submit" : "logout").click()
     if (!after) await button("confirm-logout").click()
     await page.locator("dialog[data-account]").waitFor({ state: "hidden" })
+    if (!before && after) {
+      assert.equal(await a.app.evaluate(()=>globalThis.createdTokens),1)
+      await page.locator('.ab-guide[data-step="4"]').waitFor()
+      for (let i = 0; i < 3; i++) await page.locator('[data-onboarding="next"]').click()
+    }
     await verify(after)
   } catch (error) {
     await a.screenshot("error-" + (before || "start"))

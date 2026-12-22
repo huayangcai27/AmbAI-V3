@@ -9,7 +9,8 @@ import { initialTarget, productAction } from "./product"
 import { migrationSession } from "./migration"
 import { prepareDelivery, review, installPair } from "./productDelivery"
 import { changeInput, previewField } from "./fieldChange"
-import { environment, platform, probePlatform } from "./platformCheck"
+import { environment, platform, checkDependencies } from "./platformCheck"
+import { creationDependencies } from "./projectDependencies"
 import { publicTools } from "./publicTools"
 import { sharedResources } from "./sharedResources"
 import { projectDocs } from "./projectDocs"
@@ -478,7 +479,7 @@ export function createWorkspace(
             throw Error("请重新选择来源目录。")
           const data={...input,extraPack,source:input.origin==="blank"?undefined:origin?.root}
           const plan=await worker.run<CreationPlan>("projectCreate",data,signal)
-          plan.issues=await probePlatform(worker,input.chain,signal,!!input.stamp)
+          plan.issues=[...(plan.issues || []), ...await creationDependencies(worker,input.chip,!!input.stamp,signal,plan.pack)]
           if(input.stamp)plan.issues.push("已读取器件描述，封装、启动和外设待核实")
           if(input.mature)plan.issues.push("原 IAP 保留旧产品身份，仅供适配，禁止直接发布")
           if(!input.digest)return plan
@@ -489,7 +490,7 @@ export function createWorkspace(
           if(project && (project.root===dest||dest.startsWith(project.root+path.sep)))throw Error("请在当前工程外新建。")
           const result=await worker.run<CreationPlan>("projectCreate",{...data,parent:dest},signal)
           if(result.entry)staged.add(result.entry)
-          return result
+          return {...result,issues:[...new Set([...plan.issues,...(result.issues ?? [])])]}
         })
       case "newProject":
         throw Error("请在 Agent 的新建产品工程中创建 Keil 工程。")
@@ -508,6 +509,10 @@ export function createWorkspace(
       case "projectMetrics":
         if(role!=="agent")throw Error("仅限 Agent")
         return projectMetrics(worker,store,p)
+      case "projectDependencies":
+        if(role!=="agent")throw Error("仅限 Agent")
+        // 只读本机依赖与已解析目标，不占用打开、构建与调试的独占任务。
+        return checkDependencies(worker,p,new AbortController().signal)
       case "platform":
         if(role!=="agent")throw Error("仅限 Agent")
         return exclusive(signal=>platform(worker,p,q=>store.lastBuild(q),signal))

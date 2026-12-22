@@ -1,8 +1,6 @@
 import { useLayoutEffect, useRef, useState, type FormEvent, type SyntheticEvent } from "react"
 import type { Account, AccountAction } from "../../shared/account"
-import { ThemeGallery } from "./SettingsControls"
-import {setPersonal} from "./personal"
-import { chooseProject,openSettings,company, openAccount, useAgent } from "./session"
+import { company, openAccount, useAgent } from "./session"
 import "./account.css"
 
 type Step = "welcome" | "login" | "external" | "verify"
@@ -63,11 +61,10 @@ function Backdrop() {
   )
 }
 
-export function AccountDialog() {
+export function AccountDialog({returnToGuide}: {returnToGuide?: () => void}) {
   const account = useAgent((s) => s.catalog?.account)
   const retry = useAgent((s) => s.catalog?.retryLogin)
   const notice = useAgent((s) => s.catalog?.loginNotice)
-  const welcome=useAgent(s=>s.welcome)
   const intent = useAgent((s) => s.accountOpen)
   const inSettings = useAgent((s) => !!s.settings)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -77,11 +74,8 @@ export function AccountDialog() {
   const [exit, confirmExit] = useState<"switch" | "logout" | "">(typeof intent === "string" ? intent : "")
   const page = exit || (account ? "profile" : step)
   const title = account ? "账号管理" : titles[step]
-  const close = () => {
-    openAccount(false)
-    if(welcome){localStorage.setItem("next.localFirst","1");openSettings("paths")}
-  }
-  const returnLabel = inSettings ? "返回设置" : "返回工作台"
+  const close = returnToGuide ?? (() => openAccount(false))
+  const returnLabel = returnToGuide ? "返回引导" : inSettings ? "返回设置" : "返回工作台"
   function cancel() {
     if (busy) return
     if (exit && intent === true) {
@@ -117,7 +111,7 @@ export function AccountDialog() {
       const result = await company(request)
       if (request.action === "logout") {
         if (switching) {
-          openAccount(true)
+          if (!returnToGuide) openAccount(true)
           confirmExit("")
           navigate("welcome")
         } else close()
@@ -240,9 +234,6 @@ export function AccountDialog() {
                   value={account.tokenId ?? ""}
                   onChange={(e) => void run({ action: "refresh", tokenId: Number(e.target.value) })}
                 >
-                  <option disabled value="">
-                    请选择已有令牌
-                  </option>
                   {account.tokens.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.name}
@@ -250,9 +241,7 @@ export function AccountDialog() {
                   ))}
                 </select>
               </label>
-            ) : (
-              <p>暂无可用令牌，请在内网网关中配置后刷新。</p>
-            )}
+            ) : null}
             <div className="aa-row">
               <span>可用模型 · {account.models.length}</span>
               <button disabled={busy} data-account="refresh" onClick={() => void run({ action: "refresh" })}>
@@ -278,7 +267,6 @@ export function AccountDialog() {
           </>
         ) : step === "welcome" ? (
           <>
-            {welcome&&<><small>先选喜欢的主题。登录后自动检查开发环境，也可以稍后配置。</small><ThemeGallery/></>}
             {error && <p role="alert">{error}</p>}
             <button
               type="button"
@@ -322,9 +310,8 @@ export function AccountDialog() {
               外网自定义API登录
             </button>
             <small>查看工程和使用 IDE 无需登录。向助理提问时再选择模型服务。</small>
-            {welcome&&<div className="gs-start"><button onClick={close}>先检查开发环境</button><button onClick={()=>{localStorage.setItem("next.localFirst","1");setPersonal({guide:"精简引导"},"已跳过引导");openAccount(false)}}>熟练用户跳过</button></div>}
-            <button data-account="skip" onClick={()=>{close();if(welcome){localStorage.setItem("next.localFirst","1");chooseProject()}}}>
-              {welcome?"先打开本地工程":"返回工作台"}
+            <button data-account="skip" onClick={close}>
+              {returnLabel}
             </button>
           </>
         ) : (

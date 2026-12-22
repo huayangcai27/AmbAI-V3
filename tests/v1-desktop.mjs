@@ -21,6 +21,7 @@ if(!process.argv.includes("--reading"))for(const [mode,code,language] of [["agen
    if(mode==="agent"){
     await page.locator(".aw-talk .ac-compose textarea").waitFor({timeout:18000})
     await page.getByText("首次使用指南",{exact:true}).click({timeout:5000})
+    await page.locator('[data-onboarding="project"]').click()
     const picker=page.locator(".pm-picker")
     await picker.locator(".pm-open").click()
     await picker.getByText("打开文件夹",{exact:true}).waitFor()

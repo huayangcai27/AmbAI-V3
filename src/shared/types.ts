@@ -422,7 +422,7 @@ export type RequestMap = import("./agent").AgentRequest &
   import("./svn").VersionRequest &
   import("./review").ReviewRequest & {
     host: [{}, Host]
-    environment: [{}, { name: string; issues: string[] }[]]
+    environment: [{}, { name: string; issues: string[]; detail?: string }[]]
     projectDocs: [import("./projectDocs").DocOp, import("./projectDocs").DocResult]
     projectMetrics: [{}, import("./projectMetrics").ProjectMetrics]
     manageProject: [import("./agent").AgentProject & { enter?: boolean }, Project]

@@ -1,3 +1,10 @@
+@media (prefers-reduced-motion:no-preference) {
+  .ab-portrait[data-motion=true] .ab-mark, .ab-portrait[data-motion=true]>img {
+    transform:var(--ab-look,translate(0,0));
+    transition:transform 140ms ease-out;
+  }
+}
+.ab-identity .ab-portrait>img+svg {position:absolute;right:-3px;bottom:-2px;fill:#f6c454;color:#7d591a}
 html[data-mode=agent] {
   --paper:#fff; --desk:#f4f5f5; --surface:#fff; --ink:#1c2523; --line:#e3e6e6; --wash:#e6f2ee;
   --brand:#206e58; --on-brand:#fff; --caution:#92500b; --danger:#ac332e; --alt:#61539d; --info:#2a6391; --rail:clamp(248px,15vw,304px);

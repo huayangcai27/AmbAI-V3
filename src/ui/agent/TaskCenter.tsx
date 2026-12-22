@@ -3,6 +3,7 @@ import {createPortal} from "react-dom"
 import type {CoreDetail,CoreStatus,CoreTask,EvidencePage} from "../../shared/core"
 import {invoke,useIDE} from "../store"
 import {Checkpoints} from "./Checkpoints"
+import {usePersonal} from "./personal"
 import "./task-center.css"
 
 const labels:Record<string,string>={running:"执行中",paused:"已暂停",takeover:"人工接管",stopped:"已停止",corrected:"已纠正",
@@ -13,24 +14,28 @@ const labels:Record<string,string>={running:"执行中",paused:"已暂停",takeo
   keilBuild:"构建",keilFlash:"下载",keilDebugControl:"调试控制",keilDebugSnapshot:"调试快照",checkpointRollback:"恢复源码"}
 const label=(s:string)=>labels[s]||s
 const stamp=(t:number)=>new Date(t).toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})
-function state(t:CoreTask){
-  if(t.operations.some(o=>o.phase==="unknown"))return "待核对"
+function feedback(t:CoreTask){
+  if(t.operations.some(o=>o.phase==="unknown"))return "unknown"
   const op=t.operations.at(-1)
-  if(t.status==="running"&&op&&["preparing","waiting"].includes(op.phase))return label(op.phase)
-  return label(t.status)
+  if(t.status==="running"&&op&&["preparing","waiting"].includes(op.phase))return op.phase
+  return t.status
 }
+const state=(phase:string)=>phase==="unknown"?"待核对":label(phase)
 export function TaskCenter({current}:{current?:string}){
   const p=useIDE(s=>s.p)
+  const motion=usePersonal(s=>s.value.motion)
   const ref=useRef<HTMLDialogElement>(null)
   const generation=useRef(0)
   const [open,show]=useState(false),[id,choose]=useState(""),[status,setStatus]=useState<CoreStatus>()
   const [detail,setDetail]=useState<CoreDetail>(),[error,warn]=useState(""),[note,edit]=useState("")
+  const [pollError,setPollError]=useState("")
   const [page,view]=useState<(EvidencePage&{id:string})>(),[busy,setBusy]=useState(false)
   const [checked,mark]=useState(false),[review,expand]=useState(false)
   const task=detail?.task.taskId===id?detail.task:undefined
   const selected=status?.tasks.find(t=>t.taskId===id)
   const revision=selected?.updatedAt
-  const pending=status?.tasks.filter(t=>t.status==="interrupted"||t.operations.some(o=>o.phase==="unknown")).length
+  const phases=status?.tasks.map(feedback)??[]
+  const pending=phases.filter(v=>v==="interrupted"||v==="unknown").length
   function select(next:string){generation.current++;setBusy(false);choose(next);if(next!==id)setDetail(undefined);mark(false);edit("");warn("");view(undefined);expand(false)}
   useEffect(()=>{
     let active=true,busy=false
@@ -39,8 +44,8 @@ export function TaskCenter({current}:{current?:string}){
       busy=true
       try{
         const next=await invoke("agentRuntime",{action:"status"}) as CoreStatus
-        if(active){setStatus(next);if(open&&!next.tasks.some(t=>t.taskId===id)&&next.tasks.length)choose(next.tasks[0].taskId)}
-      }catch(e){if(active)warn(String(e))}finally{busy=false}
+        if(active){setStatus(next);setPollError("");if(open&&!next.tasks.some(t=>t.taskId===id)&&next.tasks.length)choose(next.tasks[0].taskId)}
+      }catch(e){if(active)setPollError(String(e))}finally{busy=false}
     }
     void poll()
     const timer=setInterval(poll,open?1500:5000)
@@ -82,20 +87,23 @@ export function TaskCenter({current}:{current?:string}){
   const running=task?.status==="running"
   const board=[...task?.operations??[]].reverse().find(o=>o.hardware||o.result?.board)
   const alert=status&&(!status.online||status.message.includes("重连"))
+  const attention=!!pollError||!!alert||!!pending||phases.includes("waiting")
+  const active=status?.online&&!attention&&phases.includes("running")
   return <>
     <button type="button" className="tc-launch" title={status?.message||"任务中心"} onClick={()=>launch()} data-task-center="open">
-      <i data-alert={!!alert||!!pending}/>任务中心{pending?" · "+pending:""}{alert?" · "+(status.online?"已重连":"核心离线"):""}
+      <i data-alert={attention} data-running={active}/>任务中心{pending?" · "+pending:phases.includes("waiting")?" · 待确认":""}{alert?" · "+(status.online?"已重连":"核心离线"):""}
     </button>
-    {createPortal(<dialog className="tc-window" ref={ref} onClose={()=>{show(false);select("")}}>
+    {createPortal(<dialog className="tc-window" data-motion={motion&&status?.online&&!pollError} ref={ref} onClose={()=>{show(false);select("")}}>
       <header><strong>任务中心</strong><span>{p?.title||"个人任务"}</span><span className={alert?"tc-risk":""}>{status?.message}</span>
         <button onClick={()=>ref.current?.close()}>关闭</button></header>
       {open&&<div className="tc-grid">
-      <nav>{status?.tasks.length?status.tasks.map(t=><button key={t.taskId} disabled={busy} aria-pressed={t.taskId===id} onClick={()=>select(t.taskId)}>
-        <small>{state(t)}　·　第 {t.runs.length} 轮</small><b>{t.goal}</b><time>{stamp(t.updatedAt)}</time></button>):<p>暂无运行记录</p>}</nav>
+      <nav>{status?.tasks.length?status.tasks.map((t,i)=><button key={t.taskId} disabled={busy} aria-pressed={t.taskId===id} onClick={()=>select(t.taskId)}>
+        <small data-phase={phases[i]}>{state(phases[i])}　·　第 {t.runs.length} 轮</small><b>{t.goal}</b><time>{stamp(t.updatedAt)}</time></button>):<p>暂无运行记录</p>}</nav>
       <main>
+      {pollError&&<p role="alert" className="tc-risk">任务状态刷新失败，当前显示上次记录。{pollError}</p>}
       {error&&<p role="alert" className="tc-risk">{error}</p>}
       {!task?<p>{selected?"读取任务记录…":"选择一项任务，查看执行过程和依据。"}</p>:<>
-        <div className="tc-line"><span>{state(task)}</span><span>目标　{task.target==="none"?"未指定":task.target}</span><button onClick={()=>act("export")}>导出报告</button></div>
+        <div className="tc-line"><span data-phase={feedback(task)}>{state(feedback(task))}</span><span>目标　{task.target==="none"?"未指定":task.target}</span><button onClick={()=>act("export")}>导出报告</button></div>
         <h2>{task.goal}</h2>
         {task.reason&&!/^[a-z]+$/.test(task.reason)&&<p>{task.reason}</p>}
         <div className="tc-summary">

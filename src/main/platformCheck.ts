@@ -1,55 +1,31 @@
 import fs from "node:fs"
-import net from "node:net"
 import path from "node:path"
-import {checkArmcc, validateBuild} from "./build"
+import {validateBuild} from "./build"
+import {compilerInventory, installedFile} from "./compilerInventory"
+import {projectDependencies} from "./projectDependencies"
 import {execute, type Worker} from "./tools"
 import {safe,sha} from "./files"
-import type {Project, Build} from "../shared/types"
+import type {Project, Build, Target} from "../shared/types"
 import type {PlatformStatus} from "../shared/product"
 
-/** UVSOCK 端口探测（Keil Edit → Configuration → Other → UVSOCK Enabled，默认 4823）。 */
-export function probeUvsockPort(port = 4823, host = "127.0.0.1", timeout = 600): Promise<boolean> {
-  return new Promise((resolve) => {
-    const socket = net.createConnection({ host, port })
-    const done = (value: boolean) => {
-      socket.removeAllListeners()
-      socket.destroy()
-      resolve(value)
-    }
-    const timer = setTimeout(() => done(false), timeout)
-    socket.once("connect", () => {
-      clearTimeout(timer)
-      done(true)
-    })
-    socket.once("error", () => {
-      clearTimeout(timer)
-      done(false)
-    })
-  })
+// keilView 会隐藏暂不支持构建的目标。只读其完整声明，不把未绑定的输出目录记录当成目标。
+export function dependencyTargets(p: Project) {
+  const hidden = (p.hiddenTargets ?? []).filter((t): t is Target =>
+    "device" in t && "pack" in t && "toolVersion" in t && "name" in t)
+  return [...p.targets, ...hidden]
 }
 
-export async function probePlatform(w:Worker,_chain:string,signal:AbortSignal,custom=false) {
-  const issues:string[]=[]
-  const uv=w.tools.uv4
-  const pack=path.join(process.env.CMSIS_PACK_ROOT||path.join(process.env.LOCALAPPDATA||"","Arm/Packs"),
-    "ArteryTek/AT32F423_DFP/2.0.9/ArteryTek.AT32F423_DFP.pdsc")
-  if(!custom&&!fs.existsSync(pack))issues.push("未找到 AT32F423 DFP 2.0.9")
-  try{
-    if(!uv||!fs.existsSync(uv))throw Error()
-    await checkArmcc(path.resolve(path.dirname(uv),"../ARM/ARMCC/bin/armcc.exe"),signal)
-  }catch{issues.push("未核实 µVision 或 AC5 build 960")}
-  const listening=await probeUvsockPort()
-  if(!listening)issues.push("UVSOCK 未开启或 Keil 未运行（Edit → Configuration → Other → 勾选 UVSOCK Enabled，端口 4823，重启 Keil）")
-  signal.throwIfAborted()
-  return issues.sort()
+export function checkDependencies(w:Worker, p:Project, signal:AbortSignal) {
+  return projectDependencies(w, dependencyTargets(p), signal)
 }
 
 // 在设置页主动检查，单个工具失效不能遮住其他功能的诊断结果。
 export async function environment(w: Worker, signal: AbortSignal) {
   const tools = w.tools
-  async function check(name: string, run: () => Promise<string[]>) {
+  async function check(name: string, run: () => Promise<string[] | { detail: string }>) {
     try {
-      return { name, issues: await run() }
+      const result = await run()
+      return Array.isArray(result) ? { name, issues: result } : { name, issues: [], ...result }
     } catch (e) {
       signal.throwIfAborted()
       return { name, issues: [e instanceof Error ? e.message : "检查失败"] }
@@ -63,13 +39,12 @@ export async function environment(w: Worker, signal: AbortSignal) {
   return Promise.all([
     check("工程解析、附件与回放", () => w.run<string[]>("environment", {}, signal)),
     check("Agent 执行工具", () => version(tools.codex, "Codex CLI", /^codex-cli /)),
-    check("Keil UVSOCK 调试通道", async () => {
-      const listening = await probeUvsockPort()
-      return listening
-        ? []
-        : ["UVSOCK 未监听 127.0.0.1:4823；请在 Keil 的 Edit → Configuration → Other 勾选 UVSOCK Enabled 并重启 Keil"]
+    check("Keil µVision", async () => installedFile(tools.uv4) ? [] : ["未找到 UV4.exe，请配置工具路径"]),
+    check("ARM 编译器", async () => {
+      const compilers = compilerInventory(tools.uv4)
+      const found = Object.entries(compilers).filter(([,file]) => file).map(([chain]) => chain)
+      return found.length ? { detail: "已发现 " + found.join("、") } : ["在当前 Keil 安装目录中未发现 armcc 或 armclang"]
     }),
-    check("AT32F423 · Keil", () => probePlatform(w, "AC5", signal)),
     check("SVN 版本管理", async () => {
       if (!tools.svn) return ["请选择 SVN 命令行客户端"]
       const items = ["svnadmin.exe", "svnlook.exe", "svnmucc.exe"]
@@ -114,10 +89,10 @@ export async function platform(w:Worker,p:Project,last:(p:Project)=>Build|undefi
         detail="已复核构建 · "+new Date(b.time).toLocaleString("zh-CN")
       }catch(e){detail=e instanceof Error?e.message:"构建待核对"}
     }
+    const version = t.toolVersion?.split("::")[1] || t.toolVersion || "未声明版本"
+    detail += " · " + version + " · " + (t.pack || "工程未声明 Pack")
     result.bindings.push({name:(binding?.role.toUpperCase()||t.name)+" · "+t.backend,chip:t.device,level,detail})
   }
-  if(p.targets.some(t=>t.device&&/^AT32F423[CR]CT7$/.test(t.device))){
-    result.issues.push(...await probePlatform(w,"AC5",signal))
-  }
+  result.issues.push(...await checkDependencies(w,p,signal))
   return result
 }

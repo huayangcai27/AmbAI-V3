@@ -48,6 +48,7 @@ export function Stamp({ value }: { value: string }) {
 }
 
 function Code({ source, label }: { source: string; label: string }) {
+  const motion = usePersonal(s=>s.value.motion)
   const [notice, setNotice] = useState("")
   useEffect(() => {
     if (!notice) return
@@ -80,7 +81,7 @@ function Code({ source, label }: { source: string; label: string }) {
     <div className="ac-code">
       <div className="ac-line">
         <span>{label}</span>
-        <button onClick={copy} aria-live="polite">
+        <button data-motion={motion} data-notice={!!notice} onClick={copy} aria-live="polite">
           {notice || "复制"}
         </button>
       </div>
@@ -181,6 +182,7 @@ export function CacheNote({item,recheck=false}:{item:AgentMessage;recheck?:boole
 export const copyToClipboard=writeClipboard
 function Message({ item, open, recheck,index,taskId,branchIndex }: { item: AgentMessage; open: Props["open"]; recheck?:boolean; index?:number; taskId?:string; branchIndex?:number }) {
   const diff=usePersonal(s=>s.value.diff)
+  const motion=usePersonal(s=>s.value.motion)
   const user = item.role === "用户"
   const companion = useAgent(s => s.assistant)
   const assignment = item.dispatch && <Assignment id={item.dispatch} snapshot={item.delivered}/>
@@ -261,7 +263,7 @@ function Message({ item, open, recheck,index,taskId,branchIndex }: { item: Agent
         )}
         {item.annotations?.length ? <details className="ac-annotations"><summary>{item.annotations.length} 条注释</summary>{item.annotations.map((a,i)=><blockquote key={i}>{a.text}</blockquote>)}</details> : null}
       </div>
-      {!item.evidence&&!item.transient&&(user||item.role==="主助手")&&<div className="ac-message-actions">
+      {!item.evidence&&!item.transient&&(user||item.role==="主助手")&&<div className="ac-message-actions" data-motion={motion} data-notice={copied}>
         {taskId&&item.role==="主助手"&&<button title="查看任务执行依据" onClick={()=>window.dispatchEvent(new CustomEvent("ambai:task-center",{detail:taskId}))}>依据</button>}
         <button type="button" title={copied?"已复制":"复制"} aria-label="复制" onClick={async()=>{setCopied(await copyToClipboard(item.text));setTimeout(()=>setCopied(false),1400)}}><Glyph icon="copy" size={13}/>{copied&&<span>已复制</span>}</button>
         {canBranch&&<button type="button" title="从此处分支" aria-label="从此处分支" onClick={()=>void branchFromMessage(taskId!,branchIndex!,item.time)}><Glyph icon="branch" size={13}/></button>}
@@ -283,6 +285,7 @@ const phases = {
 }
 
 export function ModelStep({ item, running }: { item: AgentMessage; running: boolean }) {
+  const motion=usePersonal(s=>s.value.motion)
   const usage=usePersonal(s=>s.value.usage)
   const state = item.thinking!
   const live = running && !state.ended
@@ -306,7 +309,7 @@ export function ModelStep({ item, running }: { item: AgentMessage; running: bool
   const kind = state.reasoning ? "DeepSeek 思考过程" : state.summary ? "思考摘要" : "分析要点"
   const label = live ? phases[state.phase] : state.phase==="finished" ? kind : "本次请求已中断"
   if (!live && !text) return null
-  return <section className="ac-thinking" data-live={live} aria-label="模型处理进度">
+  return <section className="ac-thinking" data-motion={motion} data-live={live} aria-label="模型处理进度">
     <button type="button" aria-expanded={visible} onClick={()=>{follow.current=true;setExpanded(!visible)}}>
       <i aria-hidden="true"/><strong aria-live="polite">{label}</strong>
       {live && text && <span>{kind}</span>}
@@ -434,6 +437,23 @@ export function FileChange({ change, expanded }: { change: Change; expanded: boo
 
 function Decision({ task, act, reveal }: Omit<Props, "open">) {
   const { status, changes, queue } = task
+  const motion = usePersonal(s=>s.value.motion)
+  const dot = useRef<HTMLElement>(null)
+  const previous = useRef(status)
+  // 父层按任务编号重建。只有亲历执行结束并且有明确回执才强调一次。
+  const confirmed = status==="done" && !task.retryable && !queue.length && !!(task.checks?.length || changes.length)
+    && !task.checks?.some(c=>c.state!=="done") && changes.every(c=>c.written)
+    && !task.messages.findLast(m=>m.role==="用户"&&!m.evidence)?.jobs?.steps.some(s=>s.state!=="done")
+    && !task.toolCalls?.some(c=>c.ok!==true || c.state==="unknown")
+  useEffect(()=>{
+    const from = previous.current
+    previous.current = status
+    if (from!=="running" || status!=="done" || !confirmed || !motion || !dot.current
+      || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const pulse = dot.current.animate([{transform:"scale(1)"},{transform:"scale(1.6)"},{transform:"scale(1)"}],
+      {duration:430,easing:"ease-out"})
+    return ()=>pulse.cancel()
+  },[status,confirmed,motion])
   const progress=status==="running" ? task.messages.slice(task.messages.findLastIndex(m=>m.role==="用户")+1)
     .findLast(m=>m.role==="系统"&&!m.evidence&&m.text.length<=90) : undefined
   const thinking=task.messages.findLast(m=>!m.reportFor)?.thinking
@@ -466,8 +486,8 @@ function Decision({ task, act, reveal }: Omit<Props, "open">) {
           ))}
         </div>
       )}
-      {!showingProgress && (status!=="done" || showCompletion) && <div className="ac-status" role="status">
-        <i />
+      {!showingProgress && (status!=="done" || showCompletion) && <div className="ac-status" data-motion={motion} role="status">
+        <i ref={dot} aria-hidden="true"/>
         {status==="running" ? progress?.text||"执行中" : copy ? (task.trial?.ticket ? "副本验证通过，等待应用确认" : "副本未通过验证，未写回工程") : statusText[status]}
       </div>}
       {(wait || copy || paused) && (

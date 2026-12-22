@@ -1,6 +1,6 @@
 import { Glyph } from "./ComposerIcon"
 import { useAgent } from "./session"
-import { StudioAvatar, useSkin } from "./Studio"
+import { AssistantPortrait, useSkin } from "./Studio"
 import "./assistant-chat.css"
 
 type Scope = { project?: string }
@@ -9,10 +9,9 @@ export function AssistantIdentity({ project }: Scope) {
   const name = useAgent(s => s.assistantName)
   const skin = useSkin(s => s.skin)
   return <div className="ab-identity">
-    <span className="ab-portrait">
-      <StudioAvatar skin={skin} size={29}/>
+    <AssistantPortrait skin={skin} size={29}>
       {project && <Glyph icon="folder" size={14}/>}
-    </span>
+    </AssistantPortrait>
     <div>
       <b title={name}>{project && "项目专属 · "}{name}</b>
       <small title={project}>{project && <Glyph icon="folder" size={12}/>}{project || "跟进你的所有任务"}</small>

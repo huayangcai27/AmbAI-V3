@@ -437,7 +437,8 @@ function Support({upgrade}:{upgrade:boolean}){
   </>
 }
 // 同一个环境检查在切换分类或工具通知重发时共享，避免抢占工作区。
-let diagnosing:Promise<{name:string;issues:string[]}[]>|undefined
+type EnvironmentRows = import("../../shared/types").Result<"environment">
+let diagnosing:Promise<EnvironmentRows>|undefined
 function environmentCheck(){
   return diagnosing??=invoke("environment",{}).finally(()=>{diagnosing=undefined})
 }
@@ -456,7 +457,7 @@ function Paths() {
     }catch(e){set({error:String(e)})}finally{pending(false)}
   }
   const signature=JSON.stringify(tools)
-  const [report, show] = useState<{ signature: string; rows: { name: string; issues: string[] }[] }>()
+  const [report, show] = useState<{ signature: string; rows: EnvironmentRows }>()
   useEffect(()=>{if(tools)void inspect()},[signature])
   async function inspect() {
     pending(true)
@@ -476,13 +477,13 @@ function Paths() {
         <div><strong>运行环境{build && " · " + build}</strong>
           <button disabled={checking} onClick={inspect}>{checking ? "正在检查…" : "检查运行环境"}</button>
         </div>
-        <p>只检查本机软件，不连接设备。缺少工具时可先浏览工程，按需配置后再编译或调试。</p>
+        <p>这里只检查本机工具。打开工程后可在「平台与依赖」核对芯片、器件包和编译器版本。调试连接在开始调试时检查。</p>
         {!!Object.keys(fix).length&&<div className="gs-sample"><b>以下路径已失效，发现可用替代项</b>
         {Object.entries(fix).map(([k,path])=><p key={k}>{k}　{path}</p>)}<button disabled={checking} onClick={repair}>采纳建议并重新检查</button></div>}
         {report && report.signature === signature && <ul aria-live="polite">
           {report.rows.map(row => <li key={row.name}>
             <span>{row.name}</span>
-            <span className={row.issues.length ? "ap-missing" : "ap-ok"}>{row.issues.join(" · ") || "检查通过"}</span>
+            <span className={row.issues.length ? "ap-missing" : "ap-ok"}>{row.issues.join(" · ") || row.detail || "检查通过"}</span>
           </li>)}
         </ul>}
       </div>

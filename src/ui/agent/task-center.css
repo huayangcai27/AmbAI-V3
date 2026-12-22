@@ -1,5 +1,13 @@
 .tc-launch i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#18825f;margin-right:5px}
 .tc-launch i[data-alert=true]{background:#c46a16}
+.tc-window .tc-grid [data-phase]:is([data-phase=waiting],[data-phase=unknown],[data-phase=interrupted]){color:#914908}
+.tc-window .tc-grid [data-phase=failed]{color:#ad3029}
+.tc-grid nav small[data-phase=running]::before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 2px 2px;border-radius:50%;background:#18825f}
+@media (prefers-reduced-motion:no-preference){
+  .tc-launch i[data-running=true],.tc-window[data-motion=true] nav small[data-phase=running]::before{animation:tc-pulse 1.6s ease-out infinite}
+  .tc-window[data-motion=true] nav button{transition:background-color .14s,border-color .14s}
+}
+@keyframes tc-pulse{from{box-shadow:0 0 0 0 #18825f55}75%,to{box-shadow:0 0 0 5px #18825f00}}
 .tc-window{width:min(1060px,94vw);height:min(800px,90vh);padding:0;border:1px solid #dae1e6;border-radius:16px;color:#203037;background:#fff;margin:auto;box-shadow:0 18px 80px #18333330;font:14px/1.55 "Microsoft YaHei UI",sans-serif;overflow:hidden}
 .tc-window::backdrop{background:#12222759}
 .tc-window button{cursor:pointer;background:white;color:#174e48;border:1px solid #cfdfdc;border-radius:7px;padding:6px 11px;font:inherit}
